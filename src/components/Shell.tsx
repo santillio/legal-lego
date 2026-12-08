@@ -16,7 +16,7 @@ export function Shell({ active, children }: { active?: "docs" | "guides" | "laws
             <span className="logo-mark" aria-hidden="true">LL</span>
             <span className="logo-text">
               <b>Legal Lego</b>
-              <small>Документы по праву Республики Казахстан</small>
+              <small>Конструктор документов в соответствии с законами Республики Казахстан</small>
             </span>
           </AppLink>
           <nav className="main-nav" aria-label="Разделы">

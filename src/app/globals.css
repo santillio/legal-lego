@@ -56,6 +56,7 @@ h1, h2, h3 { line-height: 1.1; letter-spacing: -.02em; }
 .logo-text { display: grid; line-height: 1.15; }
 .logo-text b { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
 .logo-text small { color: var(--mute); font-size: 12.5px; }
+@media (max-width: 1240px) { .logo-text small { max-width: 270px; } }
 .main-nav { display: flex; gap: 22px; margin-left: auto; flex-wrap: wrap; }
 .main-nav a { display: flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: 15px; border-bottom: 2px solid transparent; }
 .main-nav a:hover { color: var(--ink); }
