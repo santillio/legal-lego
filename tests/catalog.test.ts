@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+import { ACTS, CATEGORIES, DOCS, docVerified, searchDocs, searchActs, splitChecks } from "../src/core/catalog";
+import { TEMPLATES } from "../src/core/templates";
+
+describe("каталог", () => {
+  it("содержит все 136 документов из реестра в 10 разделах", () => {
+    expect(DOCS).toHaveLength(136);
+    expect(CATEGORIES).toHaveLength(10);
+    expect(new Set(DOCS.map((d) => d.id)).size).toBe(136);
+  });
+  it("у каждого документа есть раздел и подраздел из списка", () => {
+    for (const d of DOCS) {
+      const c = CATEGORIES.find((x) => x.id === d.cat);
+      expect(c, d.id).toBeTruthy();
+      expect(c!.subs, d.id).toContain(d.sub);
+    }
+  });
+  it("каждый шаблон привязан к документу каталога", () => {
+    for (const t of TEMPLATES) expect(DOCS.some((d) => d.template === t.id), t.id).toBe(true);
+  });
+  it("поиск учитывает формы слов", () => {
+    expect(searchDocs("алименты").map((d) => d.id)).toEqual(expect.arrayContaining(["civil-06", "corporate-11"]));
+    expect(searchDocs("судебный исполнитель").length).toBeGreaterThan(0);
+    expect(searchActs("банкротство").length).toBeGreaterThan(0);
+  });
+  it("пометки [проверить] отделяются от текста", () => {
+    expect(splitChecks("ГК ст. 353 [проверить]")).toEqual([{ text: "ГК ст. 353 " }, { text: "проверить", check: true }]);
+    expect(docVerified(DOCS.find((d) => d.id === "civil-05")!)).toBe(true);
+  });
+  it("утратившие силу акты помечены", () => {
+    expect(ACTS.filter((a) => a.lost).map((a) => a.title)).toHaveLength(2);
+  });
+});

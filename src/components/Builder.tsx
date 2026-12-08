@@ -70,9 +70,9 @@ export function Builder({ templateId }: { templateId: string }) {
   };
 
   return (
-    <main className="builder">
+    <div className="builder">
       <form className="form" onSubmit={(e) => e.preventDefault()}>
-        <h1>{t.title}</h1>
+        <h2 className="form-title">Анкета</h2>
         {t.groups.map((g) => (
           <fieldset key={g.title}>
             <legend>{g.title}</legend>
@@ -140,6 +140,6 @@ export function Builder({ templateId }: { templateId: string }) {
           {unverified > 0 && <p className="muted small">Нормы с пометкой «проверить» юрист сверяет с adilet.zan.kz до отправки документа.</p>}
         </section>
       </div>
-    </main>
+    </div>
   );
 }

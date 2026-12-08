@@ -22,6 +22,7 @@ const result = await build({
 });
 
 const js = result.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
+const themeBoot = `try{var t=localStorage.getItem("lc-kz:theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 const css = await readFile(path.join(root, "src/app/globals.css"), "utf8");
 
 const html = `<!DOCTYPE html>
@@ -29,7 +30,8 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Конструктор документов РК</title>
+<title>Legal Lego — юридические документы по праву РК</title>
+<script>${themeBoot}</script>
 <style>${css}</style>
 </head>
 <body>
