@@ -2,10 +2,11 @@
 
 import type { ReactNode } from "react";
 import { CHECKED_AT, DOCS, ACTS, splitChecks } from "@/core/catalog";
+import { GUIDES } from "@/core/guides";
 import { AppLink } from "./link";
 import { ThemeToggle } from "./ThemeToggle";
 
-export function Shell({ active, children }: { active?: "docs" | "laws"; children: ReactNode }) {
+export function Shell({ active, children }: { active?: "docs" | "guides" | "laws"; children: ReactNode }) {
   return (
     <>
       <a href="#main" className="skip">К содержанию</a>
@@ -20,6 +21,7 @@ export function Shell({ active, children }: { active?: "docs" | "laws"; children
           </AppLink>
           <nav className="main-nav" aria-label="Разделы">
             <AppLink to="/" current={active === "docs"}>Документы <span className="count">{DOCS.length}</span></AppLink>
+            <AppLink to="/guides" current={active === "guides"}>Гайды <span className="count">{GUIDES.length}</span></AppLink>
             <AppLink to="/laws" current={active === "laws"}>Нормативная база <span className="count">{ACTS.length}</span></AppLink>
           </nav>
           <ThemeToggle />

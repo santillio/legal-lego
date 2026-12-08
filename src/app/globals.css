@@ -88,12 +88,12 @@ h1, h2, h3 { line-height: 1.1; letter-spacing: -.02em; }
 .search-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 6px 8px 6px 16px; background: var(--panel); color: var(--ink); border: 1px solid var(--line-2); border-radius: var(--radius); margin-bottom: 20px; }
 .band .search-bar { max-width: 640px; margin: 0; border: 0; box-shadow: 0 2px 0 rgb(0 0 0 / .12); }
 .search-bar > svg { color: var(--mute); flex: none; }
-.search-bar input { flex: 1 1 280px; border: 0; background: transparent; padding: 12px 0; font: 17px var(--sans); color: var(--ink); outline: none; box-shadow: none; }
+.search-bar input { flex: 1 1 200px; min-width: 0; border: 0; background: transparent; padding: 12px 0; font: 17px var(--sans); color: var(--ink); outline: none; box-shadow: none; }
 .search-bar input:focus { box-shadow: none; }
 .search-bar input::placeholder { color: var(--mute); }
 .search-bar:focus-within { outline: 3px solid color-mix(in srgb, var(--blue) 45%, transparent); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-.search-bar .chips { margin: 0; }
+.search-bar .chips { margin: 0; flex-basis: 100%; }
 .chips button { min-height: 38px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--line-2); background: var(--bg); color: var(--ink-2); font: 500 14px var(--sans); cursor: pointer; display: flex; align-items: center; gap: 8px; }
 .chips button span { color: var(--mute); font-size: 13px; font-variant-numeric: tabular-nums; }
 .chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
@@ -254,6 +254,48 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .sheet .flag { font: italic 600 11px var(--sans); color: #c2341a; text-decoration: underline wavy rgb(194 52 26 / .5); text-underline-offset: 2px; margin-left: 4px; white-space: nowrap; }
 
 /* Адаптив */
+/* Гайды */
+.guide-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.guide-grid li { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.guide-card { display: grid; gap: 6px; align-content: start; height: 100%; padding: 20px 22px 22px; color: var(--ink); text-decoration: none; }
+.guide-card:hover { background: var(--panel); }
+.guide-card:hover .guide-title { color: var(--blue); text-decoration: underline; text-decoration-thickness: 1px; }
+.guide-branch { color: var(--mute); font-size: 13px; }
+.guide-title { font: 700 18px/1.25 var(--sans); }
+.guide-who { color: var(--ink-2); font-size: 14.5px; line-height: 1.45; }
+.guide-meta { color: var(--mute); font-size: 13px; margin-top: 4px; }
+.guide-head { margin-bottom: 28px; max-width: 78ch; }
+.guide-head h1 { font: 700 clamp(28px, 3.2vw, 42px)/1.08 var(--sans); margin: 0 0 12px; }
+.guide-lead { font-size: 17px; color: var(--ink-2); margin: 0 0 16px; }
+.guide-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+.guide-aside { position: sticky; top: 80px; display: grid; gap: 24px; }
+.guide-aside h2 { font: 700 15px var(--sans); margin: 0 0 10px; }
+.g-pitfalls ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; color: var(--ink-2); }
+.g-pitfalls li::marker { color: var(--pencil); }
+.g-note { font-size: 14px; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 14px; }
+.g-note p { margin: 0 0 8px; }
+.g-steps { list-style: none; margin: 0; padding: 0; counter-reset: g; }
+.g-step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; position: relative; padding-bottom: 32px; }
+.g-step:not(:last-child)::before { content: ""; position: absolute; left: 19px; top: 44px; bottom: 6px; width: 2px; background: var(--line); }
+.g-num { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--blue); color: var(--blue); display: grid; place-items: center; font: 700 16px var(--sans); background: var(--bg); }
+.g-body h2 { font: 700 20px/1.25 var(--sans); margin: 7px 0 8px; }
+.g-body > p { margin: 0 0 12px; color: var(--ink-2); max-width: 75ch; }
+.g-facts { margin: 0 0 12px; display: grid; gap: 0; }
+.g-facts div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 14px; padding: 8px 0; border-top: 1px solid var(--line); }
+.g-facts dt { color: var(--mute); font-size: 14px; }
+.g-facts dd { margin: 0; font-size: 15px; }
+.g-top { max-width: 78ch; }
+.g-list h3 { font: 600 14px var(--sans); color: var(--mute); margin: 14px 0 6px; }
+.g-list ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; }
+.g-docs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.g-doc { display: inline-block; padding: 7px 12px; border: 1px solid var(--blue); border-radius: 6px; color: var(--blue); font-size: 14px; font-weight: 500; text-decoration: none; }
+.g-doc:hover { background: var(--blue); color: #fff; }
+.g-norms { margin-top: 10px; font-size: 14px; }
+.g-norms summary { cursor: pointer; color: var(--mute); }
+.g-norms summary:hover { color: var(--ink); }
+.g-norms ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.doc-guides { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; margin: -6px 0 18px; font-size: 14.5px; }
+
 @media (max-width: 1100px) {
   .doc-row { grid-template-columns: minmax(0, 1fr) 104px; }
   .doc-acts { grid-column: 1; grid-row: 2; }
@@ -261,6 +303,8 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   .doc-layout { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
+  .guide-layout { grid-template-columns: 1fr; }
+  .guide-aside { position: static; }
   .band-row { grid-template-columns: minmax(0, 1fr); }
   .band-compact .wrap { grid-template-columns: minmax(0, 1fr); }
   .band-compact .band-note { grid-column: 1; }
@@ -284,6 +328,12 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   .main-nav a { white-space: nowrap; font-size: 15px; }
 }
 @media (max-width: 560px) {
+  .main-nav { flex-wrap: nowrap; gap: 16px; overflow-x: auto; }
+  .main-nav .count { display: none; }
+  .g-step { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; }
+  .g-num { width: 32px; height: 32px; font-size: 14px; }
+  .g-step:not(:last-child)::before { left: 15px; top: 36px; }
+  .g-facts div { grid-template-columns: 1fr; gap: 2px; }
   .pager { grid-template-columns: minmax(0, 1fr); }
   .pager-next { text-align: left; }
   .doc-row { grid-template-columns: minmax(0, 1fr); }

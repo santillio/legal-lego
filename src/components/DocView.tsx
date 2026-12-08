@@ -1,6 +1,7 @@
 "use client";
 
 import { CATEGORIES, DOCS, docVerified, type CatalogDoc } from "@/core/catalog";
+import { guidesForDoc } from "@/core/guides";
 import { templateFor } from "@/core/templates";
 import { Builder } from "./Builder";
 import { AppLink } from "./link";
@@ -27,6 +28,7 @@ export function DocView({ id }: { id: string }) {
   const cat = CATEGORIES.find((c) => c.id === d.cat)!;
   const ok = docVerified(d);
   const tpl = templateFor(d);
+  const guides = guidesForDoc(d.id);
   const siblings = DOCS.filter((x) => x.cat === d.cat && x.sub === d.sub && x.id !== d.id);
   const i = DOCS.indexOf(d);
   const prev = DOCS[i - 1];
@@ -50,6 +52,13 @@ export function DocView({ id }: { id: string }) {
           {tpl && <span className="badge badge-check" title="Номера статей и цитаты в тексте набраны по памяти">Цитаты: сверить</span>}
         </div>
       </header>
+
+      {guides.length > 0 && (
+        <p className="doc-guides">
+          <span className="lbl">Пошагово</span>
+          {guides.map((g) => <AppLink key={g.id} to={`/g/${g.id}`}>{g.title}</AppLink>)}
+        </p>
+      )}
 
       {tpl ? (
         <>
