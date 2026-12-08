@@ -10,14 +10,16 @@
  *   {key:num}      «3 (три)»
  *   {key:pct}      «0,1 (ноль целых одна десятая) процента»
  *   [[normId]]     сноска на норму из реестра норм
+ *   {key:list}     (отдельной строкой) — нумерованный список из строк поля
  * Условия в начале абзаца или пункта:
  *   "?key …"  — только если поле заполнено (для флажка — отмечено);
  *   "!key …"  — только если поле пустое.
  *   "# …"     — заголовок раздела (для договоров и решений).
+ * Внутри строки: "?key текст?" — текст только при заполненном поле.
  */
 import { formatRu, parseISO } from "./dates";
 import { getDoc } from "./catalog";
-import { countWords, decimalWords, moneyWords, plural, words } from "./numbers";
+import { countWords, dateWords, decimalWords, moneyWords, plural, words } from "./numbers";
 import { NORMS, type NormId } from "./norms";
 import { checkIinBin } from "./validators";
 import type { Block, CalcItem, Field, FieldGroup, FormData, Run, Template, Warning } from "./types";
@@ -61,6 +63,8 @@ export interface Spec {
   attachments?: string;
   /** Как направлено (для писем): блок способа направления. */
   delivery?: boolean;
+  /** Дата документа прописью (доверенности). */
+  dateInWords?: boolean;
   /** Подпись второй стороны (договоры, соглашения). */
   twoSides?: boolean;
   calc?: (d: FormData) => CalcItem[];
@@ -87,7 +91,7 @@ function partyFields(p: "from" | "to", party: Party, fallback: keyof typeof PRES
   if (party.head) fields.push({ key: `${p}Head`, label: "Кому (должность, ФИО руководителя)", type: "text", example: ex.head ?? "" });
   if (party.contacts) fields.push({ key: `${p}Contacts`, label: "Телефон, e-mail", type: "text", example: ex.contacts });
   if (p === "from" && party.kind !== "person") fields.push({ key: "signer", label: "Подписант (должность, ФИО)", type: "text", example: ex.signer, required: party.kind === "org", hint: party.kind === "any" ? "Для физлица можно оставить пустым" : undefined });
-  if (p === "to" && party.kind === "org" && !party.head) fields.push({ key: "toSigner", label: "Подписант (для двусторонних документов)", type: "text", example: ex.signer });
+  if (p === "to" && party.kind !== "person" && !party.head) fields.push({ key: "toSigner", label: "Подписант (для двусторонних документов)", type: "text", example: ex.signer, hint: party.kind === "any" ? "Для физлица можно оставить пустым" : undefined });
   return { title: party.role, fields };
 }
 
@@ -119,6 +123,8 @@ function filled(d: FormData, key: string) {
 
 /** Разбирает строку разметки в runs. */
 export function runs(spec: Spec, d: FormData, text: string): Run[] {
+  // Вставка внутри строки: «?key текст?» — текст выводится, только если поле заполнено.
+  text = text.replace(/\?(\w+)([^?]*)\?/g, (_, key: string, inner: string) => (filled(d, key) ? inner : ""));
   const out: Run[] = [];
   const re = /\{(\w+)(?::(\w+))?\}|\[\[(\w+)\]\]/g;
   let last = 0;
@@ -143,6 +149,11 @@ export function runs(spec: Spec, d: FormData, text: string): Run[] {
       case "date":
         out.push(formatRu(parseISO(raw)) || raw);
         break;
+      case "datewords": {
+        const dt = parseISO(raw);
+        out.push(dt ? `${formatRu(dt)} (${dateWords(dt)})` : raw);
+        break;
+      }
       case "days":
       case "wdays":
       case "months":
@@ -236,6 +247,12 @@ function bodyBlocks(spec: Spec, d: FormData): Block[] {
   for (const raw of spec.body) {
     const line = cond(d, raw);
     if (line === null) continue;
+    const list = line.match(/^\{(\w+):list\}$/);
+    if (list) {
+      const items = (d[list[1]] ?? "").split("\n").map((x) => x.trim()).filter(Boolean);
+      out.push(items.length ? { kind: "list", ordered: true, items: items.map((x) => [x]) } : { kind: "p", runs: [{ blank: labelOf(spec, list[1]) }] });
+      continue;
+    }
     if (line.startsWith("# ")) out.push({ kind: "p", runs: [{ text: line.slice(2), bold: true }], align: "left" });
     else out.push({ kind: "p", runs: runs(spec, d, line) });
   }
@@ -299,7 +316,7 @@ export function fromSpec(spec: Spec): Template {
     build: (d) => {
       const date = parseISO(d.date) ?? new Date();
       const blocks: Block[] = [...header(spec, d), { kind: "title", lines: spec.heading }];
-      if (spec.form === "act") blocks.push({ kind: "p", runs: ["г. ", ...runs(spec, d, "{city}"), `, ${formatRu(date)}`], align: "left" });
+      if (spec.form === "act") blocks.push({ kind: "p", runs: ["г. ", ...runs(spec, d, "{city}"), `, ${formatRu(date)}${spec.dateInWords ? ` (${dateWords(date)})` : ""}`], align: "left" });
       return [...blocks, ...bodyBlocks(spec, d), ...tail(spec, d)];
     },
   };

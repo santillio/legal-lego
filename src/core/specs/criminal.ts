@@ -15,7 +15,7 @@ export const CRIMINAL: Spec[] = [
         title: "Событие",
         fields: [
           { key: "when", label: "Когда и где", type: "text", example: "05.12.2026 около 19:00 в г. Алматы, у дома по ул. Жамбыла, 87", required: true },
-          { key: "what", label: "Что произошло", type: "textarea", example: "неизвестное лицо, представившись сотрудником банка, по телефону +7 700 000 0000 убедило меня сообщить код из SMS, после чего с моей карты списано 480 000 теңге", required: true },
+          { key: "what", label: "Что произошло", type: "textarea", example: "неизвестное лицо, представившись сотрудником банка, по телефону +7 700 000 0000 убедило меня сообщить код из SMS, после чего с моей карты списано 480 000 (четыреста восемьдесят тысяч) теңге", required: true },
           { key: "damage", label: "Ущерб, теңге", type: "number", example: "480000" },
           { key: "suspect", label: "Сведения о лице (если известны)", type: "text", example: "номер телефона +7 700 000 0000, получатель перевода — карта ****1234" },
         ],
@@ -122,7 +122,7 @@ export const CRIMINAL: Spec[] = [
       {
         title: "Вред",
         fields: [
-          { key: "harm", label: "Причинённый вред", type: "textarea", example: "в результате мошенничества похищены 480 000 теңге; на восстановление карты и юридическую помощь потрачено 60 000 теңге", required: true },
+          { key: "harm", label: "Причинённый вред", type: "textarea", example: "в результате мошенничества похищены 480 000 (четыреста восемьдесят тысяч) теңге; на восстановление карты и юридическую помощь потрачено 60 000 (шестьдесят тысяч) теңге", required: true },
           { key: "price", label: "Сумма иска, теңге", type: "number", example: "540000", required: true },
           { key: "moral", label: "Моральный вред, теңге", type: "number", example: "200000" },
         ],
@@ -145,7 +145,7 @@ export const CRIMINAL: Spec[] = [
         fields: [
           ERDR,
           { key: "article", label: "Статья УК", type: "text", example: "ч. 2 ст. 190 УК РК", required: true },
-          { key: "compensation", label: "Возмещение вреда", type: "text", example: "ущерб 480 000 теңге возмещён полностью 01.12.2026, о чём составлена расписка", required: true },
+          { key: "compensation", label: "Возмещение вреда", type: "text", example: "ущерб 480 000 (четыреста восемьдесят тысяч) теңге возмещён полностью 01.12.2026, о чём составлена расписка", required: true },
           { key: "mediator", label: "Медиатор (если был)", type: "text", example: "Каримова А. Т." },
         ],
       },
@@ -193,9 +193,9 @@ export const CRIMINAL: Spec[] = [
       {
         title: "Отсрочка",
         fields: [
-          { key: "decision", label: "Решение (суд, дата, сумма)", type: "text", example: "решение СМЭС г. Алматы от 20.05.2026 о взыскании 5 111 900 теңге", required: true },
+          { key: "decision", label: "Решение (суд, дата, сумма)", type: "text", example: "решение СМЭС г. Алматы от 20.05.2026 о взыскании 5 111 900 (пять миллионов сто одиннадцать тысяч девятьсот) теңге", required: true },
           { key: "grounds", label: "Основания", type: "textarea", example: "арест счетов парализовал деятельность; ожидается оплата по госконтракту в январе 2027 года", required: true },
-          { key: "schedule", label: "Предлагаемый график", type: "textarea", example: "ежемесячно по 1 000 000 теңге с 25.01.2027 до полного погашения", required: true },
+          { key: "schedule", label: "Предлагаемый график", type: "textarea", example: "ежемесячно по 1 000 000 (один миллион) теңге с 25.01.2027 до полного погашения", required: true },
         ],
       },
     ],

@@ -15,6 +15,9 @@ describe("каталог", () => {
       expect(c!.subs, d.id).toContain(d.sub);
     }
   });
+  it("у каждого документа каталога есть конструктор", () => {
+    expect(DOCS.filter((d) => !templateFor(d)).map((d) => d.id)).toEqual([]);
+  });
   it("каждый шаблон привязан к документу каталога", () => {
     for (const t of TEMPLATES) expect(DOCS.some((d) => templateFor(d) === t.id), t.id).toBe(true);
   });

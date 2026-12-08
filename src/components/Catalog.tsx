@@ -72,7 +72,7 @@ export function Catalog() {
         <div>
           <p className="eyebrow">Право Республики Казахстан · редакции на 08.12.2026</p>
           <h1>Юридические документы: от претензии до кассационной жалобы</h1>
-          <p className="lead">Каталог из {DOCS.length} документов в {CATEGORIES.length} разделах. У каждого — адресат, применимые нормы, обязательные реквизиты и сроки. Готовые конструкторы собирают документ по анкете и выгружают .docx.</p>
+          <p className="lead">{DOCS.length} документов в {CATEGORIES.length} разделах. Для каждого — анкета, готовый текст с суммами и сроками прописью, ссылки на действующие нормы и выгрузка в .docx. Всё считается в браузере: данные никуда не отправляются.</p>
         </div>
         <dl className="stats">
           <div><dt>Документов</dt><dd>{DOCS.length}</dd></div>
@@ -87,7 +87,6 @@ export function Catalog() {
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Найти документ: «алименты», «АППК», «судебный исполнитель», «ТОО»…" aria-label="Поиск по документам" />
         <div className="chips" role="group" aria-label="Фильтр">
           <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>Все <span>{DOCS.length}</span></button>
-          <button type="button" aria-pressed={filter === "ready"} onClick={() => setFilter("ready")}>С конструктором <span>{ready}</span></button>
           <button type="button" aria-pressed={filter === "verified"} onClick={() => setFilter("verified")}>Нормы сверены <span>{verified}</span></button>
         </div>
       </div>
