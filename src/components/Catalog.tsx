@@ -28,7 +28,7 @@ function DocRow({ d, showCat }: { d: CatalogDoc; showCat?: boolean }) {
         <span className="doc-acts"><Checked text={d.acts} /></span>
         <span className="doc-badges">
           {!templateFor(d) && <span className="badge">{t("Справка")}</span>}
-          <span className={`badge ${ok ? "badge-ok" : "badge-check"}`} title={ok ? t("Акты сверены по реестру; цитаты в тексте сверить") : t("Есть акты для сверки")}>{ok ? t("Сверено") : t("Сверить")}</span>
+          <span className={`badge ${ok ? "badge-ok" : "badge-check"}`} title={ok ? t("Акты сверены по реестру") : t("Есть акты для сверки")}>{ok ? t("Сверено") : t("Сверить")}</span>
         </span>
       </AppLink>
     </li>

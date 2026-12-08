@@ -22,18 +22,28 @@ describe("цитаты норм в тексте", () => {
       }
     }
   });
-  it.each(SPECS.map((s) => s.doc))("%s: «В соответствии с … : «…»» и пометка «проверить»", (id) => {
+  it.each(SPECS.map((s) => s.doc))("%s: «В соответствии с … : «…»», сверенная цитата без пометки", (id) => {
     const t = text(id);
-    expect(t).toMatch(/В соответствии со? (пп\. \d+\) )?(п\.|ч\.|ст\.) [^:]+: «[^»]+»\[\d+\] \[проверить\]/);
+    expect(t).toMatch(/В соответствии со? (пп\. \d+\) )?(п\.|ч\.|ст\.) [^:]+: «[^»]+»\[\d+\]/);
+    expect(t).not.toMatch(/«[^»]+»\[\d+\] \[проверить\]/);
+  });
+  it("все нормы с цитатой сверены: статус, дата, источник", () => {
+    for (const n of Object.values(NORMS) as Norm[]) {
+      if (!n.quote) continue;
+      expect(n.status, n.id).toBe("verified");
+      expect(n.quoteChecked, n.id).toBe(true);
+      expect(n.source, n.id).toBeTruthy();
+    }
   });
   it("пометки убираются для чистовика, сноски остаются", async () => {
-    const t = getTemplate("contracts-01")!;
+    // Казахская цитата — перевод, поэтому в казахском документе пометка «тексеру» остаётся.
+    const t = TEMPLATES_KK.find((x) => x.id === "contracts-01")!;
     const doc = compose(t, { ...defaults(t), date: "2026-12-08" });
     expect(hasFlags(doc)).toBe(true);
     const clean = withoutFlags(doc);
     expect(hasFlags(clean)).toBe(false);
-    expect(toPlainText(clean)).not.toContain("[проверить]");
-    expect(toPlainText(clean)).toContain("п. 1 ст. 406 Гражданского кодекса Республики Казахстан");
+    expect(toPlainText(clean)).not.toContain("[тексеру]");
+    expect(toPlainText(clean)).toContain("Азаматтық кодексінің 406-бабының 1-тармағына");
     expect((await docxBuffer(clean)).subarray(0, 2).toString()).toBe("PK");
   });
 });

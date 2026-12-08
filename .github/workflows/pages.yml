@@ -25,9 +25,19 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm test
+      # Автотесты: подробный лог каждого теста виден в этом шаге.
+      - run: npx vitest run --reporter=verbose
       - run: npm run build:pages
       - run: npm run build:offline
+      # Проверка в настоящем браузере всех документов на двух языках. Упала — сайт не обновится.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      # Отчёт и скриншоты: вкладка Actions → запуск → Artifacts → e2e-report.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-report
+          path: e2e-report
       # офлайн-версия доступна с сайта: …/legal-lego/legal-lego.html
       - run: cp dist/legal-lego.html out/legal-lego.html && touch out/.nojekyll
       - uses: actions/configure-pages@v5

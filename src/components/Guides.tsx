@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { catalogFor } from "@/core/catalog";
 import type { Lang } from "@/core/i18n";
 import { getGuide, guidesFor, type Guide, type GuideStep } from "@/core/guides";
-import { NORMS, needsQuoteCheck, normLabel, normQuote, normSummary, type Norm, type NormId } from "@/core/norms";
+import { NORMS, needsCheck, normLabel, normQuote, normSummary, type Norm, type NormId } from "@/core/norms";
 import { AppLink } from "./link";
 import { AskLawyer } from "./Contacts";
 import { Checked } from "./Shell";
@@ -73,7 +73,7 @@ function stepsWord(n: number, lang: Lang = "ru") {
 function NormItem({ id }: { id: NormId }) {
   const { lang, t } = useLang();
   const n: Norm = NORMS[id];
-  const check = n.status === "unverified" || needsQuoteCheck(n);
+  const check = needsCheck(n, lang);
   return (
     <li className="norm">
       <span>{normLabel(n, lang)}. {normSummary(n, lang)}</span>

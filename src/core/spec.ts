@@ -24,7 +24,7 @@ import { formatRu, parseISO } from "./dates";
 import { catT, getDoc } from "./catalog";
 import { L, tr, type Lang } from "./i18n";
 import { countWords, dateWords, dateWordsKk, decimalWords, moneyWords, plural, words } from "./numbers";
-import { NORMS, needsQuoteCheck, normKk, type Norm, type NormId } from "./norms";
+import { NORMS, needsCheck, normKk, type Norm, type NormId } from "./norms";
 import { checkIinBin } from "./validators";
 import { matchWhen } from "./doc";
 import type { Block, CalcItem, Field, FieldGroup, FormData, Run, Template, Warning } from "./types";
@@ -228,13 +228,13 @@ export function quoteRuns(id: NormId, capital = true, lang: Lang = "ru"): Run[] 
     const k = normKk(id);
     const cite = k.cite ?? n.cite;
     const out: Run[] = [`${capital ? cite.charAt(0).toUpperCase() + cite.slice(1) : cite} сәйкес: «${k.quote ?? n.quote}»`, { norm: id }];
-    if (needsQuoteCheck(n) || n.status === "unverified" || !k.quote) out.push({ flag: "тексеру" });
+    if (needsCheck(n, "kk") || !k.quote) out.push({ flag: "тексеру" });
     return out;
   }
   // «в соответствии со ст. 268», но «с п. 1 ст. 272», «с ч. 1 ст. 8».
   const prep = /^ст\./.test(n.cite) ? "со" : "с";
   const out: Run[] = [`${capital ? "В" : "в"} соответствии ${prep} ${n.cite}: «${n.quote}»`, { norm: id }];
-  if (needsQuoteCheck(n) || n.status === "unverified") out.push({ flag: "проверить" });
+  if (needsCheck(n)) out.push({ flag: "проверить" });
   return out;
 }
 
@@ -526,6 +526,7 @@ export function localizeSpec(spec: Spec, kk: KkSpec): Spec {
     lang: "kk",
     title: kk.title,
     heading: kk.heading,
+    description: spec.description && tr(spec.description, "kk"),
     variant: spec.variant && {
       label: kk.variant?.label ?? (spec.variant.label && tr(spec.variant.label, "kk")),
       options: spec.variant.options.map((o) => ({ ...o, label: kk.variant?.options[o.value]?.label ?? o.label, heading: o.heading && (kk.variant?.options[o.value]?.heading ?? o.heading) })),

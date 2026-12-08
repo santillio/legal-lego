@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { compose, defaults, hasBlanks, hasFlags, matchWhen, startData, toPlainText, withoutFlags } from "@/core/doc";
-import { NORMS, needsQuoteCheck, normLabel, normQuote, normSummary, type Norm } from "@/core/norms";
+import { NORMS, needsCheck, normLabel, normQuote, normSummary, type Norm } from "@/core/norms";
 import type { Lang } from "@/core/i18n";
 import { getTemplate } from "@/core/templates";
 import type { Field, FormData } from "@/core/types";
@@ -69,7 +69,7 @@ export function Builder({ templateId }: { templateId: string }) {
   const warnings = useMemo(() => t.validate(data), [t, data]);
   const calc = t.calc?.(data) ?? [];
   const blocked = hasBlanks(doc) || warnings.some((w) => w.level === "error");
-  const isUnverified = (n: Norm) => n.status === "unverified" || needsQuoteCheck(n);
+  const isUnverified = (n: Norm) => needsCheck(n, doc.lang);
   const unverified = doc.norms.filter((n) => isUnverified(NORMS[n])).length;
 
   async function download() {
@@ -192,7 +192,7 @@ export function Builder({ templateId }: { templateId: string }) {
               </div>
             );
           })}
-          {unverified > 0 && <p className="muted small">{ui("Нормы с пометкой «проверить»: номер статьи и цитата набраны по памяти. Юрист сверяет их с adilet.zan.kz до отправки документа.")}</p>}
+          {unverified > 0 && <p className="muted small">{ui("Нормы с пометкой «проверить» не сверены с официальным текстом (в казахском документе — цитаты в переводе). Юрист сверяет их с adilet.zan.kz до отправки документа.")}</p>}
           {docLang === "kk" && <p className="muted small">{ui("Казахский текст документа переведён автоматически: перед отправкой его вычитывает юрист, владеющий казахским языком.")}</p>}
           {(hasFlags(full)) && (
             <label className="chk small">

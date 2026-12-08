@@ -1,0 +1,110 @@
+/**
+ * Проверка в настоящем браузере (Chromium через Playwright) по собранному офлайн-файлу dist/legal-lego.html.
+ * Запуск: npm run build:offline && npm run e2e
+ *
+ * Для каждого из 136 документов, на русском и казахском, для каждого вида документа:
+ *  - страница открывается без ошибок в консоли;
+ *  - в тексте нет «undefined», «NaN» и сырой разметки шаблона;
+ *  - каждое подсвеченное место в документе открывается для правки по клику;
+ *  - в русском документе у цитат норм нет пометки «проверить» (все цитаты сверены).
+ * Итог пишется в e2e-report/report.md (и в сводку GitHub Actions), скриншоты — в e2e-report/*.png.
+ * Если есть хоть одна проблема, скрипт завершается с ошибкой и деплой не идёт.
+ */
+const fs = require("node:fs");
+const path = require("node:path");
+const { chromium } = require("playwright");
+
+const root = path.resolve(__dirname, "..");
+const file = "file://" + path.join(root, "dist", "legal-lego.html");
+const outDir = path.join(root, "e2e-report");
+const registry = JSON.parse(fs.readFileSync(path.join(root, "src/core/registry.json"), "utf8"));
+const IDS = registry.docs.map((d) => d.id);
+const SHOTS = new Set(["claims-02", "complaints-07", "applications-11", "contracts-01", "poa-01"]);
+
+(async () => {
+  fs.mkdirSync(outDir, { recursive: true });
+  const started = Date.now();
+  const browser = await chromium.launch();
+  const problems = [];
+  const rows = [];
+  let views = 0;
+  let clicks = 0;
+  for (const lang of ["ru", "kk"]) {
+    const ctx = await browser.newContext({ viewport: { width: 1300, height: 900 } });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+    await page.goto(file);
+    await page.evaluate((l) => {
+      localStorage.setItem("lc-kz:lang", l);
+      localStorage.setItem("lc-kz:notice", "1");
+    }, lang);
+    for (const id of IDS) {
+      await page.goto(`${file}#/d/${id}`);
+      await page.reload();
+      const sheet = page.locator("article.sheet");
+      if (!(await sheet.count())) {
+        rows.push([lang, id, "справка", "—", "—", "—"]);
+        continue;
+      }
+      const sel = page.locator(`select#${id}-variant`);
+      const variants = (await sel.count()) ? await sel.locator("option").evaluateAll((os) => os.map((o) => o.value)) : [""];
+      for (const v of variants) {
+        if (v) {
+          await sel.selectOption(v);
+          await page.waitForTimeout(30);
+        }
+        const name = `${lang} ${id}${v ? " " + v : ""}`;
+        const text = await sheet.innerText();
+        if (/(^|\n)@[\w|]+ /.test(text) || /\{\w+(:\w+)?\}|\[\[/.test(text)) problems.push(`${name}: сырая разметка шаблона`);
+        if (/undefined|NaN/.test(text)) problems.push(`${name}: undefined/NaN в тексте`);
+        const quoteFlags = (text.match(/»\s*\d*\s*проверить/g) || []).length;
+        if (lang === "ru" && quoteFlags) problems.push(`${name}: у цитаты осталась пометка «проверить»`);
+        const fields = page.locator("article.sheet .fld");
+        const n = await fields.count();
+        let opened = 0;
+        for (let i = 0; i < n; i++) {
+          await fields.nth(i).click();
+          if (await page.locator("article.sheet .inline-edit input, article.sheet .inline-edit textarea, article.sheet .inline-edit select").count()) opened++;
+          else problems.push(`${name}: место ${i + 1} не открылось для правки`);
+          await page.keyboard.press("Escape");
+        }
+        clicks += opened;
+        views++;
+        const flags = (text.match(/проверить|тексеру/g) || []).length;
+        rows.push([lang, id, v || "—", String(n), `${opened}/${n}`, String(flags)]);
+      }
+      if (SHOTS.has(id)) await page.screenshot({ path: path.join(outDir, `${lang}-${id}.png`), fullPage: true });
+    }
+    if (errors.length) problems.push(`${lang}: ошибки в консоли браузера: ${[...new Set(errors)].slice(0, 5).join(" | ")}`);
+    await ctx.close();
+  }
+  await browser.close();
+
+  const secs = Math.round((Date.now() - started) / 1000);
+  const report = [
+    `# Проверка в браузере`,
+    ``,
+    `Дата: ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC. Время: ${secs} с.`,
+    `Документов: ${IDS.length}, видов документа на двух языках: ${views}, кликов по местам правки: ${clicks}.`,
+    ``,
+    problems.length ? `## Проблемы (${problems.length})\n\n${problems.map((p) => `- ${p}`).join("\n")}` : `## Проблем нет`,
+    ``,
+    `## По документам`,
+    ``,
+    `«Пометки» — сколько раз в тексте стоит «проверить»/«тексеру» (в казахском остаются у цитат: перевод не сверен с официальным казахским текстом).`,
+    ``,
+    `| Язык | Документ | Вид | Мест правки | Открылось | Пометки |`,
+    `|---|---|---|---|---|---|`,
+    ...rows.map((r) => `| ${r.join(" | ")} |`),
+    ``,
+  ].join("\n");
+  fs.writeFileSync(path.join(outDir, "report.md"), report);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, report.split("## По документам")[0]);
+  console.log(`видов: ${views}, кликов: ${clicks}, проблем: ${problems.length}, ${secs} с`);
+  if (problems.length) {
+    console.log(problems.join("\n"));
+    process.exit(1);
+  }
+})();

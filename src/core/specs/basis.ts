@@ -1,6 +1,6 @@
 /**
  * Правовое основание документов: нормы с цитатами, которые вставляются в текст
- * («В соответствии с п. … ст. … : «…»»). Номера и цитаты — по памяти, с пометкой «проверить».
+ * («В соответствии с п. … ст. … : «…»»). Номера и цитаты сверены 08.12.2026 (см. norms.ts).
  * Договоры и доверенности задают basis в своих спецификациях.
  */
 import type { NormId } from "../norms";
@@ -50,7 +50,7 @@ export const BASIS: Record<string, NormId[]> = {
   "complaints-04": ["appk91"],
   "complaints-05": ["appk91"],
   "complaints-06": ["appk91", "appk76"],
-  "complaints-07": ["gpk250"],
+  "complaints-07": ["enforcement127"],
   "complaints-08": ["appk76"],
   "complaints-09": ["gpk8"],
   "complaints-10": ["appk76"],

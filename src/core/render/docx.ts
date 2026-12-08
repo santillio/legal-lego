@@ -7,7 +7,7 @@ import {
   TabStopType,
   TextRun,
 } from "docx";
-import { NORMS, needsQuoteCheck, normLabel, normSummary, type Norm } from "../norms";
+import { NORMS, needsCheck, normLabel, normSummary, type Norm } from "../norms";
 import { L } from "../i18n";
 import { hasFlags } from "../doc";
 import type { DocModel, Run } from "../types";
@@ -70,7 +70,7 @@ function buildDocx(doc: DocModel): Document {
     const draft = hasFlags(doc);
     doc.norms.forEach((id, i) => {
       const n2: Norm = NORMS[id];
-      const mark = draft && (n2.status === "unverified" || needsQuoteCheck(n2)) ? (doc.lang === "kk" ? " [тексеру]" : " [проверить]") : "";
+      const mark = draft && needsCheck(n2, doc.lang) ? (doc.lang === "kk" ? " [тексеру]" : " [проверить]") : "";
       children.push(new Paragraph({ children: [new TextRun({ text: `${i + 1}. ${normLabel(n2, doc.lang)} — ${normSummary(n2, doc.lang)}${mark}`, font: FONT, size: 22 })] }));
     });
   }

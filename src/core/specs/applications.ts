@@ -291,7 +291,7 @@ export const APPLICATIONS: Spec[] = [
           { key: "newPosition", label: "Новая должность (подразделение)", type: "text", example: "старший менеджер по продажам отдела оптовых продаж", required: true, when: "variant:transfer" },
           { key: "transferFrom", label: "С какой даты перевод", type: "date", example: "2027-01-10", required: true, when: "variant:transfer" },
           { key: "transferReason", label: "Причина перевода (если нужна)", type: "text", example: "", when: "variant:transfer" },
-          { key: "lastDay", label: "Последний рабочий день", type: "date", example: "2027-01-31", required: true, when: "variant:dismiss", hint: "Работник предупреждает работодателя письменно не позднее чем за 1 (один) месяц, если трудовым договором не установлен иной срок" },
+          { key: "lastDay", label: "Последний рабочий день", type: "date", example: "2027-01-31", required: true, when: "variant:dismiss", hint: "Работник предупреждает работодателя не менее чем за 1 (один) месяц, кроме случаев п. 3 ст. 56 ТК" },
           { key: "dismissReason", label: "Причина (если хотите указать)", type: "text", example: "", when: "variant:dismiss" },
           { key: "ask", label: "Прошу", type: "textarea", example: "выдать справку с места работы с указанием должности и стажа", required: true, when: "variant:other" },
         ],

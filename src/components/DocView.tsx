@@ -55,7 +55,11 @@ export function DocView({ id }: { id: string }) {
         <div className="doc-badges">
           {!tpl && <span className="badge">{t("Справка")}</span>}
           <span className={`badge ${ok ? "badge-ok" : "badge-check"}`} title={t("Статус актов по реестру НПА")}>{ok ? t("Акты сверены") : t("Есть акты для сверки")}</span>
-          {tpl && <span className="badge badge-check" title={t("Номера статей и цитаты в тексте набраны по памяти")}>{t("Цитаты: сверить")}</span>}
+          {tpl && (lang === "kk" ? (
+            <span className="badge badge-check" title={t("Цитаты на казахском — перевод, не официальный текст")}>{t("Цитаты: сверить")}</span>
+          ) : (
+            <span className="badge badge-ok" title={t("Номера статей и цитаты сверены с действующими редакциями 08.12.2026")}>{t("Цитаты сверены")}</span>
+          ))}
         </div>
       </header>
 

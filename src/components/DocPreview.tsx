@@ -50,7 +50,7 @@ function R({ r, doc, at }: { r: Run; doc: DocModel; at: string }) {
   const { t } = useLang();
   if (typeof r === "string") return <>{r}</>;
   if ("norm" in r) return <sup>{doc.norms.indexOf(r.norm) + 1}</sup>;
-  if ("flag" in r) return <span className="flag" title={t("Номер статьи и цитата набраны по памяти: сверьте с adilet.zan.kz")}>{r.flag}</span>;
+  if ("flag" in r) return <span className="flag" title={t("Не сверено с официальным текстом: сверьте с adilet.zan.kz")}>{r.flag}</span>;
   const field = r.field && e?.fields[r.field] ? r.field : null;
   const inner = "blank" in r ? r.blank : r.text;
   const cls = "blank" in r ? "blank" : undefined;
