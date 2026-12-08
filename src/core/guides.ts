@@ -5,6 +5,8 @@
  * Сверенные факты помечены источником в sources гайда.
  */
 import type { NormId } from "./norms";
+import type { Lang } from "./i18n";
+import kkData from "./kk/guides.json";
 
 export interface GuideStep {
   title: string;
@@ -817,7 +819,24 @@ export const GUIDES: Guide[] = [
   },
 ];
 
-export const getGuide = (id: string) => GUIDES.find((g) => g.id === id);
+/** Казахский перевод строк гайдов: русская строка → казахская. */
+const KK = kkData as Record<string, string>;
+const tk = (s: string) => KK[s] ?? s;
+const tko = (s?: string) => (s ? tk(s) : s);
+const GUIDES_KK: Guide[] = GUIDES.map((g) => ({
+  ...g,
+  title: tk(g.title),
+  who: tk(g.who),
+  summary: tk(g.summary),
+  time: tk(g.time),
+  steps: g.steps.map((s) => ({ ...s, title: tk(s.title), text: tk(s.text), fill: s.fill?.map(tk), where: tko(s.where), term: tko(s.term), fee: tko(s.fee), attach: s.attach?.map(tk) })),
+  pitfalls: g.pitfalls?.map(tk),
+  sources: g.sources?.map(tk),
+}));
+
+export const guidesFor = (lang: Lang = "ru") => (lang === "kk" ? GUIDES_KK : GUIDES);
+
+export const getGuide = (id: string, lang: Lang = "ru") => guidesFor(lang).find((g) => g.id === id);
 
 /** Гайды, где упоминается документ. */
-export const guidesForDoc = (docId: string) => GUIDES.filter((g) => g.steps.some((s) => s.docs?.includes(docId)));
+export const guidesForDoc = (docId: string, lang: Lang = "ru") => guidesFor(lang).filter((g) => g.steps.some((s) => s.docs?.includes(docId)));

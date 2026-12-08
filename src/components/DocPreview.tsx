@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { DocModel, Field, FormData, Run } from "@/core/types";
+import { useLang } from "./lang";
 
 /** Правка значений прямо в документе: клик по подсвеченному месту открывает поле на месте. */
 interface Edit {
@@ -46,9 +47,10 @@ function InlineInput({ f, e }: { f: Field; e: Edit }) {
 
 function R({ r, doc, at }: { r: Run; doc: DocModel; at: string }) {
   const e = useContext(EditCtx);
+  const { t } = useLang();
   if (typeof r === "string") return <>{r}</>;
   if ("norm" in r) return <sup>{doc.norms.indexOf(r.norm) + 1}</sup>;
-  if ("flag" in r) return <span className="flag" title="Номер статьи и цитата набраны по памяти: сверьте с adilet.zan.kz">{r.flag}</span>;
+  if ("flag" in r) return <span className="flag" title={t("Номер статьи и цитата набраны по памяти: сверьте с adilet.zan.kz")}>{r.flag}</span>;
   const field = r.field && e?.fields[r.field] ? r.field : null;
   const inner = "blank" in r ? r.blank : r.text;
   const cls = "blank" in r ? "blank" : undefined;
@@ -63,7 +65,7 @@ function R({ r, doc, at }: { r: Run; doc: DocModel; at: string }) {
       className={`fld${cls ? ` ${cls}` : ""}`}
       role="button"
       tabIndex={0}
-      title={`Изменить: ${e.fields[field].label}`}
+      title={`${t("Изменить")}: ${e.fields[field].label}`}
       onClick={() => e.setActive(at)}
       onKeyDown={(ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); e.setActive(at); } }}
     >{content}</span>

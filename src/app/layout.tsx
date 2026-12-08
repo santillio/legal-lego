@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { NextLinks } from "@/components/NextLinks";
-import { themeBootScript } from "@/components/ThemeToggle";
+import { bootScript } from "./boot";
 import "./fonts.css";
 import "./globals.css";
 
@@ -15,7 +15,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ru" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body>
         <NextLinks>{children}</NextLinks>

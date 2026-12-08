@@ -1,7 +1,7 @@
 /**
  * Числа прописью для юридических документов.
  * Правило оформления: после цифр — расшифровка в скобках, «167 (сто шестьдесят семь)».
- * lang 'ru' используется в шаблонах; 'kk' — задел под казахоязычные шаблоны.
+ * lang 'ru' — русские документы, 'kk' — казахские («167 (бір жүз алпыс жеті)»).
  */
 
 export type Lang = "ru" | "kk";
@@ -93,17 +93,51 @@ export function words(value: number, opts: { fem?: boolean; lang?: Lang } = {}):
 
 const group = (n: number) => new Intl.NumberFormat("ru-RU").format(n).replace(/ | /g, " ");
 
-/** «4 850 000 (четыре миллиона восемьсот пятьдесят тысяч) теңге 00 тиын» */
-export function moneyWords(amount: number, currency = "теңге", minor = "тиын"): string {
+/** «4 850 000 (четыре миллиона восемьсот пятьдесят тысяч) теңге 00 тиын»; в казахском — «(төрт миллион сегіз жүз елу мың)». */
+export function moneyWords(amount: number, lang: Lang = "ru"): string {
   const cents = Math.round((Number(amount) || 0) * 100);
   const whole = Math.floor(cents / 100);
   const rest = cents % 100;
-  return `${group(whole)} (${words(whole)}) ${currency} ${String(rest).padStart(2, "0")} ${minor}`;
+  return `${group(whole)} (${words(whole, { lang })}) теңге ${String(rest).padStart(2, "0")} тиын`;
 }
 
-/** «15 (пятнадцать) рабочих дней» — именительный падеж. */
-export function countWords(n: number, forms: Forms, fem = false): string {
-  return `${n} (${words(n, { fem })}) ${plural(n, forms)}`;
+/**
+ * «15 (пятнадцать) рабочих дней» — именительный падеж.
+ * В казахском после числа существительное не меняется: forms — одна форма, «15 (он бес) жұмыс күні».
+ */
+export function countWords(n: number, forms: Forms | string, fem = false, lang: Lang = "ru"): string {
+  if (typeof forms === "string") return `${n} (${words(n, { lang })}) ${forms}`;
+  return `${n} (${words(n, { fem, lang })}) ${plural(n, forms)}`;
+}
+
+const FRACTION_KK = ["", "оннан", "жүзден", "мыңнан"];
+
+/** Десятичная дробь по-казахски: «0,1 (нөл бүтін оннан бір)». */
+function decimalWordsKk(value: number): string {
+  const [intPart, fracRaw = ""] = String(Number(value) || 0).split(".");
+  const i = Number(intPart);
+  const frac = fracRaw.slice(0, 3);
+  if (!frac) return `${intPart} (${words(i, { lang: "kk" })})`;
+  return `${intPart},${frac} (${words(i, { lang: "kk" })} бүтін ${FRACTION_KK[frac.length]} ${words(Number(frac), { lang: "kk" })})`;
+}
+
+/** Порядковое числительное по-казахски: последнее слово получает -ыншы/-інші/-ншы/-нші. */
+export function ordinalKk(n: number): string {
+  const w = words(n, { lang: "kk" }).split(" ");
+  const last = w.pop()!;
+  const ORD: Record<string, string> = {
+    бір: "бірінші", екі: "екінші", үш: "үшінші", төрт: "төртінші", бес: "бесінші", алты: "алтыншы", жеті: "жетінші", сегіз: "сегізінші", тоғыз: "тоғызыншы",
+    он: "оныншы", жиырма: "жиырмасыншы", отыз: "отызыншы", қырық: "қырқыншы", елу: "елуінші", алпыс: "алпысыншы", жетпіс: "жетпісінші", сексен: "сексенінші", тоқсан: "тоқсаныншы",
+    жүз: "жүзінші", мың: "мыңыншы", миллион: "миллионыншы",
+  };
+  return [...w, ORD[last] ?? last].join(" ");
+}
+
+const MONTHS_KK = ["қаңтар", "ақпан", "наурыз", "сәуір", "мамыр", "маусым", "шілде", "тамыз", "қыркүйек", "қазан", "қараша", "желтоқсан"];
+
+/** «2026 жылғы 8 желтоқсан» прописью: «екі мың жиырма алтыншы жылғы сегізінші желтоқсан». */
+export function dateWordsKk(d: Date): string {
+  return `${ordinalKk(d.getFullYear())} жылғы ${ordinalKk(d.getDate())} ${MONTHS_KK[d.getMonth()]}`;
 }
 
 const FRACTION: Record<number, Forms> = {
@@ -113,7 +147,8 @@ const FRACTION: Record<number, Forms> = {
 };
 
 /** «0,1 (ноль целых одна десятая)»; до трёх знаков после запятой. */
-export function decimalWords(value: number): string {
+export function decimalWords(value: number, lang: Lang = "ru"): string {
+  if (lang === "kk") return decimalWordsKk(value);
   const [intPart, fracRaw = ""] = String(Number(value) || 0).split(".");
   const i = Number(intPart);
   const frac = fracRaw.slice(0, 3);

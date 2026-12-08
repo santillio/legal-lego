@@ -1,18 +1,24 @@
 import type { CatalogDoc } from "../catalog";
-import { fromSpec, type Spec } from "../spec";
+import type { Lang } from "../i18n";
+import { fromSpec, localizeSpec, type Spec } from "../spec";
 import { SPECS } from "../specs";
+import { KK_SPECS } from "../specs/kk";
 import type { Template } from "../types";
-import { appealAppk } from "./appeal-appk";
-import { claimDebt } from "./claim-debt";
-import { powerOfAttorney } from "./power-of-attorney";
+import { appealAppk, appealAppkKk } from "./appeal-appk";
+import { claimDebt, claimDebtKk } from "./claim-debt";
+import { powerOfAttorney, powerOfAttorneyKk } from "./power-of-attorney";
 
 /** Шаблоны, написанные вручную (со своими расчётами). У них id не совпадает с id документа. */
 export const LEGACY: Template[] = [claimDebt, appealAppk, powerOfAttorney];
+const LEGACY_KK: Template[] = [claimDebtKk, appealAppkKk, powerOfAttorneyKk];
 
 export const TEMPLATES: Template[] = [...LEGACY, ...SPECS.map((s: Spec) => fromSpec(s))];
 
-export function getTemplate(id: string): Template | undefined {
-  return TEMPLATES.find((t) => t.id === id);
+/** Казахские версии: у каждой спецификации есть перевод текста (проверяется тестом). */
+export const TEMPLATES_KK: Template[] = [...LEGACY_KK, ...SPECS.filter((s) => KK_SPECS[s.doc]).map((s) => fromSpec(localizeSpec(s, KK_SPECS[s.doc])))];
+
+export function getTemplate(id: string, lang: Lang = "ru"): Template | undefined {
+  return (lang === "kk" ? TEMPLATES_KK.find((t) => t.id === id) : undefined) ?? TEMPLATES.find((t) => t.id === id);
 }
 
 /** id конструктора для документа каталога, если он есть. */

@@ -2,6 +2,7 @@ import { addDays, daysBetween, formatRu, parseISO } from "../dates";
 import { val } from "../doc";
 import { quoteRuns } from "../spec";
 import { countWords, decimalWords, moneyWords } from "../numbers";
+import { kkTemplate } from "./kk";
 import { checkIinBin } from "../validators";
 import type { Block, FormData, Template, Warning } from "../types";
 
@@ -151,3 +152,70 @@ export const claimDebt: Template = {
     return blocks;
   },
 };
+
+export const claimDebtKk: Template = kkTemplate(claimDebt, "Борышты өндіріп алу туралы талап-арыз", (d) => {
+  const c = claimCalc(d);
+  const blocks: Block[] = [
+    {
+      kind: "address",
+      lines: [
+        [val(d, "toName", "борышкер")],
+        ["БСН/ЖСН ", val(d, "toBin", "БСН")],
+        [val(d, "toAddr", "мекенжайы")],
+        [""],
+        [{ text: "Жіберуші: ", bold: true }, val(d, "fromName", "жіберуші")],
+        ["БСН/ЖСН ", val(d, "fromBin", "БСН")],
+        [val(d, "fromAddr", "мекенжайы")],
+      ],
+    },
+    { kind: "title", lines: ["ТАЛАП-АРЫЗ", "берешекті төлеу туралы"] },
+    {
+      kind: "p",
+      runs: [
+        val(d, "fromName", "жіберуші"), " мен ", val(d, "toName", "борышкер"), " арасында ",
+        d.contractDate ? { text: formatRu(parseISO(d.contractDate)), field: "contractDate" } : { blank: "шарттың күні", field: "contractDate" },
+        " № ", val(d, "contract", "нөмірі"), " шарт (бұдан әрі — Шарт) жасалды, оның мәні — ", val(d, "subject", "мәні"), ".",
+      ],
+    },
+    {
+      kind: "p",
+      runs: [
+        "Шарт бойынша біздің тарапымыздан міндеттемелер толық көлемде орындалды. Төлеу мерзімі ",
+        c.due ? { text: formatRu(c.due), field: "due" } : { blank: "төлеу мерзімі", field: "due" },
+        " өтті, алайда ", { text: moneyWords(c.debt, "kk"), bold: true, field: "debt" },
+        " мөлшеріндегі берешек осы уақытқа дейін өтелген жоқ. Міндеттеме тиісінше және белгіленген мерзімде орындалуға тиіс",
+        { norm: "gk272" }, ".",
+      ],
+    },
+  ];
+  if (c.penalty > 0)
+    blocks.push({
+      kind: "p",
+      runs: [
+        `Мерзімді ${countWords(c.overdue, "күн", false, "kk")} өткізгені үшін Шарттың талаптары бойынша күніне `,
+        { text: `${decimalWords(c.rate, "kk")} пайыз`, field: "penalty" }, " есебінен ",
+        { text: moneyWords(c.penalty, "kk"), bold: true }, " мөлшерінде тұрақсыздық айыбы есептелді", { norm: "gk293" }, ".",
+      ],
+    });
+  blocks.push(
+    { kind: "p", runs: [...quoteRuns("gk272", true, "kk"), "."] },
+    { kind: "p", runs: [...quoteRuns("gk353", true, "kk"), "."] },
+    {
+      kind: "p",
+      runs: [
+        "Жоғарыда баяндалғанның негізінде ", { text: formatRu(c.payBy), field: "answerDays" }, " дейінгі мерзімде Шартта көрсетілген деректемелер бойынша ",
+        { text: moneyWords(c.total, "kk"), bold: true }, " аударуды талап етеміз.",
+      ],
+    },
+    {
+      kind: "p",
+      runs: [
+        "Талап орындалмаған жағдайда біз берешекті, тұрақсыздық айыбын өндіріп алу және сот шығыстарын өтеу туралы талаппен сотқа жүгінуге мәжбүр боламыз",
+        { norm: "gk353" }, ". Талап қою мерзімі өткен жоқ", { norm: "gk178" }, ".",
+      ],
+    },
+    { kind: "sign", left: [val(d, "signer", "қол қоюшы")], right: "______________" },
+    { kind: "p", runs: [val(d, "city", "қала"), " қ., ", { text: formatRu(c.date), field: "date" }], align: "left" },
+  );
+  return blocks;
+});

@@ -6,6 +6,9 @@
  * Источник истины — реестр НПА проекта (Claude Doc «Реестр документов и НПА РК»).
  */
 
+import type { Lang } from "./i18n";
+import { ACTS_KK, TEXT_KK, articleKk } from "./kk/norms";
+
 export type NormStatus = "verified" | "unverified";
 
 export interface Norm {
@@ -157,9 +160,42 @@ export const NORMS = { ...BASE, ...ARTICLES };
 
 export type NormId = keyof typeof NORMS;
 
-export function normLabel(n: Norm): string {
+/** Казахские тексты нормы: акт, статья, суть, ссылка в дательном падеже («…1-тармағына»), цитата. */
+export interface NormKk {
+  act: string;
+  article?: string;
+  summary: string;
+  cite?: string;
+  quote?: string;
+}
+
+export function normKk(id: NormId): Partial<NormKk> {
+  const n: Norm = NORMS[id];
+  if (!n) return {};
+  const act = ACTS_KK[n.act];
+  const t = TEXT_KK[id];
+  const art = n.article ? articleKk(n.article) : undefined;
+  return {
+    act: act?.[0],
+    article: art?.[0],
+    summary: t?.[0],
+    cite: act && art && n.cite ? `${act[1]} ${art[1]}` : undefined,
+    quote: t?.[1],
+  };
+}
+
+export function normLabel(n: Norm, lang: Lang = "ru"): string {
+  if (lang === "kk") {
+    const k = normKk(n.id as NormId);
+    const act = k.act ?? n.act;
+    const art = k.article ?? n.article;
+    return art ? `${act}, ${art}` : act;
+  }
   return n.article ? `${n.act}, ${n.article}` : n.act;
 }
+
+export const normSummary = (n: Norm, lang: Lang = "ru") => (lang === "kk" ? normKk(n.id as NormId).summary ?? n.summary : n.summary);
+export const normQuote = (n: Norm, lang: Lang = "ru") => (lang === "kk" ? normKk(n.id as NormId).quote ?? n.quote : n.quote);
 
 /** Цитата набрана по памяти и не сверена: в документе ставится пометка «проверить». */
 export function needsQuoteCheck(n: Norm): boolean {

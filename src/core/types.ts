@@ -16,6 +16,7 @@ export type Block =
   | { kind: "sign"; left: Run[]; right: string };
 
 export interface DocModel {
+  lang?: "ru" | "kk";
   blocks: Block[];
   /** Нормы в порядке первой сноски; номер сноски = индекс + 1. */
   norms: NormId[];
@@ -56,6 +57,8 @@ export interface Template {
   title: string;
   category: string;
   description: string;
+  /** Язык текста документа. */
+  lang?: "ru" | "kk";
   groups: FieldGroup[];
   /** Сводные расчёты для панели (в документ не попадают). */
   calc?: (d: FormData) => CalcItem[];

@@ -2,24 +2,30 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { compose, defaults, hasBlanks, hasFlags, startData, toPlainText, withoutFlags } from "@/core/doc";
-import { NORMS, needsQuoteCheck, normLabel, type Norm } from "@/core/norms";
+import { NORMS, needsQuoteCheck, normLabel, normQuote, normSummary, type Norm } from "@/core/norms";
+import type { Lang } from "@/core/i18n";
 import { getTemplate } from "@/core/templates";
 import type { Field, FormData } from "@/core/types";
 import { DocPreview } from "./DocPreview";
+import { useLang } from "./lang";
 
 // v2: черновики больше не стартуют с примерных данных.
 const KEY = (id: string) => `lc-kz:draft2:${id}`;
 const FLAGS_KEY = "lc-kz:flags";
 
 // Латиница в имени файла: часть браузеров отбрасывает кириллицу в атрибуте download.
-const TR: Record<string, string> = { а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "kh", ц: "ts", ч: "ch", ш: "sh", щ: "shch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya" };
+const TR: Record<string, string> = { а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "kh", ц: "ts", ч: "ch", ш: "sh", щ: "shch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya", ә: "a", ғ: "g", қ: "q", ң: "n", ө: "o", ұ: "u", ү: "u", һ: "h", і: "i" };
 function fileName(title: string, date?: string): string {
   const base = title.toLowerCase().split("").map((c) => TR[c] ?? c).join("").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   return `${base}${date ? `_${date}` : ""}.docx`;
 }
 
 export function Builder({ templateId }: { templateId: string }) {
-  const t = getTemplate(templateId)!;
+  const { lang, t: ui } = useLang();
+  // Язык документа: по умолчанию — язык интерфейса, можно переключить отдельно. Черновик общий для обоих языков.
+  const [docLang, setDocLang] = useState<Lang>(lang);
+  useEffect(() => setDocLang(lang), [lang]);
+  const t = getTemplate(templateId, docLang)!;
   const [data, setData] = useState<FormData>(() => startData(t));
   const [msg, setMsg] = useState("");
   const [flags, setFlags] = useState(true);
@@ -82,21 +88,29 @@ export function Builder({ templateId }: { templateId: string }) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(toPlainText(doc));
-      setMsg("Текст скопирован.");
+      setMsg(ui("Текст скопирован."));
     } catch {
-      setMsg("Браузер не дал скопировать — выделите текст вручную.");
+      setMsg(ui("Браузер не дал скопировать — выделите текст вручную."));
     }
   }
 
-  const reset = (to: FormData) => {
-    setData(to);
-    try { localStorage.setItem(KEY(t.id), JSON.stringify(to)); } catch {}
+  // Удаляет черновик этого шаблона из браузера (см. «Хранение данных в браузере»).
+  const removeDraft = () => {
+    setData(startData(t));
+    try { localStorage.removeItem(KEY(t.id)); } catch {}
+    setMsg(ui("Черновик удалён из браузера."));
   };
 
   return (
     <div className="builder">
       <form className="form" onSubmit={(e) => e.preventDefault()}>
-        <h2 className="form-title">Анкета</h2>
+        <div className="form-top">
+          <h2 className="form-title">{ui("Анкета")}</h2>
+          <div className="lang-switch small" role="group" aria-label={ui("Язык документа")} title={ui("Язык документа")}>
+            <button type="button" aria-pressed={docLang === "ru"} onClick={() => setDocLang("ru")}>RU</button>
+            <button type="button" aria-pressed={docLang === "kk"} onClick={() => setDocLang("kk")}>ҚАЗ</button>
+          </div>
+        </div>
         {t.groups.map((g) => (
           <fieldset key={g.title}>
             <legend>{g.title}</legend>
@@ -135,10 +149,10 @@ export function Builder({ templateId }: { templateId: string }) {
           </fieldset>
         ))}
         <div className="actions">
-          <button type="button" className="pri" onClick={download} disabled={blocked} title={blocked ? "Заполните поля и исправьте ошибки" : undefined}>Скачать .docx</button>
-          <button type="button" onClick={copy}>Копировать</button>
-          <button type="button" onClick={() => window.print()}>Печать</button>
-          <button type="button" onClick={() => reset(startData(t))}>Очистить</button>
+          <button type="button" className="pri" onClick={download} disabled={blocked} title={blocked ? ui("Заполните поля и исправьте ошибки") : undefined}>{ui("Скачать .docx")}</button>
+          <button type="button" onClick={copy}>{ui("Копировать")}</button>
+          <button type="button" onClick={() => window.print()}>{ui("Печать")}</button>
+          <button type="button" onClick={removeDraft}>{ui("Удалить черновик")}</button>
         </div>
         <p role="status" className="muted">{msg}</p>
       </form>
@@ -146,7 +160,7 @@ export function Builder({ templateId }: { templateId: string }) {
       <div className="side">
         <DocPreview doc={doc} edit={{ data, fields, update }} />
         <section className="notes">
-          <h3>Проверки и нормы</h3>
+          <h3>{ui("Проверки и нормы")}</h3>
           {warnings.map((w, i) => <p key={i} className={w.level === "error" ? "err" : "warn"}>{w.text}</p>)}
           {calc.length > 0 && (
             <div className="calc">{calc.map((c) => <div key={c.label}><small>{c.label}</small><strong>{c.value}</strong></div>)}</div>
@@ -156,17 +170,18 @@ export function Builder({ templateId }: { templateId: string }) {
             return (
               <div key={id} className="norm">
                 <b>{i + 1}</b>
-                <span>{normLabel(n)}. {n.summary}</span>
-                <span className={`tag ${isUnverified(n) ? "no" : "ok"}`}>{isUnverified(n) ? "проверить" : "сверено"}</span>
-                {n.quote && <q className="norm-quote">{n.quote}</q>}
+                <span>{normLabel(n, docLang)}. {normSummary(n, docLang)}</span>
+                <span className={`tag ${isUnverified(n) ? "no" : "ok"}`}>{isUnverified(n) ? ui("проверить") : ui("сверено")}</span>
+                {n.quote && <q className="norm-quote">{normQuote(n, docLang)}</q>}
               </div>
             );
           })}
-          {unverified > 0 && <p className="muted small">Нормы с пометкой «проверить»: номер статьи и цитата набраны по памяти. Юрист сверяет их с adilet.zan.kz до отправки документа.</p>}
+          {unverified > 0 && <p className="muted small">{ui("Нормы с пометкой «проверить»: номер статьи и цитата набраны по памяти. Юрист сверяет их с adilet.zan.kz до отправки документа.")}</p>}
+          {docLang === "kk" && <p className="muted small">{ui("Казахский текст документа переведён автоматически: перед отправкой его вычитывает юрист, владеющий казахским языком.")}</p>}
           {(hasFlags(full)) && (
             <label className="chk small">
               <input type="checkbox" checked={flags} onChange={(e) => toggleFlags(e.target.checked)} />
-              Показывать пометки «проверить» в тексте и в выгрузке (снимите, когда сверили)
+              {ui("Показывать пометки «проверить» в тексте и в выгрузке (снимите, когда сверили)")}
             </label>
           )}
         </section>

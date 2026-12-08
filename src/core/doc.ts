@@ -44,7 +44,7 @@ export function compose(t: Template, d: FormData): DocModel {
     else if (b.kind === "list") b.items.forEach(visit);
     else if (b.kind === "sign") visit(b.left);
   }
-  return { blocks, norms };
+  return { lang: t.lang ?? "ru", blocks, norms };
 }
 
 /** Плоский текст документа (для копирования и тестов). */

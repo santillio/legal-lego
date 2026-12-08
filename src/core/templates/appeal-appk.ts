@@ -2,6 +2,7 @@ import { addWorkingDays, formatRu, parseISO } from "../dates";
 import { val } from "../doc";
 import { quoteRuns } from "../spec";
 import { countWords } from "../numbers";
+import { kkTemplate } from "./kk";
 import { checkIinBin } from "../validators";
 import type { Template, Warning } from "../types";
 
@@ -94,3 +95,37 @@ export const appealAppk: Template = {
     ];
   },
 };
+
+export const appealAppkKk: Template = kkTemplate(appealAppk, "Мемлекеттік органға өтініш", (d) => {
+  const date = parseISO(d.date) ?? new Date();
+  return [
+    {
+      kind: "address",
+      lines: [
+        [val(d, "toHead", "кімге")],
+        [val(d, "toName", "мемлекеттік орган")],
+        [""],
+        [{ text: "Өтініш беруші: ", bold: true }, val(d, "fromName", "өтініш беруші")],
+        ["ЖСН ", val(d, "fromIin", "ЖСН")],
+        [val(d, "fromAddr", "мекенжайы")],
+        [val(d, "contacts", "байланыс")],
+      ],
+    },
+    { kind: "title", lines: ["ӨТІНІШ"] },
+    { kind: "p", runs: [val(d, "facts", "мән-жайлар")] },
+    {
+      kind: "p",
+      runs: ["Қазақстан Республикасының Әкімшілік рәсімдік-процестік кодексіне", { norm: "appk63" }, " сәйкес мынаны сұраймын: ", val(d, "ask", "өтініш")],
+    },
+    { kind: "p", runs: [...quoteRuns("appk76", true, "kk"), "."] },
+    {
+      kind: "p",
+      runs: [
+        `Өтінішті ${countWords(TERM, "жұмыс күні", false, "kk")} ішінде қарауды`, { norm: "appk76" },
+        " және жауапты көрсетілген мекенжайға немесе электрондық поштаға жіберуді сұраймын. Сондай-ақ жауапта оған шағымдану тәртібін көрсетуді сұраймын", { norm: "appk91" }, ".",
+      ],
+    },
+    { kind: "sign", left: [val(d, "fromName", "өтініш беруші")], right: "______________" },
+    { kind: "p", runs: [val(d, "city", "қала"), " қ., ", { text: formatRu(date), field: "date" }], align: "left" },
+  ];
+});

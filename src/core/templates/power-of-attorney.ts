@@ -1,7 +1,8 @@
 import { daysBetween, formatRu, parseISO } from "../dates";
 import { val } from "../doc";
 import { quoteRuns } from "../spec";
-import { dateWords } from "../numbers";
+import { dateWords, dateWordsKk } from "../numbers";
+import { kkTemplate } from "./kk";
 import { checkIinBin } from "../validators";
 import type { Run, Template, Warning } from "../types";
 
@@ -109,3 +110,52 @@ export const powerOfAttorney: Template = {
     ];
   },
 };
+
+const POWERS_KK: Record<string, string> = {
+  pCourt: "заң талапкерге, жауапкерге және үшінші тұлғаға берген барлық құқықтармен барлық сатыдағы соттарда сенім білдірушінің мүдделерін білдіруге",
+  pClaims: "талап арыздарға, талап-арыздарға, шағымдарға және өзге құжаттарға қол қоюға және оларды беруге",
+  pSettle: "татуласу келісімдерін және дауды медиация тәртібімен реттеу туралы келісімдерді жасасуға",
+  pMoney: "берілуге тиіс ақша қаражатын және мүлікті алуға",
+  pGov: "мемлекеттік органдар мен ұйымдардан құжаттар мен анықтамалар алуға",
+  pRead: "іс материалдарымен танысуға, үзінді-көшірмелер жасауға және көшірмелер түсіруге",
+  pMotions: "өтінішхаттар мен қарсылықтар мәлімдеуге, дәлелдемелер ұсынуға, түсініктемелер беруге",
+  pWaive: "талап қою талаптарынан толық немесе ішінара бас тартуға, талапты тануға, талаптың мәнін немесе негізін өзгертуге",
+  pAppeal: "сот актілеріне апелляциялық және кассациялық тәртіппен шағымдануға",
+  pEnforce: "атқарушылық құжатты өндіріп алуға ұсынуға және атқарушылық іс жүргізуде мүдделерді білдіруге",
+  pTax: "мемлекеттік кірістер органдарында мүдделерді білдіруге, салық есептілігі мен өтініштерге қол қоюға және оларды беруге",
+  pBank: "банктерде мүдделерді білдіруге, үзінді-көшірмелер мен анықтамалар алуға",
+  pContracts: "сенім білдірушінің атынан шарттар, актілер, жүкқұжаттар және шот-фактуралар жасасуға және оларға қол қоюға",
+};
+
+export const powerOfAttorneyKk: Template = kkTemplate(powerOfAttorney, "Өкілге сенімхат", (d) => {
+  const date = parseISO(d.date);
+  const until = parseISO(d.until);
+  const items: Run[][] = POWERS.filter(([k]) => d[k]).map(([k], i, arr) => [POWERS_KK[k] + (i === arr.length - 1 ? "." : ";")]);
+  return [
+    { kind: "title", lines: ["СЕНІМХАТ"] },
+    { kind: "p", runs: [val(d, "city", "қала"), " қ., ", date ? { text: dateWordsKk(date), field: "date" } : { blank: "күні міндетті", field: "date" }], align: "left" },
+    {
+      kind: "p",
+      runs: [
+        val(d, "fromName", "сенім білдіруші"), ", БСН/ЖСН ", val(d, "fromBin", "БСН"), ", мекенжайы: ", val(d, "fromAddr", "мекенжайы"),
+        ", ", val(d, "actingAs", "қол қоюшы"), " атынан, осы сенімхатпен өкілге — ",
+        val(d, "repName", "өкіл"), ", ЖСН ", val(d, "repIin", "ЖСН"), ", жеке куәлік ", val(d, "repId", "құжат"),
+        { norm: "gk167" }, " — мына өкілеттіктерді береді:",
+      ],
+    },
+    items.length ? { kind: "list", ordered: true, items } : { kind: "p", runs: [{ blank: "өкілеттіктер таңдалмаған" }] },
+    { kind: "p", runs: ["Тапсырманы орындау үшін өкіл құжаттарды беруге және алуға, сенім білдіруші үшін қол қоюға және тапсырманы орындауға байланысты өзге әрекеттер жасауға құқылы."] },
+    { kind: "p", runs: [...quoteRuns("gk167", true, "kk"), "."] },
+    ...(d.pWaive || d.pSettle || d.pAppeal || d.pEnforce ? [{ kind: "p" as const, runs: [...quoteRuns("gpk61", true, "kk"), "."] }] : []),
+    {
+      kind: "p",
+      runs: [
+        "Сенімхат сенімді қайта беру құқығынсыз берілді және ",
+        { text: until ? `${formatRu(until)} (${dateWordsKk(until)}) дейін` : "берілген күннен бастап 1 (бір) жыл бойы", field: "until" },
+        " жарамды", { norm: "gk170" }, ".",
+      ],
+    },
+    { kind: "sign", left: ["Сенім білдірушінің қолы"], right: "______________ М.О." },
+    { kind: "p", runs: ["Жеке тұлғаның сенімхаты нотариаттық куәландыруға жатады", { norm: "notary31" }, "."] },
+  ];
+});

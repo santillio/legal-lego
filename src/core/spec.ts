@@ -20,9 +20,10 @@
  * Внутри строки: "?key текст?" — текст только при заполненном поле.
  */
 import { formatRu, parseISO } from "./dates";
-import { getDoc } from "./catalog";
-import { countWords, dateWords, decimalWords, moneyWords, plural, words } from "./numbers";
-import { NORMS, needsQuoteCheck, type Norm, type NormId } from "./norms";
+import { catT, getDoc } from "./catalog";
+import { L, tr, type Lang } from "./i18n";
+import { countWords, dateWords, dateWordsKk, decimalWords, moneyWords, plural, words } from "./numbers";
+import { NORMS, needsQuoteCheck, normKk, type Norm, type NormId } from "./norms";
 import { checkIinBin } from "./validators";
 import type { Block, CalcItem, Field, FieldGroup, FormData, Run, Template, Warning } from "./types";
 
@@ -84,7 +85,13 @@ export interface Spec {
   twoSides?: boolean;
   calc?: (d: FormData) => CalcItem[];
   check?: (d: FormData) => Warning[];
+  /** Язык документа; по умолчанию русский. Казахская версия собирается через localizeSpec. */
+  lang?: Lang;
+  /** Русский текст тела: по нему считается место вставки правового основания (строки совпадают с body). */
+  ruBody?: string[];
 }
+
+const langOf = (spec: Spec): Lang => spec.lang ?? "ru";
 
 /* ----- общие поля ----- */
 
@@ -95,7 +102,7 @@ const PRESET = {
   person2: { name: "Ахметов Ерлан Серикович", id: "850302300127", addr: "г. Караганда, пр. Бухар-Жырау, 12, кв. 45", contacts: "+7 705 111 2233", signer: "Е. С. Ахметов" },
 };
 
-function partyFields(p: "from" | "to", party: Party, fallback: keyof typeof PRESET, twoSides = false, selfSigned = false): FieldGroup {
+function partyFields(p: "from" | "to", party: Party, fallback: keyof typeof PRESET, twoSides = false, selfSigned = false, lang: Lang = "ru"): FieldGroup {
   const ex = { ...PRESET[party.kind === "person" ? (p === "from" ? "person" : "person2") : party.kind === "org" ? (p === "from" ? "org" : "org2") : fallback], ...party.ex };
   const idLabel = party.kind === "person" ? "ИИН" : party.kind === "org" ? "БИН" : "ИИН / БИН";
   const fields: Field[] = [
@@ -107,7 +114,13 @@ function partyFields(p: "from" | "to", party: Party, fallback: keyof typeof PRES
   if (party.contacts) fields.push({ key: `${p}Contacts`, label: "Телефон, e-mail", type: "text", example: ex.contacts, placeholder: "Телефон, e-mail" });
   if (p === "from" && party.kind !== "person" && !selfSigned) fields.push({ key: "signer", label: "Подписант (должность, ФИО)", type: "text", example: ex.signer, required: party.kind === "org", hint: party.kind === "any" ? "Для физлица можно оставить пустым" : undefined, placeholder: "Должность, инициалы и фамилия" });
   if (p === "to" && twoSides && party.kind !== "person" && !party.head) fields.push({ key: "toSigner", label: "Подписант (для двусторонних документов)", type: "text", example: ex.signer, hint: party.kind === "any" ? "Для физлица можно оставить пустым" : undefined, placeholder: "Должность, инициалы и фамилия" });
-  return { title: party.role, fields };
+  return trGroup({ title: party.role, fields }, lang);
+}
+
+/** Перевод подписей, подсказок и заголовков группы анкеты. */
+export function trGroup(g: FieldGroup, lang: Lang): FieldGroup {
+  if (lang === "ru") return g;
+  return { title: tr(g.title, lang), fields: g.fields.map((f) => ({ ...f, label: tr(f.label, lang), placeholder: f.placeholder && tr(f.placeholder, lang), hint: f.hint && tr(f.hint, lang) })) };
 }
 
 const META: FieldGroup = {
@@ -120,15 +133,8 @@ const META: FieldGroup = {
 
 /* ----- разметка ----- */
 
-const UNITS = {
-  days: ["календарный день", "календарных дня", "календарных дней"],
-  wdays: ["рабочий день", "рабочих дня", "рабочих дней"],
-  months: ["месяц", "месяца", "месяцев"],
-  years: ["год", "года", "лет"],
-} as const;
-
 function labelOf(spec: Spec, key: string): string {
-  for (const g of allGroups(spec)) for (const f of g.fields) if (f.key === key) return f.label.replace(/^([А-ЯЁA-Z])(?=[а-яёa-z])/, (c) => c.toLowerCase());
+  for (const g of allGroups(spec)) for (const f of g.fields) if (f.key === key) return f.label.replace(/^([А-ЯЁӘҒҚҢӨҰҮҺІA-Z])(?=[а-яёәғқңөұүһіa-z])/, (c) => c.toLowerCase());
   return key;
 }
 
@@ -138,6 +144,7 @@ function filled(d: FormData, key: string) {
 
 /** Разбирает строку разметки в runs. */
 export function runs(spec: Spec, d: FormData, text: string): Run[] {
+  const lang = langOf(spec);
   // Вставка внутри строки: «?key текст?» — текст выводится, только если поле заполнено.
   text = text.replace(/\?(\w+)([^?]*)\?/g, (_, key: string, inner: string) => (filled(d, key) ? inner : ""));
   const out: Run[] = [];
@@ -148,7 +155,7 @@ export function runs(spec: Spec, d: FormData, text: string): Run[] {
     last = m.index + m[0].length;
     if (m[4]) {
       if (!(m[4] in NORMS)) continue;
-      if (m[3]) out.push(...quoteRuns(m[4] as NormId, m[3] === "Q"));
+      if (m[3]) out.push(...quoteRuns(m[4] as NormId, m[3] === "Q", lang));
       else out.push({ norm: m[4] as NormId });
       continue;
     }
@@ -162,27 +169,27 @@ export function runs(spec: Spec, d: FormData, text: string): Run[] {
     const t = (text: string, bold?: boolean) => out.push(bold ? { text, bold, field: key } : { text, field: key });
     switch (fmt) {
       case "money":
-        t(isFinite(n) ? moneyWords(n) : raw, isFinite(n));
+        t(isFinite(n) ? moneyWords(n, lang) : raw, isFinite(n));
         break;
       case "date":
         t(formatRu(parseISO(raw)) || raw);
         break;
       case "datewords": {
         const dt = parseISO(raw);
-        t(dt ? `${formatRu(dt)} (${dateWords(dt)})` : raw);
+        t(dt ? `${formatRu(dt)} (${lang === "kk" ? dateWordsKk(dt) : dateWords(dt)})` : raw);
         break;
       }
       case "days":
       case "wdays":
       case "months":
       case "years":
-        t(isFinite(n) && Number.isInteger(n) ? countWords(n, UNITS[fmt]) : raw);
+        t(isFinite(n) && Number.isInteger(n) ? countWords(n, L[lang].units[fmt], false, lang) : raw);
         break;
       case "num":
-        t(isFinite(n) && Number.isInteger(n) ? `${n} (${words(n)})` : raw);
+        t(isFinite(n) && Number.isInteger(n) ? `${n} (${words(n, { lang })})` : raw);
         break;
       case "pct":
-        t(isFinite(n) ? `${decimalWords(n)} ${Number.isInteger(n) ? plural(n, ["процент", "процента", "процентов"]) : "процента"}` : raw);
+        t(isFinite(n) ? `${decimalWords(n, lang)} ${lang === "kk" ? "пайыз" : Number.isInteger(n) ? plural(n, ["процент", "процента", "процентов"]) : "процента"}` : raw);
         break;
       default:
         t(raw);
@@ -193,9 +200,17 @@ export function runs(spec: Spec, d: FormData, text: string): Run[] {
 }
 
 /** «В соответствии с п. 1 ст. 272 Гражданского кодекса РК: «…»» + сноска + пометка «проверить». */
-export function quoteRuns(id: NormId, capital = true): Run[] {
+export function quoteRuns(id: NormId, capital = true, lang: Lang = "ru"): Run[] {
   const n: Norm = NORMS[id];
   if (!n.cite || !n.quote) return [{ norm: id }];
+  if (lang === "kk") {
+    // «Қазақстан Республикасы Азаматтық кодексінің 272-бабының 1-тармағына сәйкес: «…»».
+    const k = normKk(id);
+    const cite = k.cite ?? n.cite;
+    const out: Run[] = [`${capital ? cite.charAt(0).toUpperCase() + cite.slice(1) : cite} сәйкес: «${k.quote ?? n.quote}»`, { norm: id }];
+    if (needsQuoteCheck(n) || n.status === "unverified" || !k.quote) out.push({ flag: "тексеру" });
+    return out;
+  }
   // «в соответствии со ст. 268», но «с п. 1 ст. 272», «с ч. 1 ст. 8».
   const prep = /^ст\./.test(n.cite) ? "со" : "с";
   const out: Run[] = [`${capital ? "В" : "в"} соответствии ${prep} ${n.cite}: «${n.quote}»`, { norm: id }];
@@ -212,41 +227,42 @@ function cond(d: FormData, line: string): string | null {
 }
 
 function allGroups(spec: Spec): FieldGroup[] {
+  const lang = langOf(spec);
+  const T = (x: string) => tr(x, lang);
   const groups: FieldGroup[] = [];
   if (spec.court) {
     groups.push({
-      title: spec.court.label,
+      title: T(spec.court.label),
       fields: [
-        { key: "court", label: spec.court.label, type: "text", example: spec.court.ex, required: true, placeholder: `Полное наименование: ${spec.court.label.toLowerCase()}` },
-        ...(spec.court.caseNo ? [{ key: "caseNo", label: "Номер дела", type: "text", example: "7599-26-00-2/1452", placeholder: "Номер дела, например 7599-26-00-2/1452" } as Field] : []),
+        { key: "court", label: T(spec.court.label), type: "text", example: spec.court.ex, required: true, placeholder: lang === "kk" ? `Толық атауы, барыс септігінде: ${T(spec.court.label).toLowerCase()}` : `Полное наименование: ${spec.court.label.toLowerCase()}` },
+        ...(spec.court.caseNo ? [{ key: "caseNo", label: T("Номер дела"), type: "text", example: "7599-26-00-2/1452", placeholder: T("Номер дела, например 7599-26-00-2/1452") } as Field] : []),
       ],
     });
   }
-  groups.push(partyFields("from", spec.from, "org", false, spec.selfSigned));
-  if (spec.to) groups.push(partyFields("to", spec.to, "org2", !!(spec.twoSides || spec.requisites)));
-  groups.push(...spec.groups);
+  groups.push(partyFields("from", spec.from, "org", false, spec.selfSigned, lang));
+  if (spec.to) groups.push(partyFields("to", spec.to, "org2", !!(spec.twoSides || spec.requisites), false, lang));
+  groups.push(...spec.groups.map((g) => trGroup(g, lang)));
   if (spec.requisites) {
     groups.push({
-      title: "Банковские реквизиты",
+      title: T("Банковские реквизиты"),
       fields: [
-        { key: "fromBank", label: `${spec.from.role}: банк, IBAN, БИК`, type: "text", example: "АО «Банк Пример», IBAN KZ12 3456 7890 1234 5678, БИК PRMRKZKA", placeholder: "Банк, IBAN KZ…, БИК, Кбе" },
-        ...(spec.to ? [{ key: "toBank", label: `${spec.to.role}: банк, IBAN, БИК`, type: "text", example: "АО «Банк Второй», IBAN KZ98 7654 3210 9876 5432, БИК SCNDKZKA", placeholder: "Банк, IBAN KZ…, БИК, Кбе" } as Field] : []),
+        { key: "fromBank", label: `${T(spec.from.role)}: ${lang === "kk" ? "банк, IBAN, БСК" : "банк, IBAN, БИК"}`, type: "text", example: "АО «Банк Пример», IBAN KZ12 3456 7890 1234 5678, БИК PRMRKZKA", placeholder: T("Банк, IBAN KZ…, БИК, Кбе") },
+        ...(spec.to ? [{ key: "toBank", label: `${T(spec.to.role)}: ${lang === "kk" ? "банк, IBAN, БСК" : "банк, IBAN, БИК"}`, type: "text", example: "АО «Банк Второй», IBAN KZ98 7654 3210 9876 5432, БИК SCNDKZKA", placeholder: T("Банк, IBAN KZ…, БИК, Кбе") } as Field] : []),
       ],
     });
   }
   const meta: FieldGroup = { ...META, fields: [...META.fields] };
   if (spec.attachments !== undefined) meta.fields.push({ key: "attachments", label: "Приложения (по одному на строку)", type: "textarea", example: spec.attachments });
   if (spec.delivery) meta.fields.push({ key: "delivery", label: "Способ направления", type: "text", example: "заказным письмом с уведомлением о вручении", hint: "Уведомление действует, когда получение можно доказать" });
-  groups.push(meta);
+  groups.push(trGroup(meta, lang));
   return groups;
 }
 
 function partyLines(d: FormData, p: "from" | "to", party: Party, spec: Spec, withRole?: string): Run[][] {
   const lines: Run[][] = [];
   const name = runs(spec, d, `{${p}Name}`);
-  lines.push(withRole ? [{ text: `${withRole}: `, bold: true }, ...name] : name);
-  const idLabel = party.kind === "person" ? "ИИН" : party.kind === "org" ? "БИН" : "ИИН/БИН";
-  if (!party.noId && (p === "from" || filled(d, `${p}Id`))) lines.push([`${idLabel} `, ...runs(spec, d, `{${p}Id}`)]);
+  lines.push(withRole ? [{ text: `${tr(withRole, langOf(spec))}: `, bold: true }, ...name] : name);
+  if (!party.noId && (p === "from" || filled(d, `${p}Id`))) lines.push([`${idLabel(party, langOf(spec))} `, ...runs(spec, d, `{${p}Id}`)]);
   if (!party.noAddr) lines.push(runs(spec, d, `{${p}Addr}`));
   if (party.contacts && filled(d, `${p}Contacts`)) lines.push(runs(spec, d, `{${p}Contacts}`));
   return lines;
@@ -267,14 +283,14 @@ function header(spec: Spec, d: FormData): Block[] {
   }
   if (spec.form === "court") {
     const c = spec.court!;
-    const lines: Run[][] = [["В ", ...runs(spec, d, "{court}")], [""]];
+    const lines: Run[][] = [[L[langOf(spec)].to, ...runs(spec, d, "{court}")].filter((r) => r !== ""), [""]];
     lines.push(...partyLines(d, "from", spec.from, spec, c.fromRole ?? spec.from.role));
     if (spec.to) {
       lines.push([""]);
       lines.push(...partyLines(d, "to", spec.to, spec, c.toRole ?? spec.to.role));
     }
-    if (c.caseNo && filled(d, "caseNo")) lines.push([""], ["Дело № ", ...runs(spec, d, "{caseNo}")]);
-    if (c.price && filled(d, "price")) lines.push([""], ["Цена иска: ", ...runs(spec, d, "{price:money}")]);
+    if (c.caseNo && filled(d, "caseNo")) lines.push([""], [L[langOf(spec)].caseNo, ...runs(spec, d, "{caseNo}")]);
+    if (c.price && filled(d, "price")) lines.push([""], [L[langOf(spec)].price, ...runs(spec, d, "{price:money}")]);
     return [{ kind: "address", lines }];
   }
   return [];
@@ -284,7 +300,8 @@ function header(spec: Spec, d: FormData): Block[] {
 function bodyWithBasis(spec: Spec): string[] {
   const basis = (spec.basis ?? []).map((id) => `[[Q:${id}]].`);
   if (!basis.length) return spec.body;
-  const body = [...spec.body];
+  // Место вставки ищется по русскому тексту; строки перевода стоят на тех же местах.
+  const body = [...(spec.ruBody ?? spec.body)];
   if (spec.numbered) {
     const first = body.findIndex((l) => l.startsWith("# "));
     const at = first >= 0 ? first + 2 : body.length;
@@ -300,7 +317,12 @@ function bodyWithBasis(spec: Spec): string[] {
     const at = demand > 0 ? demand : end;
     body.splice(at, 0, ...basis);
   }
-  return body;
+  if (!spec.ruBody) return body;
+  // Тот же порядок для перевода: вставляем основание по найденному индексу.
+  const at = body.indexOf(basis[0]);
+  const out = [...spec.body];
+  out.splice(at, 0, ...basis);
+  return out;
 }
 
 function bodyBlocks(spec: Spec, d: FormData): Block[] {
@@ -344,21 +366,26 @@ function countSections(spec: Spec, d: FormData): number {
 }
 
 function tail(spec: Spec, d: FormData): Block[] {
+  const lang = langOf(spec);
+  const S = L[lang];
   const out: Block[] = [];
   const att = (d.attachments ?? "").split("\n").map((s) => s.replace(/^\s*[-–—•\d.)]+\s*/, "").trim()).filter(Boolean);
   if (att.length) {
-    out.push({ kind: "p", runs: [{ text: "Приложения:", bold: true }], align: "left" });
+    out.push({ kind: "p", runs: [{ text: S.attachments, bold: true }], align: "left" });
     out.push({ kind: "list", ordered: true, items: att.map((a): Run[] => [{ text: a, field: "attachments" }]) });
   }
-  if (spec.delivery && filled(d, "delivery")) out.push({ kind: "p", runs: ["Направлено ", ...runs(spec, d, "{delivery}"), "."], align: "left" });
+  if (spec.delivery && filled(d, "delivery")) {
+    const [a, , c] = S.sent("");
+    out.push({ kind: "p", runs: [a, ...runs(spec, d, "{delivery}"), c], align: "left" });
+  }
 
   // Реквизиты стороны: наименование, ИИН/БИН, адрес, банк, контакты и место для подписи.
   const side = (p: "from" | "to", role: string, party: Party, stamp: string): Block[] => {
-    const lines: Run[][] = [[{ text: role, bold: true }], runs(spec, d, `{${p}Name}`)];
-    if (!party.noId) lines.push([`${idLabel(party)}: `, ...runs(spec, d, `{${p}Id}`)]);
-    if (!party.noAddr) lines.push(["Адрес: ", ...runs(spec, d, `{${p}Addr}`)]);
-    if (spec.requisites) lines.push(["Банковские реквизиты: ", ...runs(spec, d, `{${p}Bank}`)]);
-    if (party.contacts) lines.push(["Контакты: ", ...runs(spec, d, `{${p}Contacts}`)]);
+    const lines: Run[][] = [[{ text: tr(role, lang), bold: true }], runs(spec, d, `{${p}Name}`)];
+    if (!party.noId) lines.push([`${idLabel(party, lang)}: `, ...runs(spec, d, `{${p}Id}`)]);
+    if (!party.noAddr) lines.push([S.address, ...runs(spec, d, `{${p}Addr}`)]);
+    if (spec.requisites) lines.push([S.bank, ...runs(spec, d, `{${p}Bank}`)]);
+    if (party.contacts) lines.push([S.contacts, ...runs(spec, d, `{${p}Contacts}`)]);
     const signer = p === "from" ? "signer" : "toSigner";
     const hasSigner = party.kind !== "person" && (p === "from" || !party.head);
     return [
@@ -367,10 +394,10 @@ function tail(spec: Spec, d: FormData): Block[] {
     ];
   };
   if (spec.twoSides && spec.to) {
-    const title = spec.requisites ? `${spec.numbered ? `${countSections(spec, d) + 1}. ` : ""}РЕКВИЗИТЫ И ПОДПИСИ СТОРОН` : "Реквизиты и подписи сторон";
+    const title = spec.requisites ? `${spec.numbered ? `${countSections(spec, d) + 1}. ` : ""}${S.sidesTitle.toUpperCase()}` : S.sidesTitle;
     out.push({ kind: "p", runs: [{ text: title, bold: true }], align: "left" });
     // «М. П.» — только у организации: у физлица печати нет.
-    const stamp = (party: Party) => (spec.requisites && party.kind !== "person" ? "______________ М. П." : "______________");
+    const stamp = (party: Party) => (spec.requisites && party.kind !== "person" ? S.stamp : "______________");
     out.push(...side("from", spec.from.role, spec.from, stamp(spec.from)), ...side("to", spec.to.role, spec.to, stamp(spec.to)));
   } else {
     // В документах-актах (доверенность, решение, приказ) реквизиты сторон, которых нет в тексте, выводятся отдельной строкой.
@@ -380,12 +407,12 @@ function tail(spec: Spec, d: FormData): Block[] {
         if (!party) continue;
         const parts: Run[][] = [];
         if (!used.has(`${p}Name`)) parts.push(runs(spec, d, `{${p}Name}`));
-        if (!party.noId && !used.has(`${p}Id`)) parts.push([`${idLabel(party)} `, ...runs(spec, d, `{${p}Id}`)]);
-        if (!party.noAddr && !used.has(`${p}Addr`)) parts.push(["адрес: ", ...runs(spec, d, `{${p}Addr}`)]);
-        if (party.contacts && !used.has(`${p}Contacts`)) parts.push(["контакты: ", ...runs(spec, d, `{${p}Contacts}`)]);
+        if (!party.noId && !used.has(`${p}Id`)) parts.push([`${idLabel(party, lang)} `, ...runs(spec, d, `{${p}Id}`)]);
+        if (!party.noAddr && !used.has(`${p}Addr`)) parts.push([S.addressLow, ...runs(spec, d, `{${p}Addr}`)]);
+        if (party.contacts && !used.has(`${p}Contacts`)) parts.push([S.contactsLow, ...runs(spec, d, `{${p}Contacts}`)]);
         if (!parts.length) continue;
         if (used.has(`${p}Name`)) parts.unshift(runs(spec, d, `{${p}Name}`));
-        out.push({ kind: "p", runs: [{ text: `${party.role.replace(/\s*\(.*\)$/, "")}: `, bold: true }, ...parts.flatMap((x, i) => (i ? [", ", ...x] : x))], align: "left" });
+        out.push({ kind: "p", runs: [{ text: `${tr(party.role.replace(/\s*\(.*\)$/, ""), lang)}: `, bold: true }, ...parts.flatMap((x, i) => (i ? [", ", ...x] : x))], align: "left" });
       }
     }
     const who = spec.from.kind === "person" || !filled(d, "signer") ? runs(spec, d, "{fromName}") : runs(spec, d, "{signer}");
@@ -395,11 +422,16 @@ function tail(spec: Spec, d: FormData): Block[] {
     const line = cond(d, raw);
     if (line !== null) out.push({ kind: "p", runs: runs(spec, d, line), align: "left" });
   }
-  if (spec.form !== "act") out.push({ kind: "p", runs: ["г. ", ...runs(spec, d, "{city}"), ", ", ...runs(spec, d, "{date:date}")], align: "left" });
+  if (spec.form !== "act") out.push({ kind: "p", runs: placeDate(spec, d, "{date:date}"), align: "left" });
   return out;
 }
 
-const idLabel = (party: Party) => (party.kind === "person" ? "ИИН" : party.kind === "org" ? "БИН" : "ИИН/БИН");
+const idLabel = (party: Party, lang: Lang = "ru") => L[lang].id[party.kind];
+
+/** «г. Алматы, 08.12.2026» / «Алматы қ., 08.12.2026». */
+function placeDate(spec: Spec, d: FormData, date: string): Run[] {
+  return langOf(spec) === "kk" ? [...runs(spec, d, "{city}"), " қ., ", ...runs(spec, d, date)] : ["г. ", ...runs(spec, d, "{city}"), ", ", ...runs(spec, d, date)];
+}
 
 /** Ключи полей, которые спецификация выводит в тексте. */
 function usedKeys(spec: Spec): Set<string> {
@@ -407,17 +439,44 @@ function usedKeys(spec: Spec): Set<string> {
   return new Set([...text.matchAll(/\{(\w+)(?::\w+)?\}|[?!](\w+)/g)].map((m) => m[1] ?? m[2]));
 }
 
+/** Казахский текст документа: заголовок, тело, просительная часть, строки после подписи. */
+export interface KkSpec {
+  title?: string;
+  heading: string[];
+  body: string[];
+  ask?: { title: string; items: string[] };
+  after?: string[];
+  attachments?: string;
+}
+
+/** Казахская версия спецификации. Подписи анкеты переводятся словарём, текст — из KkSpec. */
+export function localizeSpec(spec: Spec, kk: KkSpec): Spec {
+  return {
+    ...spec,
+    lang: "kk",
+    title: kk.title,
+    heading: kk.heading,
+    body: kk.body,
+    ruBody: spec.body,
+    ask: spec.ask && kk.ask,
+    after: kk.after ?? spec.after,
+    attachments: spec.attachments === undefined ? undefined : kk.attachments ?? spec.attachments,
+  };
+}
+
 export function fromSpec(spec: Spec): Template {
   const doc = getDoc(spec.doc);
   if (!doc) throw new Error(`Нет документа ${spec.doc} в каталоге`);
+  const lang = langOf(spec);
   const groups = allGroups(spec);
   return {
     id: spec.doc,
-    title: spec.title ?? doc.title,
+    title: spec.title ?? catT(doc.title, lang),
     category: doc.cat,
-    description: spec.description ?? doc.req,
+    description: spec.description ?? catT(doc.req, lang),
+    lang,
     groups,
-    calc: spec.calc,
+    calc: spec.calc && (lang === "ru" ? spec.calc : (d) => spec.calc!(d).map((c) => ({ label: tr(c.label, lang), value: tr(c.value, lang) }))),
     validate: (d) => {
       const w: Warning[] = [];
       const missing = groups.flatMap((g) => g.fields).filter((f) => f.required && !filled(d, f.key)).length;
@@ -426,7 +485,7 @@ export function fromSpec(spec: Spec): Template {
         for (const f of g.fields)
           if ((f.type === "iin" || f.type === "bin") && filled(d, f.key)) {
             const e = checkIinBin(d[f.key], f.label);
-            if (e) w.push({ level: "error", text: `${g.title}: ${e}` });
+            if (e) w.push({ level: "error", text: `${g.title}: ${tr(e, lang)}` });
           }
       // Правило оформления: суммы в свободном тексте тоже с расшифровкой прописью.
       const bare = groups.flatMap((g) => g.fields).filter((f) => (f.type === "text" || f.type === "textarea") && /\d[\d\s]*\d\s*теңге(?!\s*\d)/.test(d[f.key] ?? "") && !/\d\s*\(/.test(d[f.key] ?? ""));
@@ -439,11 +498,12 @@ export function fromSpec(spec: Spec): Template {
         return false;
       });
       if (bareTerms.length) w.push({ level: "warning", text: `Сроки или проценты в полях «${bareTerms.map((f) => f.label).join("», «")}» без расшифровки прописью: пишите «10 (десять) календарных дней».` });
-      return [...w, ...(spec.check?.(d) ?? [])];
+      const all = [...w, ...(spec.check?.(d) ?? [])];
+      return lang === "ru" ? all : all.map((x) => ({ ...x, text: tr(x.text, lang) }));
     },
     build: (d) => {
       const blocks: Block[] = [...header(spec, d), { kind: "title", lines: spec.heading }];
-      if (spec.form === "act") blocks.push({ kind: "p", runs: ["г. ", ...runs(spec, d, "{city}"), ", ", ...runs(spec, d, spec.dateInWords ? "{date:datewords}" : "{date:date}")], align: "left" });
+      if (spec.form === "act") blocks.push({ kind: "p", runs: placeDate(spec, d, spec.dateInWords ? "{date:datewords}" : "{date:date}"), align: "left" });
       return [...blocks, ...bodyBlocks(spec, d), ...tail(spec, d)];
     },
   };
