@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CHECKED_AT, CATEGORIES, DOCS, ACTS, docVerified, searchDocs, type CatalogDoc } from "@/core/catalog";
+import { BRANCHES, CHECKED_AT, CATEGORIES, DOCS, ACTS, docVerified, searchDocs, type CatalogDoc } from "@/core/catalog";
 import { templateFor } from "@/core/templates";
 import { AppLink } from "./link";
 import { Checked } from "./Shell";
 
 type Filter = "all" | "ready" | "verified";
+type View = "branch" | "type";
 
-function DocRow({ d, showCat }: { d: CatalogDoc; showCat?: boolean }) {
+function DocRow({ d, showCat }: { d: CatalogDoc; showCat?: boolean | "type" }) {
   const cat = CATEGORIES.find((c) => c.id === d.cat)!;
   const ok = docVerified(d);
   return (
@@ -17,14 +18,14 @@ function DocRow({ d, showCat }: { d: CatalogDoc; showCat?: boolean }) {
         <span className="doc-main">
           <span className="doc-title">{d.title}</span>
           <span className="doc-meta">
-            {showCat && <span className="doc-cat">{cat.title} · {d.sub}</span>}
+            {showCat === "type" ? <span className="doc-cat">{cat.title}</span> : showCat && <span className="doc-cat">{cat.title} · {d.sub}</span>}
             {d.to && <span><span className="lbl">{d.cat === "poa" ? "Форма" : "Кому"}</span> {d.to}</span>}
           </span>
         </span>
         <span className="doc-acts"><Checked text={d.acts} /></span>
         <span className="doc-badges">
-          {templateFor(d) ? <span className="badge badge-ready">Конструктор</span> : <span className="badge">Справка</span>}
-          <span className={`dot ${ok ? "dot-ok" : "dot-check"}`} title={ok ? "Нормы сверены" : "Есть нормы для сверки"} />
+          {!templateFor(d) && <span className="badge">Справка</span>}
+          <span className={`badge ${ok ? "badge-ok" : "badge-check"}`} title={ok ? "Нормы сверены" : "Есть нормы для сверки"}>{ok ? "Сверено" : "Сверить"}</span>
         </span>
       </AppLink>
     </li>
@@ -34,7 +35,10 @@ function DocRow({ d, showCat }: { d: CatalogDoc; showCat?: boolean }) {
 export function Catalog() {
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
-  const [active, setActive] = useState(CATEGORIES[0].id);
+  const [view, setView] = useState<View>("branch");
+  const groups = view === "branch" ? BRANCHES.map((b, i) => ({ id: b.id, n: i + 1, title: b.title, intro: "", subs: [] as string[] })) : CATEGORIES;
+  const inGroup = (d: CatalogDoc, g: string) => (view === "branch" ? d.branches.includes(g) : d.cat === g);
+  const [active, setActive] = useState(groups[0].id);
 
   const filtered = useMemo(() => {
     const base = filter === "ready" ? DOCS.filter((d) => templateFor(d)) : filter === "verified" ? DOCS.filter(docVerified) : DOCS;
@@ -54,12 +58,13 @@ export function Catalog() {
       },
       { rootMargin: "-80px 0px -60% 0px" },
     );
-    CATEGORIES.forEach((c) => {
+    groups.forEach((c) => {
       const el = document.getElementById(`cat-${c.id}`);
       if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, [q, filter]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q, filter, view]);
 
   const go = (id: string) => {
     setQ("");
@@ -72,11 +77,11 @@ export function Catalog() {
         <div>
           <p className="eyebrow">Актуальность проверена {CHECKED_AT}</p>
           <h1>Юридические документы: от претензии до кассационной жалобы</h1>
-          <p className="lead">{DOCS.length} документов в {CATEGORIES.length} разделах. Для каждого — анкета, готовый текст с суммами и сроками прописью, ссылки на действующие нормы и выгрузка в .docx. Всё считается в браузере: данные никуда не отправляются.</p>
+          <p className="lead">{DOCS.length} документов, сгруппированных по отраслям права и видам документов. Для каждого — анкета, готовый текст с суммами и сроками прописью, ссылки на действующие нормы и выгрузка в .docx. Всё считается в браузере: данные никуда не отправляются.</p>
         </div>
         <dl className="stats">
           <div><dt>Документов</dt><dd>{DOCS.length}</dd></div>
-          <div><dt>Разделов</dt><dd>{CATEGORIES.length}</dd></div>
+          <div><dt>Отраслей права</dt><dd>{BRANCHES.length}</dd></div>
           <div><dt>Актов в базе</dt><dd>{ACTS.length}</dd></div>
           <div><dt>Конструкторов</dt><dd>{ready}</dd></div>
         </dl>
@@ -93,10 +98,13 @@ export function Catalog() {
 
       <div className="catalog-grid">
         <aside className="cat-nav" aria-label="Разделы каталога">
-          <p className="aside-title">Разделы</p>
+          <div className="view-switch" role="group" aria-label="Разрез каталога">
+            <button type="button" aria-pressed={view === "branch"} onClick={() => { setView("branch"); setActive(BRANCHES[0].id); }}>Отрасли права</button>
+            <button type="button" aria-pressed={view === "type"} onClick={() => { setView("type"); setActive(CATEGORIES[0].id); }}>Виды документов</button>
+          </div>
           <ul>
-            {CATEGORIES.map((c) => {
-              const n = filtered.filter((d) => d.cat === c.id).length;
+            {groups.map((c) => {
+              const n = filtered.filter((d) => inGroup(d, c.id)).length;
               return (
                 <li key={c.id}>
                   <button type="button" onClick={() => go(c.id)} aria-current={!q && active === c.id ? "true" : undefined} disabled={n === 0}>
@@ -122,9 +130,28 @@ export function Catalog() {
               )}
             </section>
           ) : (
-            CATEGORIES.map((c) => {
-              const docs = filtered.filter((d) => d.cat === c.id);
+            groups.map((c) => {
+              const docs = filtered.filter((d) => inGroup(d, c.id));
               if (!docs.length) return null;
+              if (view === "branch")
+                return (
+                  <section key={c.id} id={`cat-${c.id}`} className="cat-section">
+                    <header className="cat-head">
+                      <span className="cat-num">{String(c.n).padStart(2, "0")}</span>
+                      <div><h2>{c.title} <span className="count">{docs.length}</span></h2></div>
+                    </header>
+                    {CATEGORIES.map((t) => {
+                      const list = docs.filter((d) => d.cat === t.id);
+                      if (!list.length) return null;
+                      return (
+                        <div key={t.id} className="sub">
+                          <h3>{t.title} <span className="count">{list.length}</span></h3>
+                          <ul className="doc-list">{list.map((d) => <DocRow key={d.id} d={d} />)}</ul>
+                        </div>
+                      );
+                    })}
+                  </section>
+                );
               return (
                 <section key={c.id} id={`cat-${c.id}`} className="cat-section">
                   <header className="cat-head">

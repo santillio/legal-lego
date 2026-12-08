@@ -24,6 +24,8 @@ export interface CatalogDoc {
   acts: string;
   req: string;
   term: string;
+  /** Отрасли права (id из BRANCHES). */
+  branches: string[];
   /** id шаблона-конструктора, если он есть. */
   template?: string;
 }
@@ -45,6 +47,13 @@ export const CHECKED_AT = "08.12.2026";
 
 export const CATEGORIES = data.categories as Category[];
 export const DOCS = data.docs as CatalogDoc[];
+
+export interface Branch {
+  id: string;
+  title: string;
+}
+/** Отрасли права — второй разрез каталога. */
+export const BRANCHES = data.branches as Branch[];
 export const ACTS = data.acts as Act[];
 export const ACT_GROUPS = [...new Set(ACTS.map((a) => a.group))];
 

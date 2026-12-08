@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ACTS, CATEGORIES, DOCS, docVerified, searchDocs, searchActs, splitChecks } from "../src/core/catalog";
+import { ACTS, BRANCHES, CATEGORIES, DOCS, docVerified, searchDocs, searchActs, splitChecks } from "../src/core/catalog";
 import { TEMPLATES, templateFor } from "../src/core/templates";
 
 describe("каталог", () => {
@@ -13,6 +13,13 @@ describe("каталог", () => {
       const c = CATEGORIES.find((x) => x.id === d.cat);
       expect(c, d.id).toBeTruthy();
       expect(c!.subs, d.id).toContain(d.sub);
+    }
+  });
+  it("каждый документ отнесён к отрасли права", () => {
+    const ids = BRANCHES.map((b) => b.id);
+    for (const d of DOCS) {
+      expect(d.branches.length, d.id).toBeGreaterThan(0);
+      for (const b of d.branches) expect(ids, d.id).toContain(b);
     }
   });
   it("у каждого документа каталога есть конструктор", () => {
