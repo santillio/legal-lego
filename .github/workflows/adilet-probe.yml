@@ -17,7 +17,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: curl -sS -m 30 -D - -o probe-curl.html https://adilet.zan.kz/rus/docs/K990000409_ | head -20 || true
       - run: |
-          node scripts/probe/adilet-probe.cjs \
+          node scripts/probe/adilet-probe2.cjs
+      - run: echo skip \
             https://adilet.zan.kz/rus/docs/K990000409_ \
             https://adilet.zan.kz/rus/docs/K990000409_/info \
             https://adilet.zan.kz/rus/docs/K990000409_/history \
@@ -27,6 +28,6 @@ jobs:
             https://adilet.zan.kz/kaz/docs/K990000409_
       - name: Сохранить результат в ветку
         run: |
-          mkdir -p probe-results && cp -r probe-out/* probe-results/ && cp probe-curl.html probe-results/curl.html || true
+          mkdir -p probe-results && cp -r probe-out2 probe-results/ && cp probe-curl.html probe-results/curl.html || true
           git config user.name "adilet-probe" && git config user.email "actions@users.noreply.github.com"
           git add probe-results && git commit -m "probe results" && git push
