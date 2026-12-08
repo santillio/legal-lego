@@ -6,6 +6,10 @@ import { docxBuffer } from "../src/core/render/docx";
 import { SPECS } from "../src/core/specs";
 import { TEMPLATES, TEMPLATES_KK, getTemplate } from "../src/core/templates";
 
+/** Норма, которую Adilet Watcher поправил по новой редакции: до проверки юристом у неё пометка «проверить». */
+const byWatcher = (n: Norm) => String(n.source ?? "").startsWith("Adilet Watcher");
+const watcherDocs = new Set(SPECS.filter((s) => s.basis?.some((id) => byWatcher(NORMS[id]))).map((s) => s.doc));
+
 const text = (id: string, over: Record<string, string> = {}) => {
   const t = getTemplate(id)!;
   return toPlainText(compose(t, { ...defaults(t), date: "2026-12-08", ...over }));
@@ -25,13 +29,15 @@ describe("цитаты норм в тексте", () => {
   it.each(SPECS.map((s) => s.doc))("%s: «В соответствии с … : «…»», сверенная цитата без пометки", (id) => {
     const t = text(id);
     expect(t).toMatch(/В соответствии со? (пп\. \d+\) )?(п\.|ч\.|ст\.) [^:]+: «[^»]+»\[\d+\]/);
-    expect(t).not.toMatch(/«[^»]+»\[\d+\] \[проверить\]/);
+    if (watcherDocs.has(id)) expect(t).toMatch(/«[^»]+»\[\d+\] \[проверить\]/);
+    else expect(t).not.toMatch(/«[^»]+»\[\d+\] \[проверить\]/);
   });
   it("все нормы с цитатой сверены: статус, дата, источник", () => {
     for (const n of Object.values(NORMS) as Norm[]) {
       if (!n.quote) continue;
       expect(n.status, n.id).toBe("verified");
-      expect(n.quoteChecked, n.id).toBe(true);
+      // Правка робота ждёт юриста: цитата не сверена, источник — Adilet Watcher.
+      expect(n.quoteChecked, n.id).toBe(!byWatcher(n));
       expect(n.source, n.id).toBeTruthy();
     }
   });

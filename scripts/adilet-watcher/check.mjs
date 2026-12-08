@@ -31,6 +31,12 @@ const touched = []; // статья изменилась, цитата на ме
 const lost = []; // акт утратил силу
 const mrpNotes = [];
 const parsed = {};
+/** Новая цитата в стиле старой: без висящих «:»/«;», с «…» в конце, если старая была сокращена. */
+const tidyQuote = (q, old) => {
+  let s = q.replace(/[\s:;,]+$/, "");
+  if (/…\s*$/.test(old) && !s.endsWith("…")) s += " …";
+  return s;
+};
 
 for (const a of config.acts) {
   let act;
@@ -113,7 +119,7 @@ for (const n of Object.values(NORMS)) {
     fixes.push({ id: n.id, kind: "moved", key, no, to: moved.no, reason, prev: prev?.lines, lines: moved.lines });
   } else if (art && lines.length) {
     const best = bestLine(n.quote, lines);
-    const quote = stripNumber(best.line);
+    const quote = tidyQuote(stripNumber(best.line), n.quote);
     const reason = `текст ст. ${no} изменился (редакция ${ruDate(p.act.revision)}), цитата заменена — сверьте`;
     editNorm(n.id, { quote, oldQuote: n.quote, reason });
     fixes.push({ id: n.id, kind: "quote", key, no, reason, oldQuote: n.quote, quote, score: best.score, prev: prev?.lines, lines });
@@ -172,7 +178,7 @@ if (fixes.length) {
     if (d.length) md.push(`- Документы: ${d.join(", ")}`);
     const m = mentions(f.key, f.no);
     if (m.length) md.push(`- Ещё упоминается (правит юрист): ${m.join(", ")}`);
-    if (f.kind === "quote") md.push("", "Цитата было / стало:", block(["- " + f.oldQuote, "+ " + f.quote]));
+    if (f.kind === "quote") md.push("", "Цитата было / стало:", block(["- " + f.oldQuote, "+ " + f.quote]), "Казахский перевод цитаты (src/core/kk/norms.ts) робот не трогал: в казахском документе у неё и так стоит «тексеру».");
     if (f.prev && f.lines) md.push("", "<details><summary>Текст статьи: было / стало</summary>", "", block(diffLines(f.prev, f.lines)), "</details>");
     else if (f.lines?.length) md.push("", "<details><summary>Текст статьи сейчас</summary>", "", block(f.lines.map((l) => "  " + l)), "</details>");
     md.push("");

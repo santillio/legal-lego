@@ -144,17 +144,24 @@ export function quoteFound(quote, text) {
 }
 
 const words = (s) => norm(s).replace(/[^a-zа-яәғқңөұүһі0-9 ]/gi, " ").split(" ").filter((w) => w.length > 2);
-/** Абзац статьи, больше всего похожий на старую цитату (доля общих слов). */
+/**
+ * Фрагмент статьи (1–8 (от одного до восьми) абзацев подряд), больше всего похожий на старую цитату:
+ * F-мера по общим словам, чтобы не брать ни обрывок, ни всю статью.
+ */
 export function bestLine(quote, lines) {
   const q = new Set(words(quote));
   let best = null;
-  for (const l of lines) {
-    const w = new Set(words(l));
-    if (!w.size) continue;
-    let common = 0;
-    for (const x of q) if (w.has(x)) common++;
-    const score = common / Math.max(q.size, 1) - Math.max(0, w.size - q.size * 2) * 0.002;
-    if (!best || score > best.score) best = { line: l, score };
+  for (let i = 0; i < lines.length; i++) {
+    for (let k = 1; k <= 8 && i + k <= lines.length; k++) {
+      const chunk = lines.slice(i, i + k).join(" ");
+      const w = new Set(words(chunk));
+      if (!w.size) continue;
+      let common = 0;
+      for (const x of q) if (w.has(x)) common++;
+      const prec = common / w.size, rec = common / Math.max(q.size, 1);
+      const score = prec + rec ? (2 * prec * rec) / (prec + rec) : 0;
+      if (!best || score > best.score) best = { line: chunk, score };
+    }
   }
   return best;
 }
