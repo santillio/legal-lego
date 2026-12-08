@@ -2,6 +2,24 @@
 
 [Қазақша](README.md) · Русский
 
+[![Открыть в GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/santillio/legal-lego?quickstart=1)
+
+## Быстрый запуск
+
+Нужны [Node.js 20+](https://nodejs.org) и Git.
+
+```bash
+git clone https://github.com/santillio/legal-lego.git
+cd legal-lego
+```
+
+- **Windows:** дважды щёлкните `start.bat`.
+- **macOS / Linux:** `./start.sh`
+
+Скрипт ставит зависимости, запускает сервер и открывает в браузере **http://localhost:3000**. Остановить — `Ctrl+C`.
+
+Чтобы запустить в браузере без установки, нажмите кнопку Codespaces выше (расходует бесплатный лимит аккаунта GitHub).
+
 Сервис для юристов. Пользователь выбирает шаблон, заполняет анкету и получает готовый документ (.docx, печать или PDF) по праву Республики Казахстан. В документе стоят ссылки на нормы, и у каждой нормы показан статус сверки.
 
 Первая очередь — только РК. МФЦА (AIFC) добавим позже.
