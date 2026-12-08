@@ -40,6 +40,9 @@ export interface Act {
   lost: boolean;
 }
 
+/** Дата последней проверки актуальности норм и статусов актов. Менять при каждой сверке. */
+export const CHECKED_AT = "08.12.2026";
+
 export const CATEGORIES = data.categories as Category[];
 export const DOCS = data.docs as CatalogDoc[];
 export const ACTS = data.acts as Act[];

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CATEGORIES, DOCS, ACTS, docVerified, searchDocs, type CatalogDoc } from "@/core/catalog";
+import { CHECKED_AT, CATEGORIES, DOCS, ACTS, docVerified, searchDocs, type CatalogDoc } from "@/core/catalog";
 import { templateFor } from "@/core/templates";
 import { AppLink } from "./link";
 import { Checked } from "./Shell";
@@ -70,7 +70,7 @@ export function Catalog() {
     <main className="wrap page">
       <section className="hero">
         <div>
-          <p className="eyebrow">Право Республики Казахстан · редакции на 08.12.2026</p>
+          <p className="eyebrow">Право Республики Казахстан · Актуальность проверена {CHECKED_AT}</p>
           <h1>Юридические документы: от претензии до кассационной жалобы</h1>
           <p className="lead">{DOCS.length} документов в {CATEGORIES.length} разделах. Для каждого — анкета, готовый текст с суммами и сроками прописью, ссылки на действующие нормы и выгрузка в .docx. Всё считается в браузере: данные никуда не отправляются.</p>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ACT_GROUPS, ACTS, CATEGORIES, actCategories, searchActs } from "@/core/catalog";
+import { CHECKED_AT, ACT_GROUPS, ACTS, CATEGORIES, actCategories, searchActs } from "@/core/catalog";
 import { Checked } from "./Shell";
 
 export function Laws() {
@@ -14,7 +14,7 @@ export function Laws() {
     <main className="wrap page">
       <section className="hero hero-compact">
         <div>
-          <p className="eyebrow">Статус на 08.12.2026</p>
+          <p className="eyebrow">Актуальность проверена {CHECKED_AT}</p>
           <h1>Нормативная база</h1>
           <p className="lead">Кодексы, законы, нормативные постановления Верховного и Конституционного судов, указы, приказы и международные договоры, на которые опираются документы. {lost} акта утратили силу: ссылаться на них нельзя, шаблоны их не используют.</p>
         </div>

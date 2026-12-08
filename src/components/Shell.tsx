@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { DOCS, ACTS, splitChecks } from "@/core/catalog";
+import { CHECKED_AT, DOCS, ACTS, splitChecks } from "@/core/catalog";
 import { AppLink } from "./link";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -28,7 +28,7 @@ export function Shell({ active, children }: { active?: "docs" | "laws"; children
       <div id="main">{children}</div>
       <footer className="site-foot">
         <div className="wrap foot-row">
-          <p>Нормы и статусы актов — на 08.12.2026. Пометка <span className="chk-tag">проверить</span> значит, что номер статьи или срок ещё не сверены с официальной базой adilet.zan.kz: юрист сверяет их до отправки документа.</p>
+          <p>Актуальность норм и статусов актов проверена {CHECKED_AT}. Пометка <span className="chk-tag">проверить</span> значит, что номер статьи или срок ещё не сверены с официальной базой adilet.zan.kz: юрист сверяет их до отправки документа.</p>
           <p className="muted">Сервис готовит проект документа и не заменяет юридическую консультацию.</p>
         </div>
       </footer>
