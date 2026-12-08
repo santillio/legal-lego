@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ACTS, CATEGORIES, DOCS, docVerified, searchDocs, searchActs, splitChecks } from "../src/core/catalog";
-import { TEMPLATES } from "../src/core/templates";
+import { TEMPLATES, templateFor } from "../src/core/templates";
 
 describe("каталог", () => {
   it("содержит все 136 документов из реестра в 10 разделах", () => {
@@ -16,7 +16,7 @@ describe("каталог", () => {
     }
   });
   it("каждый шаблон привязан к документу каталога", () => {
-    for (const t of TEMPLATES) expect(DOCS.some((d) => d.template === t.id), t.id).toBe(true);
+    for (const t of TEMPLATES) expect(DOCS.some((d) => templateFor(d) === t.id), t.id).toBe(true);
   });
   it("поиск учитывает формы слов", () => {
     expect(searchDocs("алименты").map((d) => d.id)).toEqual(expect.arrayContaining(["civil-06", "corporate-11"]));

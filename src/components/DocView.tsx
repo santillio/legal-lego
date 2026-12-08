@@ -1,6 +1,7 @@
 "use client";
 
 import { CATEGORIES, DOCS, docVerified, type CatalogDoc } from "@/core/catalog";
+import { templateFor } from "@/core/templates";
 import { Builder } from "./Builder";
 import { AppLink } from "./link";
 import { Checked } from "./Shell";
@@ -25,6 +26,7 @@ export function DocView({ id }: { id: string }) {
   const d = DOCS.find((x) => x.id === id)!;
   const cat = CATEGORIES.find((c) => c.id === d.cat)!;
   const ok = docVerified(d);
+  const tpl = templateFor(d);
   const siblings = DOCS.filter((x) => x.cat === d.cat && x.sub === d.sub && x.id !== d.id);
   const i = DOCS.indexOf(d);
   const prev = DOCS[i - 1];
@@ -43,18 +45,18 @@ export function DocView({ id }: { id: string }) {
       <header className="doc-head">
         <h1>{d.title}</h1>
         <div className="doc-badges">
-          {d.template ? <span className="badge badge-ready">Конструктор</span> : <span className="badge">Справка</span>}
+          {tpl ? <span className="badge badge-ready">Конструктор</span> : <span className="badge">Справка</span>}
           <span className={`badge ${ok ? "badge-ok" : "badge-check"}`}>{ok ? "Нормы сверены" : "Есть нормы для сверки"}</span>
         </div>
       </header>
 
-      {d.template ? (
+      {tpl ? (
         <>
           <details className="facts-box">
             <summary>Требования к документу по реестру</summary>
             <Facts d={d} />
           </details>
-          <Builder templateId={d.template} />
+          <Builder key={tpl} templateId={tpl} />
         </>
       ) : (
         <div className="doc-layout">
@@ -76,7 +78,7 @@ export function DocView({ id }: { id: string }) {
                 <h3>Ещё в подразделе «{d.sub}»</h3>
                 <ul className="mini-list">
                   {siblings.map((s) => (
-                    <li key={s.id}><AppLink to={`/d/${s.id}`}>{s.title}</AppLink>{s.template && <span className="badge badge-ready">Конструктор</span>}</li>
+                    <li key={s.id}><AppLink to={`/d/${s.id}`}>{s.title}</AppLink>{templateFor(s) && <span className="badge badge-ready">Конструктор</span>}</li>
                   ))}
                 </ul>
               </>

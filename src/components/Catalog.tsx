@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { CATEGORIES, DOCS, ACTS, docVerified, searchDocs, type CatalogDoc } from "@/core/catalog";
+import { templateFor } from "@/core/templates";
 import { AppLink } from "./link";
 import { Checked } from "./Shell";
 
@@ -22,7 +23,7 @@ function DocRow({ d, showCat }: { d: CatalogDoc; showCat?: boolean }) {
         </span>
         <span className="doc-acts"><Checked text={d.acts} /></span>
         <span className="doc-badges">
-          {d.template ? <span className="badge badge-ready">Конструктор</span> : <span className="badge">Справка</span>}
+          {templateFor(d) ? <span className="badge badge-ready">Конструктор</span> : <span className="badge">Справка</span>}
           <span className={`dot ${ok ? "dot-ok" : "dot-check"}`} title={ok ? "Нормы сверены" : "Есть нормы для сверки"} />
         </span>
       </AppLink>
@@ -36,11 +37,11 @@ export function Catalog() {
   const [active, setActive] = useState(CATEGORIES[0].id);
 
   const filtered = useMemo(() => {
-    const base = filter === "ready" ? DOCS.filter((d) => d.template) : filter === "verified" ? DOCS.filter(docVerified) : DOCS;
+    const base = filter === "ready" ? DOCS.filter((d) => templateFor(d)) : filter === "verified" ? DOCS.filter(docVerified) : DOCS;
     return searchDocs(q, base);
   }, [q, filter]);
 
-  const ready = DOCS.filter((d) => d.template).length;
+  const ready = DOCS.filter((d) => templateFor(d)).length;
   const verified = DOCS.filter(docVerified).length;
 
   // Подсветка раздела в боковой навигации при прокрутке.
