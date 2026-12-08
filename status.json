@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T13:37:28.361Z",
+ "updatedAt": "2026-12-08T13:41:32.781Z",
  "checkedAt": "2026-12-08",
  "acts": 60,
  "actsOk": 60,
@@ -7,6 +7,6 @@
  "quotesOk": 69,
  "flagged": 4,
  "problems": 0,
- "pr": "https://github.com/santillio/legal-lego/issues/3",
+ "pr": "https://github.com/santillio/legal-lego/issues/5",
  "events": []
 }
