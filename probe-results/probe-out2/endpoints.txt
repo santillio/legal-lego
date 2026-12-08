@@ -1,5 +1,0 @@
-/api/auth/refresh
-/api/auth/revoke
-----
-api/auth/refresh
-api/auth/revoke

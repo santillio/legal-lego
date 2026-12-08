@@ -1,0 +1,146 @@
+# Adilet Watcher — робот, который следит за актами на adilet.zan.kz.
+#  - каждый день в 06:00 (Кызылорда) сверяет редакции актов и тексты статей, на которые ссылаются шаблоны;
+#    если что-то изменилось, готовит правку и открывает pull request. В main сам НИЧЕГО не вливает;
+#  - каждые 4 часа копит новые акты из ленты adilet;
+#  - по понедельникам открывает issue со списком новых актов за неделю.
+# Ручной запуск: вкладка Actions → Adilet Watcher → Run workflow.
+# Память робота (что уже видел, состояние для значка на сайте) — в ветке adilet-watcher-state.
+name: Adilet Watcher
+
+on:
+  schedule:
+    - cron: "0 1 * * *"     # сверка, 06:00 по Кызылорде
+    - cron: "30 */4 * * *"  # сбор новых актов
+  # ВРЕМЕННО: проверочный прогон с рабочей ветки (убрать перед вливанием)
+  push:
+    branches: [claude/project-thread-jx3c59]
+    paths: [".github/workflows/adilet-watcher.yml", "scripts/adilet-watcher/**", "watcher/acts.json"]
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Что сделать"
+        type: choice
+        options: [all, check, collect, weekly]
+        default: all
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: adilet-watcher
+  cancel-in-progress: false
+
+env:
+  STATE_BRANCH: adilet-watcher-state
+  PR_BRANCH: adilet-watcher/update
+  BASE_BRANCH: ${{ github.ref_name }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Что делать в этот запуск
+        id: plan
+        run: |
+          T="${{ inputs.task }}"
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "${{ github.event.schedule }}" = "0 1 * * *" ]; then
+              T=check; [ "$(date -u +%u)" = "1" ] && T=check+weekly
+            else T=collect; fi
+          fi
+          [ -z "$T" ] && T=all
+          echo "task=$T" >> "$GITHUB_OUTPUT"
+          echo "Задача: $T"
+
+      - name: Память робота (ветка ${{ env.STATE_BRANCH }})
+        run: |
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$URL" "$STATE_BRANCH" >/dev/null; then
+            git clone -q --depth 1 -b "$STATE_BRANCH" "$URL" watcher-state
+          else
+            mkdir watcher-state && cd watcher-state && git init -q -b "$STATE_BRANCH" && git remote add origin "$URL"
+            printf '# Память Adilet Watcher\n\nЭту ветку ведёт робот (.github/workflows/adilet-watcher.yml). Руками не править.\n' > README.md
+          fi
+
+      - name: Сбор новых актов
+        if: contains(fromJSON('["all","collect"]'), steps.plan.outputs.task)
+        run: node scripts/adilet-watcher/collect.mjs watcher-state
+
+      - name: Сверка актов и цитат
+        id: check
+        if: contains(fromJSON('["all","check","check+weekly"]'), steps.plan.outputs.task)
+        run: |
+          mkdir -p watcher-out
+          node scripts/adilet-watcher/check.mjs watcher-state | tee watcher-out/log.txt || { echo "::error::сверка упала"; exit 1; }
+          echo "changed=$(cat watcher-out/changed)" >> "$GITHUB_OUTPUT"
+          cat watcher-out/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Автотесты на правке робота
+        id: tests
+        if: steps.check.outputs.changed == '1'
+        continue-on-error: true
+        run: npx vitest run 2>&1 | tail -15 | tee watcher-out/tests.txt
+
+      - name: Pull request с правкой
+        if: steps.check.outputs.changed == '1'
+        run: |
+          git config user.name "Adilet Watcher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BODY=watcher-out/report.md
+          if [ "${{ steps.tests.outcome }}" = "success" ]; then
+            printf '\n\n---\nАвтотесты на этой правке: прошли.\n' >> $BODY
+          else
+            printf '\n\n---\nАвтотесты на этой правке: **упали**, смотрите запуск %s\n```\n%s\n```\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" "$(cat watcher-out/tests.txt 2>/dev/null)" >> $BODY
+          fi
+          printf '\nЗапуск робота: %s\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> $BODY
+          git checkout -q -B "$PR_BRANCH"
+          git add src/core/norms.ts src/core/mrp.ts watcher/
+          git commit -q -m "$(cat watcher-out/title.txt)" -m "Подготовлено Adilet Watcher по данным adilet.zan.kz. Требует проверки юристом."
+          git push -q -f origin "$PR_BRANCH"
+          PR=$(gh pr list --head "$PR_BRANCH" --base "$BASE_BRANCH" --state open --json url -q '.[0].url')
+          if [ -n "$PR" ]; then
+            gh pr edit "$PR" --title "$(cat watcher-out/title.txt)" --body-file $BODY
+          else
+            PR=$(gh pr create --base "$BASE_BRANCH" --head "$PR_BRANCH" --title "$(cat watcher-out/title.txt)" --body-file $BODY) || {
+              # GitHub запрещает роботам открывать PR, пока в настройках не включено
+              # Settings → Actions → General → «Allow GitHub Actions to create and approve pull requests».
+              COMPARE="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$BASE_BRANCH...$PR_BRANCH?expand=1"
+              printf '\n\n---\n**Откройте pull request одной кнопкой:** %s\n\nРобот не смог открыть его сам: в настройках репозитория выключено «Allow GitHub Actions to create and approve pull requests» (Settings → Actions → General).\n' "$COMPARE" >> $BODY
+              PR=$(gh issue create --title "$(cat watcher-out/title.txt)" --body-file $BODY)
+            }
+          fi
+          echo "PR: $PR"
+          echo "### Правка: $PR" >> "$GITHUB_STEP_SUMMARY"
+          node -e 'const f="watcher-out/status.json",s=JSON.parse(require("fs").readFileSync(f));s.pr=process.argv[1];require("fs").writeFileSync(f,JSON.stringify(s,null,1))' "$PR"
+
+      - name: Список новых актов за неделю
+        if: contains(fromJSON('["all","weekly","check+weekly"]'), steps.plan.outputs.task)
+        run: |
+          node scripts/adilet-watcher/weekly.mjs watcher-state
+          URL=$(gh issue create --title "$(cat watcher-out/issue-title.txt)" --body-file watcher-out/issue.md)
+          echo "### Список за неделю: $URL" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Сохранить память робота
+        if: always()
+        run: |
+          [ -f watcher-out/status.json ] && cp watcher-out/status.json watcher-state/status.json
+          [ -f watcher-out/report.md ] && cp watcher-out/report.md watcher-state/last-report.md
+          cd watcher-state
+          git config user.name "Adilet Watcher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "без изменений"; exit 0; }
+          git commit -q -m "Adilet Watcher: память на $(date -u +%F\ %H:%M) UTC"
+          for i in 1 2 3; do git push -q origin "$STATE_BRANCH" && exit 0; sleep $((i*5)); git pull -q --rebase origin "$STATE_BRANCH" || true; done
+          exit 1

@@ -1,0 +1,198 @@
+// Adilet Watcher: общие функции — запросы к adilet.zan.kz, разбор текста акта на статьи, сверка цитат.
+import { createHash } from "node:crypto";
+
+export const BASE = "https://adilet.zan.kz";
+const UA = "legal-lego-adilet-watcher/1.0 (+https://github.com/santillio/legal-lego)";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+let browserCtx = null;
+/** Запасной путь: если adilet отдаёт не JSON (защита, капча), запрос идёт из настоящего браузера. */
+async function viaBrowser(url) {
+  if (!browserCtx) {
+    const { chromium } = await import("playwright");
+    const browser = await chromium.launch();
+    const page = await browser.newPage({ locale: "ru-RU" });
+    await page.goto(BASE + "/rus", { waitUntil: "domcontentloaded", timeout: 90000 });
+    browserCtx = { browser, page };
+  }
+  return browserCtx.page.evaluate(async (u) => {
+    const r = await fetch(u, { headers: { accept: "application/json" } });
+    return { status: r.status, text: await r.text() };
+  }, url);
+}
+export async function closeBrowser() {
+  if (browserCtx) await browserCtx.browser.close();
+  browserCtx = null;
+}
+
+/** GET JSON с повторами. Пауза между запросами — чтобы не нагружать adilet. */
+export async function getJson(path, { tries = 4 } = {}) {
+  const url = path.startsWith("http") ? path : BASE + path;
+  let last = "";
+  for (let i = 0; i < tries; i++) {
+    if (i) await sleep(2000 * 2 ** i);
+    try {
+      const r = await fetch(url, { headers: { accept: "application/json", "user-agent": UA } });
+      const t = await r.text();
+      if (r.status === 404) return null;
+      if (r.ok && t.trim().startsWith("{")) { await sleep(700); return JSON.parse(t); }
+      last = `HTTP ${r.status}: ${t.slice(0, 120)}`;
+      if (i === tries - 2) {
+        const b = await viaBrowser(url);
+        if (b.status === 404) return null;
+        if (b.status === 200 && b.text.trim().startsWith("{")) return JSON.parse(b.text);
+        last = `browser HTTP ${b.status}`;
+      }
+    } catch (e) {
+      last = e.message;
+    }
+  }
+  throw new Error(`${url}: ${last}`);
+}
+
+/** Действующая редакция акта: метаданные, текст (HTML) и дата редакции. null — акта с таким номером нет. */
+export async function fetchAct(ngr, lang = "rus") {
+  const d = await getJson(`/api/documents/by-ngr/${encodeURIComponent(ngr)}?language=${lang}`);
+  if (!d || !d.document) return null;
+  const doc = d.document;
+  let revision = doc.end_date || doc.start_date || "";
+  try {
+    const v = await getJson(`/api/documents/${doc.id}/versions?page=1&page_size=500`);
+    const cur = (v?.versions || []).filter((x) => x.is_current).sort((a, b) => String(b.revision_date).localeCompare(String(a.revision_date)))[0];
+    if (cur?.revision_date) revision = cur.revision_date;
+  } catch {}
+  return {
+    ngr,
+    id: doc.id,
+    title: doc.title_ru || "",
+    officialName: doc.official_name || doc.title_kz || "",
+    type: doc.document_type || "",
+    status: doc.status || "",
+    isActual: doc.is_actual !== false,
+    revision: kzDate(revision),
+    html: doc.text_content || "",
+    url: `${BASE}/rus/docs/${ngr}`,
+  };
+}
+
+/** Дата по времени Астаны: adilet хранит полночь по Астане как 18:00 UTC предыдущего дня. */
+export function kzDate(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return String(iso).slice(0, 10);
+  return new Date(d.getTime() + 6 * 3600e3).toISOString().slice(0, 10);
+}
+export const ruDate = (iso) => (iso ? iso.slice(0, 10).split("-").reverse().join(".") : "—");
+
+const ENT = { nbsp: " ", quot: '"', amp: "&", lt: "<", gt: ">", laquo: "«", raquo: "»", ndash: "–", mdash: "—", hellip: "…", apos: "'" };
+/** HTML текста акта → абзацы. Сноски и примечания ИЗПИ отбрасываются: это не текст нормы. */
+export function htmlToLines(html) {
+  const text = html
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, "")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(p|div|h\d|li|tr|article)>/gi, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&(#\d+|#x[0-9a-f]+|\w+);/gi, (m, e) => (e[0] === "#" ? String.fromCodePoint(e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : +e.slice(1)) : ENT[e.toLowerCase()] ?? m));
+  return text
+    .split("\n")
+    .map((l) => l.replace(/[\s ]+/g, " ").trim())
+    .filter((l) => l && !/^Сноска[.\s:]/.test(l) && !/^Примечание ИЗПИ/i.test(l));
+}
+
+/** Абзацы → статьи: { "458": { title, lines } }. */
+export function splitArticles(lines) {
+  const arts = {};
+  let cur = null;
+  for (const l of lines) {
+    const m = /^Статья\s+(\d+(?:-\d+)*)\s*\.?\s*(.*)$/.exec(l);
+    if (m) {
+      cur = arts[m[1]] ? null : (arts[m[1]] = { no: m[1], title: m[2].trim(), lines: [] });
+      continue;
+    }
+    if (/^(Глава|Параграф|Раздел|РАЗДЕЛ|ГЛАВА)\s+\S+/.test(l)) { cur = null; continue; }
+    if (cur) cur.lines.push(l);
+  }
+  return arts;
+}
+
+export const articleNo = (article) => (/ст\.\s*(\d+(?:-\d+)*)/.exec(article || "") || [])[1] || null;
+
+/** Нормализация для сравнения: кавычки, тире, ё, пробелы, регистр. */
+export function norm(s) {
+  return String(s)
+    .replace(/[ \s]+/g, " ")
+    .replace(/[«»“”„"']/g, '"')
+    .replace(/[–—−]/g, "-")
+    .replace(/ё/g, "е").replace(/Ё/g, "Е")
+    .replace(/теңге/gi, "тенге")
+    .toLowerCase()
+    .trim();
+}
+export const hash = (s) => createHash("sha256").update(s).digest("hex").slice(0, 16);
+
+/** Части цитаты между «…»: каждая должна дословно стоять в тексте статьи. */
+export function quoteParts(quote) {
+  return String(quote)
+    .split("…")
+    .map((p) => norm(p).replace(/^[\s,;:.-]+|[\s,;:.-]+$/g, ""))
+    .filter((p) => p.length >= 10);
+}
+export function quoteFound(quote, text) {
+  const t = norm(text);
+  const parts = quoteParts(quote);
+  return parts.length > 0 && parts.every((p) => t.includes(p));
+}
+
+const words = (s) => norm(s).replace(/[^a-zа-яәғқңөұүһі0-9 ]/gi, " ").split(" ").filter((w) => w.length > 2);
+/** Абзац статьи, больше всего похожий на старую цитату (доля общих слов). */
+export function bestLine(quote, lines) {
+  const q = new Set(words(quote));
+  let best = null;
+  for (const l of lines) {
+    const w = new Set(words(l));
+    if (!w.size) continue;
+    let common = 0;
+    for (const x of q) if (w.has(x)) common++;
+    const score = common / Math.max(q.size, 1) - Math.max(0, w.size - q.size * 2) * 0.002;
+    if (!best || score > best.score) best = { line: l, score };
+  }
+  return best;
+}
+/** Текст цитаты без номера пункта в начале («1. …», «2) …»). */
+export const stripNumber = (l) => l.replace(/^\d+(-\d+)?[.)]\s*/, "").replace(/;$/, "").trim();
+
+/** Простой построчный diff (LCS) для описания «было/стало». */
+export function diffLines(a, b) {
+  const n = a.length, m = b.length;
+  const dp = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const out = [];
+  let i = 0, j = 0;
+  while (i < n && j < m) {
+    if (a[i] === b[j]) { out.push("  " + a[i]); i++; j++; }
+    else if (dp[i + 1][j] >= dp[i][j + 1]) out.push("- " + a[i++]);
+    else out.push("+ " + b[j++]);
+  }
+  while (i < n) out.push("- " + a[i++]);
+  while (j < m) out.push("+ " + b[j++]);
+  return out;
+}
+
+/** МРП из закона о республиканском бюджете. */
+export function findMrp(lines) {
+  const t = lines.join("\n");
+  const m = /месячн\S* расч[её]тн\S* показател\S*[^;\n]{0,300}?\s[-–—]\s*(\d[\d\s ]*)\s*(?:тенге|теңге)/i.exec(t);
+  return m ? Number(m[1].replace(/\D/g, "")) : null;
+}
+
+/** Число прописью для текстов робота: «41 (сорок один)». */
+const ONES = ["ноль", "один", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять", "десять", "одиннадцать", "двенадцать", "тринадцать", "четырнадцать", "пятнадцать", "шестнадцать", "семнадцать", "восемнадцать", "девятнадцать"];
+const TENS = ["", "", "двадцать", "тридцать", "сорок", "пятьдесят", "шестьдесят", "семьдесят", "восемьдесят", "девяносто"];
+const HUND = ["", "сто", "двести", "триста", "четыреста", "пятьсот", "шестьсот", "семьсот", "восемьсот", "девятьсот"];
+export function inWords(n) {
+  if (n < 20) return ONES[n];
+  if (n < 100) return [TENS[Math.floor(n / 10)], n % 10 ? ONES[n % 10] : ""].filter(Boolean).join(" ");
+  if (n < 1000) return [HUND[Math.floor(n / 100)], n % 100 ? inWords(n % 100) : ""].filter(Boolean).join(" ");
+  return String(n);
+}
+export const num = (n) => `${n} (${inWords(n)})`;
