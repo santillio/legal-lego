@@ -8,7 +8,7 @@ import type { Block, FormData, Template, Warning } from "../types";
 
 const DAY = ["день", "дня", "дней"] as const;
 
-export function claimCalc(d: FormData) {
+function claimCalc(d: FormData) {
   const debt = Math.max(0, Number(d.debt) || 0);
   const rate = Math.max(0, Number(d.penalty) || 0);
   const due = parseISO(d.due);

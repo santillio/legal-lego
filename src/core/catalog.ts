@@ -63,7 +63,7 @@ export const getDoc = (id: string) => DOCS.find((d) => d.id === id);
 export const docByTemplate = (templateId: string) => DOCS.find((d) => d.template === templateId);
 
 /** Нужна ли сверка: в тексте есть пометка [проверить…]. */
-export const needsCheck = (s: string) => /\[(проверить|[^\]]*тексеру)/i.test(s);
+const needsCheck = (s: string) => /\[(проверить|[^\]]*тексеру)/i.test(s);
 
 /** Делит текст на куски и пометки [проверить…], чтобы показать пометки отдельным значком. */
 export function splitChecks(s: string): { text: string; check?: boolean }[] {

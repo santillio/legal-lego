@@ -62,7 +62,7 @@ export function GuideList() {
   );
 }
 
-export function stepsWord(n: number, lang: Lang = "ru") {
+function stepsWord(n: number, lang: Lang = "ru") {
   if (lang === "kk") return "қадам";
   const a = n % 10, b = n % 100;
   if (a === 1 && b !== 11) return "шаг";

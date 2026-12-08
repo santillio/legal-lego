@@ -26,7 +26,7 @@ function runs(doc: DocModel, rs: Run[]): TextRun[] {
 }
 
 /** Собирает .docx: A4, Times New Roman 14, поля 3/1,5/2/2 см, сноски — списком норм в конце. */
-export function buildDocx(doc: DocModel): Document {
+function buildDocx(doc: DocModel): Document {
   const children: Paragraph[] = [];
   for (const b of doc.blocks) {
     switch (b.kind) {

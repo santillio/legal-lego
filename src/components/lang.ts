@@ -36,7 +36,7 @@ function fill(s: string, vars?: Record<string, string | number>) {
   return vars ? s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m)) : s;
 }
 
-export function uiT(s: string, lang: Lang, vars?: Record<string, string | number>) {
+function uiT(s: string, lang: Lang, vars?: Record<string, string | number>) {
   return fill(lang === "kk" ? UI_KK[s] ?? s : s, vars);
 }
 

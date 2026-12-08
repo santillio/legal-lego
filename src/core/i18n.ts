@@ -7,7 +7,6 @@
 import { DICT } from "./kk/dict";
 
 export type Lang = "ru" | "kk";
-export const LANGS: Lang[] = ["ru", "kk"];
 
 /** Строки, которых нет в словаре (для теста полноты перевода). */
 export const missing = new Set<string>();

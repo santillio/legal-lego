@@ -122,7 +122,7 @@ function decimalWordsKk(value: number): string {
 }
 
 /** Порядковое числительное по-казахски: последнее слово получает -ыншы/-інші/-ншы/-нші. */
-export function ordinalKk(n: number): string {
+function ordinalKk(n: number): string {
   const w = words(n, { lang: "kk" }).split(" ");
   const last = w.pop()!;
   const ORD: Record<string, string> = {
