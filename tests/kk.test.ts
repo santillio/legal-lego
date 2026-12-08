@@ -3,7 +3,7 @@ import { SPECS } from "../src/core/specs";
 import { KK_SPECS } from "../src/core/specs/kk";
 
 const tokens = (l: string) => [...l.matchAll(/\{\w+(?::\w+)?\}|\[\[[^\]]+\]\]/g)].map((m) => m[0]).sort();
-const prefix = (l: string) => l.match(/^([?!]\w+ |# )?/)![0];
+const prefix = (l: string) => l.match(/^(@[\w|]+ )?([?!]\w+ )*(# )?/)![0];
 
 describe("казахские тексты документов", () => {
   test.each(SPECS.filter((s) => KK_SPECS[s.doc]).map((s) => [s.doc, s] as const))("%s: строки и поля совпадают с русским текстом", (id, s) => {
@@ -26,6 +26,12 @@ describe("казахские тексты документов", () => {
       expect(prefix(k.after![i])).toBe(prefix(l));
       expect(tokens(k.after![i])).toEqual(tokens(l));
     });
+    if (s.variant) {
+      for (const o of s.variant.options) {
+        expect(k.variant?.options[o.value]?.label, `${id} ${o.value}`).toBeTruthy();
+        expect(!!k.variant?.options[o.value]?.heading, `${id} ${o.value} heading`).toBe(!!o.heading);
+      }
+    }
     if (s.attachments) expect(k.attachments?.split("\n").length, id).toBe(s.attachments.split("\n").length);
   });
 });

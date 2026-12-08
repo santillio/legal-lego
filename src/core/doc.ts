@@ -2,6 +2,13 @@ import { todayISO } from "./dates";
 import type { Block, DocModel, FormData, Run, Template } from "./types";
 import type { NormId } from "./norms";
 
+/** Условие вида "key:a|b": значение поля key — одно из a, b. */
+export function matchWhen(d: FormData, when?: string): boolean {
+  if (!when) return true;
+  const [key, vals] = when.split(":");
+  return vals.split("|").includes(d[key] ?? "");
+}
+
 /** Значение поля или пометка «не заполнено». */
 export function val(d: FormData, key: string, label: string): Run {
   const v = (d[key] ?? "").trim();
@@ -12,7 +19,7 @@ export function val(d: FormData, key: string, label: string): Run {
 export function defaults(t: Template): FormData {
   const out: FormData = {};
   for (const g of t.groups)
-    for (const f of g.fields) out[f.key] = f.example ?? (f.type === "date" ? todayISO() : "");
+    for (const f of g.fields) out[f.key] = f.example ?? (f.type === "date" ? todayISO() : f.type === "select" ? f.options?.[0]?.value ?? "" : "");
   return out;
 }
 
@@ -22,6 +29,8 @@ export function startData(t: Template): FormData {
   if ("date" in out) out.date = todayISO();
   // Флажки (полномочия, опции) — это не данные лица: оставляем типовой набор.
   for (const g of t.groups) for (const f of g.fields) if (f.type === "checkbox") out[f.key] = f.example ?? "";
+  // Вид документа: первый вариант.
+  for (const g of t.groups) for (const f of g.fields) if (f.type === "select") out[f.key] = f.options?.[0]?.value ?? "";
   return out;
 }
 

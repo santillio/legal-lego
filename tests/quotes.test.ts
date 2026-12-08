@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { compose, defaults, hasFlags, startData, toPlainText, withoutFlags } from "../src/core/doc";
+import { compose, defaults, hasFlags, matchWhen, startData, toPlainText, withoutFlags } from "../src/core/doc";
+import { missing } from "../src/core/i18n";
 import { NORMS, type Norm } from "../src/core/norms";
 import { docxBuffer } from "../src/core/render/docx";
 import { SPECS } from "../src/core/specs";
-import { TEMPLATES, getTemplate } from "../src/core/templates";
+import { TEMPLATES, TEMPLATES_KK, getTemplate } from "../src/core/templates";
 
 const text = (id: string, over: Record<string, string> = {}) => {
   const t = getTemplate(id)!;
@@ -91,7 +92,7 @@ describe("пустой старт анкеты", () => {
     const d = startData(t);
     for (const g of t.groups)
       for (const f of g.fields) {
-        if (f.type === "checkbox") continue;
+        if (f.type === "checkbox" || f.type === "select") continue;
         if (f.key === "date") continue;
         expect(d[f.key], `${id}.${f.key}`).toBe("");
       }
@@ -125,13 +126,63 @@ describe("правило «цифры прописью» в примерах", (
 });
 
 describe("правка в документе", () => {
-  it.each(TEMPLATES.map((t) => t.id))("%s: у каждого заполненного поля есть место в тексте", (id) => {
-    const t = getTemplate(id)!;
-    const d: Record<string, string> = { ...defaults(t), date: "2026-12-08" };
+  // Для составных документов — по каждому виду: видимые поля есть в тексте, скрытые — нет.
+  const cases = [...TEMPLATES, ...TEMPLATES_KK].flatMap((t) => {
+    const sel = t.groups.flatMap((g) => g.fields).find((f) => f.type === "select");
+    return (sel?.options ?? [{ value: "" }]).map((o) => [`${t.lang ?? "ru"} ${t.id}${o.value ? ` ${o.value}` : ""}`, t, o.value] as const);
+  });
+  it.each(cases)("%s: у каждого заполненного поля есть место в тексте", (_, t, variant) => {
+    const d: Record<string, string> = { ...defaults(t), date: "2026-12-08", ...(variant ? { variant } : {}) };
     const doc = compose(t, d);
     const runs = doc.blocks.flatMap((b) => (b.kind === "p" ? b.runs : b.kind === "address" ? b.lines.flat() : b.kind === "list" ? b.items.flat() : b.kind === "sign" ? b.left : []));
     const placed = new Set(runs.flatMap((r) => (typeof r === "object" && "field" in r && r.field ? [r.field] : [])));
-    const missing = t.groups.flatMap((g) => g.fields).filter((f) => f.type !== "checkbox" && (d[f.key] ?? "").trim() && !placed.has(f.key)).map((f) => f.key);
+    const fields = (t.groupsFor?.(d) ?? t.groups).flatMap((g) => g.fields).filter((f) => f.type !== "checkbox" && f.type !== "select");
+    const missing = fields.filter((f) => matchWhen(d, f.when) && (d[f.key] ?? "").trim() && !placed.has(f.key)).map((f) => f.key);
     expect(missing).toEqual([]);
+    const leaked = fields.filter((f) => !matchWhen(d, f.when) && placed.has(f.key)).map((f) => f.key);
+    expect(leaked).toEqual([]);
+    // Пустых мест с подписью другого вида и сырой разметки «@вид» в тексте нет.
+    expect(toPlainText(doc)).not.toMatch(/(^|\n)@[\w|]+ /);
+  });
+});
+
+describe("составные документы", () => {
+  const variantSpecs = SPECS.filter((s) => s.variant);
+  it("документы со списком в названии разделены на виды", () => {
+    expect(variantSpecs.length).toBeGreaterThanOrEqual(23);
+  });
+  it.each(variantSpecs.flatMap((s) => s.variant!.options.map((o) => [`${s.doc} ${o.value}`, s, o.value] as const)))("%s: в документе только нормы своего вида", (_, s, v) => {
+    const t = getTemplate(s.doc)!;
+    const doc = compose(t, { ...defaults(t), date: "2026-12-08", variant: v });
+    const own = new Set(s.variant!.options.find((o) => o.value === v)!.basis ?? s.basis ?? []);
+    const foreign = s.variant!.options.filter((o) => o.value !== v).flatMap((o) => o.basis ?? []).filter((id) => !own.has(id));
+    for (const id of own) expect(doc.norms, `${s.doc} ${v}: нет ${id}`).toContain(id);
+    for (const id of foreign) expect(doc.norms, `${s.doc} ${v}: лишняя ${id}`).not.toContain(id);
+    const title = doc.blocks.find((b) => b.kind === "title");
+    expect(title && "lines" in title ? title.lines : []).toEqual(s.variant!.options.find((o) => o.value === v)!.heading ?? s.heading);
+  });
+  it("заполненное поле другого вида не попадает в текст", () => {
+    const t = getTemplate("applications-11")!;
+    const plain = toPlainText(compose(t, { ...defaults(t), variant: "dismiss", leaveKind: "учебный" }));
+    expect(plain).not.toMatch(/учебный|отпуск продолжительностью/);
+    expect(plain).toMatch(/расторгнуть со мной трудовой договор/);
+  });
+  it("валидатор не требует полей другого вида", () => {
+    const t = getTemplate("applications-11")!;
+    const d = { ...startData(t), variant: "dismiss", fromName: "Иванов Иван Иванович", toName: "ТОО «А»", position: "юрист", lastDay: "2027-01-31", date: "2026-12-08" };
+    expect(t.validate(d).filter((w) => /обязательных/.test(w.text))).toEqual([]);
+  });
+  it("переводы анкет: все подписи составных документов есть в словаре", () => {
+
+    for (const t of TEMPLATES_KK) {
+      const sel = t.groups.flatMap((g) => g.fields).find((f) => f.type === "select");
+      for (const o of sel?.options ?? [{ value: "" }]) {
+        const d = { ...defaults(t), variant: o.value };
+        t.groupsFor?.(d);
+        t.validate(d);
+        compose(t, d);
+      }
+    }
+    expect([...missing]).toEqual([]);
   });
 });

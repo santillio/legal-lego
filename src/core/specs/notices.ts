@@ -34,7 +34,14 @@ export const NOTICES: Spec[] = [
   {
     doc: "notices-02",
     form: "letter",
-    heading: ["ПРЕДЛОЖЕНИЕ", "об изменении (расторжении) договора"],
+    heading: ["ПРЕДЛОЖЕНИЕ", "об изменении договора"],
+    variant: {
+      label: "Что предлагаете",
+      options: [
+        { value: "change", label: "Изменить договор", heading: ["ПРЕДЛОЖЕНИЕ", "об изменении договора"] },
+        { value: "terminate", label: "Расторгнуть договор", heading: ["ПРЕДЛОЖЕНИЕ", "о расторжении договора"] },
+      ],
+    },
     from: { role: "Отправитель", kind: "any" },
     to: { role: "Контрагент", kind: "any" },
     groups: [
@@ -42,7 +49,6 @@ export const NOTICES: Spec[] = [
         title: "Предложение",
         fields: [
           CONTRACT,
-          { key: "what", label: "Что предлагается", type: "text", example: "расторгнуть договор по соглашению сторон", required: true },
           { key: "why", label: "Причина", type: "textarea", example: "существенное изменение обстоятельств: рост закупочных цен на сталь более чем на 40 (сорок) процентов", required: true },
           { key: "terms", label: "Предлагаемые условия", type: "textarea", example: "стороны прекращают обязательства с 31.12.2026, взаимных претензий не имеют; аванс засчитывается в оплату поставленного товара", required: true },
           { key: "answerDays", label: "Срок для ответа, календарных дней", type: "number", example: "30", required: true },
@@ -50,9 +56,11 @@ export const NOTICES: Spec[] = [
       },
     ],
     body: [
-      "Предлагаем {what}: {contract}.",
+      "@change Предлагаем изменить договор: {contract}.",
+      "@terminate Предлагаем расторгнуть по соглашению сторон договор: {contract}.",
       "Причина: {why}.",
-      "Предлагаемые условия: {terms}. Проект соглашения прилагается.",
+      "@change Предлагаемые изменения: {terms}. Проект дополнительного соглашения прилагается.",
+      "@terminate Предлагаемые условия расторжения: {terms}. Проект соглашения о расторжении прилагается.",
       "Просим сообщить ответ в срок {answerDays:days}. При отказе или отсутствии ответа в указанный срок мы будем вправе обратиться в суд[[gk]].",
     ],
     attachments: "Проект соглашения",
@@ -157,7 +165,14 @@ export const NOTICES: Spec[] = [
   {
     doc: "notices-07",
     form: "letter",
-    heading: ["УВЕДОМЛЕНИЕ", "по договору аренды"],
+    heading: ["УВЕДОМЛЕНИЕ", "о прекращении договора аренды"],
+    variant: {
+      label: "О чём уведомляете",
+      options: [
+        { value: "end", label: "Прекращение (непродление) аренды", heading: ["УВЕДОМЛЕНИЕ", "о прекращении договора аренды"] },
+        { value: "rent", label: "Изменение арендной платы", heading: ["УВЕДОМЛЕНИЕ", "об изменении арендной платы"] },
+      ],
+    },
     from: { role: "Арендодатель / арендатор", kind: "any" },
     to: { role: "Другая сторона", kind: "any" },
     groups: [
@@ -165,18 +180,18 @@ export const NOTICES: Spec[] = [
         title: "Аренда",
         fields: [
           { key: "contract", label: "Договор аренды (№, дата, объект)", type: "text", example: "договор аренды № 4 от 01.01.2026, нежилое помещение 85 м², г. Алматы, ул. Жибек Жолы, 64", required: true },
-          { key: "what", label: "О чём уведомляете", type: "textarea", example: "договор не будет продлён на новый срок и прекращается 31.12.2026", required: true, hint: "Прекращение, непродление, изменение арендной платы" },
-          { key: "newRent", label: "Новая арендная плата, теңге в месяц (если меняется)", type: "number", example: "" },
+          { key: "endReason", label: "Основание прекращения", type: "textarea", example: "договор не будет продлён на новый срок по истечении срока аренды", required: true, when: "variant:end" },
+          { key: "newRent", label: "Новая арендная плата, теңге в месяц", type: "number", example: "520000", required: true, when: "variant:rent" },
+          { key: "rentBasis", label: "Основание изменения (пункт договора)", type: "text", example: "п. 4.3 договора: пересмотр арендной платы не чаще одного раза в год с уведомлением за 1 (один) месяц", required: true, when: "variant:rent" },
           { key: "effective", label: "Дата вступления в силу", type: "date", example: "2026-12-31", required: true },
         ],
       },
     ],
     body: [
       "Уведомляем по договору: {contract}.",
-      "{what}[[gkS]].",
-      "?newRent С {effective:date} размер арендной платы составит {newRent:money} в месяц в соответствии с условиями договора.",
-      "!newRent Дата вступления изменений в силу: {effective:date}.",
-      "Просим подготовить объект к возврату и согласовать дату подписания акта приёма-передачи.",
+      "@end Договор прекращается {effective:date}. Основание: {endReason}[[gkS]].",
+      "@rent С {effective:date} размер арендной платы составит {newRent:money} в месяц. Основание: {rentBasis}[[gkS]].",
+      "@end Просим подготовить объект к возврату и согласовать дату подписания акта приёма-передачи.",
     ],
     delivery: true,
   },
@@ -300,22 +315,33 @@ export const NOTICES: Spec[] = [
   {
     doc: "notices-13",
     form: "letter",
-    heading: ["УВЕДОМЛЕНИЕ", "кредиторам о ликвидации (реорганизации, уменьшении уставного капитала)"],
+    heading: ["УВЕДОМЛЕНИЕ", "кредиторам о ликвидации"],
+    variant: {
+      label: "Что происходит",
+      options: [
+        { value: "liquidation", label: "Ликвидация", heading: ["УВЕДОМЛЕНИЕ", "кредиторам о ликвидации"], basis: ["gk49"] },
+        { value: "reorg", label: "Реорганизация", heading: ["УВЕДОМЛЕНИЕ", "кредиторам о реорганизации"], basis: [] },
+        { value: "capital", label: "Уменьшение уставного капитала", heading: ["УВЕДОМЛЕНИЕ", "кредиторам об уменьшении уставного капитала"], basis: [] },
+      ],
+    },
     from: { role: "Юридическое лицо", kind: "org" },
     to: { role: "Кредитор", kind: "any" },
     groups: [
       {
         title: "Решение",
         fields: [
-          { key: "event", label: "Что происходит", type: "text", example: "ликвидация товарищества", required: true, hint: "Ликвидация, реорганизация (форма) или уменьшение уставного капитала" },
           { key: "decision", label: "Решение (орган, №, дата)", type: "text", example: "решение общего собрания участников № 4 от 01.09.2026", required: true },
+          { key: "reorgForm", label: "Форма реорганизации и правопреемник", type: "text", example: "присоединение к ТОО «Пример Холдинг», которое становится правопреемником по всем обязательствам", required: true, when: "variant:reorg" },
+          { key: "newCapital", label: "Уставный капитал после уменьшения, теңге", type: "number", example: "500000", required: true, when: "variant:capital" },
           { key: "claimsTo", label: "Куда заявлять требования", type: "text", example: "ликвидационной комиссии по адресу: г. Алматы, пр. Абая, 150, оф. 12", required: true },
           { key: "months", label: "Срок для требований, месяцев", type: "number", example: "2", required: true },
         ],
       },
     ],
     body: [
-      "Уведомляем о том, что на основании {decision} принято решение: {event}[[gk]], [[too]].",
+      "@liquidation Уведомляем о том, что на основании {decision} принято решение о ликвидации {fromName}[[gk]], [[too]].",
+      "@reorg Уведомляем о том, что на основании {decision} принято решение о реорганизации {fromName}: {reorgForm}[[gk]], [[too]].",
+      "@capital Уведомляем о том, что на основании {decision} принято решение об уменьшении уставного капитала {fromName} до {newCapital:money}[[gk]], [[too]].",
       "Требования кредиторов принимаются {claimsTo} в течение {months:months} со дня публикации объявления.",
     ],
     delivery: true,
@@ -323,14 +349,20 @@ export const NOTICES: Spec[] = [
   {
     doc: "notices-14",
     form: "letter",
-    heading: ["УВЕДОМЛЕНИЕ", "о начале (прекращении) деятельности"],
+    heading: ["УВЕДОМЛЕНИЕ", "о начале деятельности"],
+    variant: {
+      label: "О чём уведомляете",
+      options: [
+        { value: "start", label: "Начало деятельности", heading: ["УВЕДОМЛЕНИЕ", "о начале деятельности"] },
+        { value: "stop", label: "Прекращение деятельности", heading: ["УВЕДОМЛЕНИЕ", "о прекращении деятельности"] },
+      ],
+    },
     from: { role: "Субъект", kind: "any", contacts: true },
     to: { role: "Государственный орган", kind: "org", noId: true, head: true, ex: { name: "Управление предпринимательства г. Алматы", addr: "г. Алматы", head: "Через портал elicense.kz" } },
     groups: [
       {
         title: "Деятельность",
         fields: [
-          { key: "action", label: "Начало или прекращение", type: "text", example: "о начале", required: true },
           { key: "activity", label: "Вид деятельности", type: "text", example: "деятельность по оказанию услуг общественного питания", required: true },
           { key: "address", label: "Адрес объекта", type: "text", example: "г. Алматы, ул. Сейфуллина, 500", required: true },
           { key: "startDate", label: "Дата", type: "date", example: "2027-01-10", required: true },
@@ -338,8 +370,10 @@ export const NOTICES: Spec[] = [
       },
     ],
     body: [
-      "Уведомляю {action} деятельности: {activity}, по адресу: {address}, с {startDate:date}[[permits]].",
-      "Подтверждаю соответствие требованиям, установленным для осуществления указанной деятельности. Уведомление направляется в электронной форме с ЭЦП[[digital]].",
+      "@start Уведомляю о начале деятельности: {activity}, по адресу: {address}, с {startDate:date}[[permits]].",
+      "@stop Уведомляю о прекращении деятельности: {activity}, по адресу: {address}, с {startDate:date}[[permits]].",
+      "@start Подтверждаю соответствие требованиям, установленным для осуществления указанной деятельности. Уведомление направляется в электронной форме с ЭЦП[[digital]].",
+      "@stop Уведомление направляется в электронной форме с ЭЦП[[digital]].",
     ],
   },
 ];

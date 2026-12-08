@@ -18,6 +18,7 @@
  *   "!key …"  — только если поле пустое.
  *   "# …"     — заголовок раздела (для договоров и решений).
  * Внутри строки: "?key текст?" — текст только при заполненном поле.
+ * Вид документа (Spec.variant): "@a|b …" — абзац только для видов a или b; можно сочетать: "@a ?key …".
  */
 import { formatRu, parseISO } from "./dates";
 import { catT, getDoc } from "./catalog";
@@ -25,6 +26,7 @@ import { L, tr, type Lang } from "./i18n";
 import { countWords, dateWords, dateWordsKk, decimalWords, moneyWords, plural, words } from "./numbers";
 import { NORMS, needsQuoteCheck, normKk, type Norm, type NormId } from "./norms";
 import { checkIinBin } from "./validators";
+import { matchWhen } from "./doc";
 import type { Block, CalcItem, Field, FieldGroup, FormData, Run, Template, Warning } from "./types";
 
 export type PartyKind = "org" | "person" | "any";
@@ -45,7 +47,23 @@ export interface Party {
   noId?: boolean;
 }
 
+export interface VariantOption {
+  value: string;
+  label: string;
+  /** Заголовок документа для этого вида (по умолчанию — общий heading). */
+  heading?: string[];
+  /** Правовое основание для этого вида (по умолчанию — общее basis). */
+  basis?: NormId[];
+  /** Роли сторон для этого вида (по-русски; перевод — по словарю): [from, to]. */
+  roles?: [string, string?];
+}
+
 export interface Spec {
+  /**
+   * Составной документ («отпуск, перевод, увольнение»): выбор вида в анкете.
+   * Абзацы с префиксом «@вид », поля с when: "variant:вид", нормы и заголовок — только для выбранного вида.
+   */
+  variant?: { label?: string; options: VariantOption[] };
   /** id документа в каталоге; он же id шаблона. */
   doc: string;
   /** Короткое название (для файла и шапки), по умолчанию — из каталога. */
@@ -105,12 +123,14 @@ const PRESET = {
 function partyFields(p: "from" | "to", party: Party, fallback: keyof typeof PRESET, twoSides = false, selfSigned = false, lang: Lang = "ru"): FieldGroup {
   const ex = { ...PRESET[party.kind === "person" ? (p === "from" ? "person" : "person2") : party.kind === "org" ? (p === "from" ? "org" : "org2") : fallback], ...party.ex };
   const idLabel = party.kind === "person" ? "ИИН" : party.kind === "org" ? "БИН" : "ИИН / БИН";
+  const role = party.role.replace(/\s*\(.*\)$/, "");
+  const nameWhat = party.kind === "person" ? "ФИО" : party.kind === "org" ? "наименование" : "наименование или ФИО";
   const fields: Field[] = [
-    { key: `${p}Name`, label: party.kind === "person" ? "ФИО полностью" : party.kind === "org" ? "Наименование" : "Наименование или ФИО", type: "text", example: ex.name, required: true, placeholder: party.kind === "person" ? "Фамилия Имя Отчество" : party.kind === "org" ? "Организационно-правовая форма и наименование: ТОО «…»" : "ФИО полностью или наименование организации" },
+    { key: `${p}Name`, label: party.kind === "person" ? "ФИО полностью" : party.kind === "org" ? "Наименование" : "Наименование или ФИО", blank: lang === "kk" ? `${tr(role, lang).toLowerCase()}: ${tr(nameWhat, lang)}` : `${role.toLowerCase()}: ${nameWhat}`, type: "text", example: ex.name, required: true, placeholder: party.kind === "person" ? "Фамилия Имя Отчество" : party.kind === "org" ? "Организационно-правовая форма и наименование: ТОО «…»" : "ФИО полностью или наименование организации" },
   ];
   if (!party.noId) fields.push({ key: `${p}Id`, label: idLabel, type: party.kind === "person" ? "iin" : "bin", example: ex.id, required: p === "from", placeholder: `${idLabel}: 12 цифр` });
   if (!party.noAddr) fields.push({ key: `${p}Addr`, label: "Адрес", type: "text", example: ex.addr, required: true, placeholder: "Город, улица, дом, квартира или офис" });
-  if (party.head) fields.push({ key: `${p}Head`, label: "Кому (должность, ФИО руководителя)", type: "text", example: ex.head ?? "", placeholder: "Должность и ФИО руководителя в дательном падеже" });
+  if (party.head) fields.push({ key: `${p}Head`, label: "Кому (должность, ФИО руководителя)", type: "text", example: ex.head ?? "", placeholder: "Например: Директору Сапарову А. Б.", hint: "Необязательно. Если пусто, в шапке будет только наименование" });
   if (party.contacts) fields.push({ key: `${p}Contacts`, label: "Телефон, e-mail", type: "text", example: ex.contacts, placeholder: "Телефон, e-mail" });
   if (p === "from" && party.kind !== "person" && !selfSigned) fields.push({ key: "signer", label: "Подписант (должность, ФИО)", type: "text", example: ex.signer, required: party.kind === "org", hint: party.kind === "any" ? "Для физлица можно оставить пустым" : undefined, placeholder: "Должность, инициалы и фамилия" });
   if (p === "to" && twoSides && party.kind !== "person" && !party.head) fields.push({ key: "toSigner", label: "Подписант (для двусторонних документов)", type: "text", example: ex.signer, hint: party.kind === "any" ? "Для физлица можно оставить пустым" : undefined, placeholder: "Должность, инициалы и фамилия" });
@@ -134,7 +154,7 @@ const META: FieldGroup = {
 /* ----- разметка ----- */
 
 function labelOf(spec: Spec, key: string): string {
-  for (const g of allGroups(spec)) for (const f of g.fields) if (f.key === key) return f.label.replace(/^([А-ЯЁӘҒҚҢӨҰҮҺІA-Z])(?=[а-яёәғқңөұүһіa-z])/, (c) => c.toLowerCase());
+  for (const g of allGroups(spec)) for (const f of g.fields) if (f.key === key) return f.blank ?? f.label.replace(/^([А-ЯЁӘҒҚҢӨҰҮҺІA-Z])(?=[а-яёәғқңөұүһіa-z])/, (c) => c.toLowerCase());
   return key;
 }
 
@@ -220,16 +240,43 @@ export function quoteRuns(id: NormId, capital = true, lang: Lang = "ru"): Run[] 
 
 /** Условие в начале строки: "?key …" / "!key …". Возвращает текст без условия или null. */
 function cond(d: FormData, line: string): string | null {
-  const m = line.match(/^([?!])(\w+)\s+/);
-  if (!m) return line;
-  const ok = m[1] === "?" ? filled(d, m[2]) : !filled(d, m[2]);
-  return ok ? line.slice(m[0].length) : null;
+  for (;;) {
+    const v = line.match(/^@([\w|]+)\s+/);
+    if (v) {
+      if (!v[1].split("|").includes(d.variant ?? "")) return null;
+      line = line.slice(v[0].length);
+      continue;
+    }
+    const m = line.match(/^([?!])(\w+)\s+/);
+    if (!m) return line;
+    const ok = m[1] === "?" ? filled(d, m[2]) : !filled(d, m[2]);
+    if (!ok) return null;
+    line = line.slice(m[0].length);
+  }
+}
+
+/** Спецификация с ролями сторон выбранного вида документа. */
+function withVariant(spec: Spec, d: FormData): Spec {
+  const r = spec.variant?.options.find((o) => o.value === d.variant)?.roles ?? spec.variant?.options[0].roles;
+  if (!r) return spec;
+  return { ...spec, from: { ...spec.from, role: r[0] }, to: spec.to && r[1] ? { ...spec.to, role: r[1] } : spec.to };
+}
+
+/** Заголовок с учётом выбранного вида документа. */
+function headingOf(spec: Spec, d: FormData): string[] {
+  return spec.variant?.options.find((o) => o.value === d.variant)?.heading ?? spec.heading;
 }
 
 function allGroups(spec: Spec): FieldGroup[] {
   const lang = langOf(spec);
   const T = (x: string) => tr(x, lang);
   const groups: FieldGroup[] = [];
+  if (spec.variant) {
+    groups.push({
+      title: T("Вид документа"),
+      fields: [{ key: "variant", label: spec.variant.label ?? T("Что составляем"), type: "select", options: spec.variant.options.map((o) => ({ value: o.value, label: o.label })), hint: T("От выбора зависят текст, нормы и поля анкеты"), example: spec.variant.options[0].value }],
+    });
+  }
   if (spec.court) {
     groups.push({
       title: T(spec.court.label),
@@ -297,20 +344,41 @@ function header(spec: Spec, d: FormData): Block[] {
 }
 
 /** Тело с вставленным правовым основанием (см. Spec.basis). */
+function basisLines(spec: Spec): string[] {
+  const opts = spec.variant?.options;
+  if (!opts?.some((o) => o.basis)) return (spec.basis ?? []).map((id) => `[[Q:${id}]].`);
+  // Норма выводится только для видов, к которым относится.
+  const of = (o: VariantOption) => o.basis ?? spec.basis ?? [];
+  const ids = [...new Set(opts.flatMap(of))];
+  return ids.map((id) => `@${opts.filter((o) => of(o).includes(id)).map((o) => o.value).join("|")} [[Q:${id}]].`);
+}
+
 function bodyWithBasis(spec: Spec): string[] {
-  const basis = (spec.basis ?? []).map((id) => `[[Q:${id}]].`);
+  const basis = basisLines(spec);
   if (!basis.length) return spec.body;
   // Место вставки ищется по русскому тексту; строки перевода стоят на тех же местах.
   const body = [...(spec.ruBody ?? spec.body)];
   if (spec.numbered) {
     const first = body.findIndex((l) => l.startsWith("# "));
-    const at = first >= 0 ? first + 2 : body.length;
+    // После первого пункта раздела; у разных видов документа первый пункт свой — пропускаем все варианты.
+    let at = first >= 0 ? first + 2 : body.length;
+    if (first >= 0) {
+      const seen = new Set<string>();
+      at = first + 1;
+      for (let i = first + 1; i < body.length; i++) {
+        const v = body[i].match(/^@([\w|]+) /)?.[1].split("|");
+        if (i > first + 1 && (!v || v.some((x) => seen.has(x)))) break;
+        v?.forEach((x) => seen.add(x));
+        at = i + 1;
+        if (!v) break;
+      }
+    }
     body.splice(Math.min(at, body.length), 0, ...basis);
   } else if (spec.ask) body.push(...basis);
   else {
     // Перед выводом и требованием («На основании изложенного…», «Прошу…»), иначе — перед последним абзацем.
-    const numbered = body.findIndex((l, i) => i > 0 && /^([?!]\w+ )?\d+\. /.test(l));
-    const demand = numbered > 0 ? numbered : body.findIndex((l, i) => i > 0 && /^([?!]\w+ )?(На основании|С учётом изложенного|Учитывая изложенное|В связи с изложенным|Прошу|Просим|Требую|Требуем|Предлагаю|Предлагаем)/.test(l));
+    const numbered = body.findIndex((l, i) => i > 0 && /^(@[\w|]+ )?([?!]\w+ )?\d+\. /.test(l));
+    const demand = numbered > 0 ? numbered : body.findIndex((l, i) => i > 0 && /^(@[\w|]+ )?([?!]\w+ )?(На основании|С учётом изложенного|Учитывая изложенное|В связи с изложенным|Прошу|Просим|Требую|Требуем|Предлагаю|Предлагаем)/.test(l));
     // Без требования — в конец текста, но выше строк подписи («Председатель ______»).
     let end = body.length;
     while (end > 1 && /_{4,}/.test(body[end - 1])) end--;
@@ -441,6 +509,8 @@ function usedKeys(spec: Spec): Set<string> {
 
 /** Казахский текст документа: заголовок, тело, просительная часть, строки после подписи. */
 export interface KkSpec {
+  /** Подпись выбора вида и названия видов (по value); заголовки видов. */
+  variant?: { label?: string; options: Record<string, { label: string; heading?: string[] }> };
   title?: string;
   heading: string[];
   body: string[];
@@ -456,6 +526,10 @@ export function localizeSpec(spec: Spec, kk: KkSpec): Spec {
     lang: "kk",
     title: kk.title,
     heading: kk.heading,
+    variant: spec.variant && {
+      label: kk.variant?.label ?? (spec.variant.label && tr(spec.variant.label, "kk")),
+      options: spec.variant.options.map((o) => ({ ...o, label: kk.variant?.options[o.value]?.label ?? o.label, heading: o.heading && (kk.variant?.options[o.value]?.heading ?? o.heading) })),
+    },
     body: kk.body,
     ruBody: spec.body,
     ask: spec.ask && kk.ask,
@@ -468,7 +542,15 @@ export function fromSpec(spec: Spec): Template {
   const doc = getDoc(spec.doc);
   if (!doc) throw new Error(`Нет документа ${spec.doc} в каталоге`);
   const lang = langOf(spec);
-  const groups = allGroups(spec);
+  const groups = allGroups(withVariant(spec, {}));
+  // Анкета по виду документа: при разных ролях сторон меняются заголовки групп и подписи пустых мест.
+  const byVariant = new Map<string, FieldGroup[]>();
+  const groupsFor = (d: FormData) => {
+    if (!spec.variant?.options.some((o) => o.roles)) return groups;
+    const v = d.variant ?? "";
+    if (!byVariant.has(v)) byVariant.set(v, allGroups(withVariant(spec, d)));
+    return byVariant.get(v)!;
+  };
   return {
     id: spec.doc,
     title: spec.title ?? catT(doc.title, lang),
@@ -476,23 +558,25 @@ export function fromSpec(spec: Spec): Template {
     description: spec.description ?? catT(doc.req, lang),
     lang,
     groups,
+    groupsFor,
     calc: spec.calc && (lang === "ru" ? spec.calc : (d) => spec.calc!(d).map((c) => ({ label: tr(c.label, lang), value: tr(c.value, lang) }))),
     validate: (d) => {
       const w: Warning[] = [];
-      const missing = groups.flatMap((g) => g.fields).filter((f) => f.required && !filled(d, f.key)).length;
+      const missing = groupsFor(d).flatMap((g) => g.fields).filter((f) => f.required && matchWhen(d, f.when) && !filled(d, f.key)).length;
       if (missing) w.push({ level: "warning", text: `Не заполнено обязательных полей: ${missing}. Они подсвечены в документе.` });
-      for (const g of groups)
+      for (const g of groupsFor(d))
         for (const f of g.fields)
           if ((f.type === "iin" || f.type === "bin") && filled(d, f.key)) {
             const e = checkIinBin(d[f.key], f.label);
             if (e) w.push({ level: "error", text: `${g.title}: ${tr(e, lang)}` });
           }
       // Правило оформления: суммы в свободном тексте тоже с расшифровкой прописью.
-      const bare = groups.flatMap((g) => g.fields).filter((f) => (f.type === "text" || f.type === "textarea") && /\d[\d\s]*\d\s*теңге(?!\s*\d)/.test(d[f.key] ?? "") && !/\d\s*\(/.test(d[f.key] ?? ""));
+      const shown = groupsFor(d).map((g) => ({ ...g, fields: g.fields.filter((f) => matchWhen(d, f.when)) }));
+      const bare = shown.flatMap((g) => g.fields).filter((f) => (f.type === "text" || f.type === "textarea") && /\d[\d\s]*\d\s*теңге(?!\s*\d)/.test(d[f.key] ?? "") && !/\d\s*\(/.test(d[f.key] ?? ""));
       if (bare.length) w.push({ level: "warning", text: `Суммы в полях «${bare.map((f) => f.label).join("», «")}» без расшифровки прописью. Правило: «167 (сто шестьдесят семь)».` });
       // Сроки и проценты тоже: «10 дней» → «10 (десять) календарных дней».
       const UNIT = /(?:^|[^\d.,/№-])(\d+)\s+(?:дн(?:я|ей|ь)(?![а-яё])|(?:календарн|рабоч)[а-яё]* дн|месяц[а-яё]*|лет(?![а-яё])|год(?:а|ов)?(?![а-яё])|процент[а-яё]*|час(?:а|ов)?(?![а-яё])|сут(?:ок|ки)(?![а-яё])|недел[а-яё]*)/gi;
-      const bareTerms = groups.flatMap((g) => g.fields).filter((f) => {
+      const bareTerms = shown.flatMap((g) => g.fields).filter((f) => {
         if (f.type !== "text" && f.type !== "textarea") return false;
         for (const m of (d[f.key] ?? "").matchAll(UNIT)) if (!/^(19|20)\d\d$/.test(m[1])) return true;
         return false;
@@ -501,10 +585,14 @@ export function fromSpec(spec: Spec): Template {
       const all = [...w, ...(spec.check?.(d) ?? [])];
       return lang === "ru" ? all : all.map((x) => ({ ...x, text: tr(x.text, lang) }));
     },
-    build: (d) => {
-      const blocks: Block[] = [...header(spec, d), { kind: "title", lines: spec.heading }];
-      if (spec.form === "act") blocks.push({ kind: "p", runs: placeDate(spec, d, spec.dateInWords ? "{date:datewords}" : "{date:date}"), align: "left" });
-      return [...blocks, ...bodyBlocks(spec, d), ...tail(spec, d)];
+    build: (d0) => {
+      // Поля, скрытые для выбранного вида документа, в текст не попадают, даже если заполнены раньше.
+      const d = { ...d0 };
+      for (const g of groups) for (const f of g.fields) if (!matchWhen(d0, f.when)) d[f.key] = "";
+      const sv = withVariant(spec, d);
+      const blocks: Block[] = [...header(sv, d), { kind: "title", lines: headingOf(sv, d) }];
+      if (sv.form === "act") blocks.push({ kind: "p", runs: placeDate(sv, d, sv.dateInWords ? "{date:datewords}" : "{date:date}"), align: "left" });
+      return [...blocks, ...bodyBlocks(sv, d), ...tail(sv, d)];
     },
   };
 }

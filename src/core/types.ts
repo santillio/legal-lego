@@ -22,7 +22,7 @@ export interface DocModel {
   norms: NormId[];
 }
 
-export type FieldType = "text" | "textarea" | "number" | "date" | "checkbox" | "bin" | "iin";
+export type FieldType = "text" | "textarea" | "number" | "date" | "checkbox" | "bin" | "iin" | "select";
 
 export interface Field {
   key: string;
@@ -33,6 +33,12 @@ export interface Field {
   hint?: string;
   /** Подсказка в пустом поле: что туда вписать. */
   placeholder?: string;
+  /** Варианты для type: "select". */
+  options?: { value: string; label: string }[];
+  /** Поле нужно только при выбранном виде документа: "kind:leave|transfer". */
+  when?: string;
+  /** Что показать в документе, пока поле пустое (по умолчанию — подпись поля). */
+  blank?: string;
 }
 
 export interface FieldGroup {
@@ -60,6 +66,8 @@ export interface Template {
   /** Язык текста документа. */
   lang?: "ru" | "kk";
   groups: FieldGroup[];
+  /** Анкета для выбранного вида документа (если подписи зависят от вида). */
+  groupsFor?: (d: FormData) => FieldGroup[];
   /** Сводные расчёты для панели (в документ не попадают). */
   calc?: (d: FormData) => CalcItem[];
   validate: (d: FormData) => Warning[];

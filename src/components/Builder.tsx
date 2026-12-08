@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { compose, defaults, hasBlanks, hasFlags, startData, toPlainText, withoutFlags } from "@/core/doc";
+import { compose, defaults, hasBlanks, hasFlags, matchWhen, startData, toPlainText, withoutFlags } from "@/core/doc";
 import { NORMS, needsQuoteCheck, normLabel, normQuote, normSummary, type Norm } from "@/core/norms";
 import type { Lang } from "@/core/i18n";
 import { getTemplate } from "@/core/templates";
@@ -50,7 +50,8 @@ export function Builder({ templateId }: { templateId: string }) {
     } catch {}
   }, [t]);
 
-  const fields = useMemo(() => Object.fromEntries(t.groups.flatMap((g) => g.fields).map((f) => [f.key, f])) as Record<string, Field>, [t]);
+  const groups = useMemo(() => t.groupsFor?.(data) ?? t.groups, [t, data]);
+  const fields = useMemo(() => Object.fromEntries(groups.flatMap((g) => g.fields).map((f) => [f.key, f])) as Record<string, Field>, [groups]);
   const toggleFlags = (on: boolean) => {
     setFlags(on);
     try { localStorage.setItem(FLAGS_KEY, on ? "1" : "0"); } catch {}
@@ -111,12 +112,26 @@ export function Builder({ templateId }: { templateId: string }) {
             <button type="button" aria-pressed={docLang === "kk"} onClick={() => setDocLang("kk")}>ҚАЗ</button>
           </div>
         </div>
-        {t.groups.map((g) => (
+        {groups.map((g) => {
+          // Поля, которые не относятся к выбранному виду документа, скрываем; пустую группу — целиком.
+          const shown = g.fields.filter((f) => matchWhen(data, f.when));
+          if (!shown.length) return null;
+          return (
           <fieldset key={g.title}>
             <legend>{g.title}</legend>
-            {g.fields.map((f) => {
+            {shown.map((f) => {
               const id = `${t.id}-${f.key}`;
               const v = data[f.key] ?? "";
+              if (f.type === "select")
+                return (
+                  <div key={f.key}>
+                    <label htmlFor={id}>{f.label}</label>
+                    <select id={id} value={v || f.options?.[0]?.value} onChange={(e) => update(f.key, e.target.value)}>
+                      {f.options?.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                    </select>
+                    {f.hint && <small className="hint">{f.hint}</small>}
+                  </div>
+                );
               if (f.type === "checkbox")
                 return (
                   <label key={f.key} className="chk" htmlFor={id}>
@@ -147,7 +162,8 @@ export function Builder({ templateId }: { templateId: string }) {
               );
             })}
           </fieldset>
-        ))}
+          );
+        })}
         <div className="actions">
           <button type="button" className="pri" onClick={download} disabled={blocked} title={blocked ? ui("Заполните поля и исправьте ошибки") : undefined}>{ui("Скачать .docx")}</button>
           <button type="button" onClick={copy}>{ui("Копировать")}</button>
