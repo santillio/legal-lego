@@ -136,8 +136,8 @@ export function Builder({ templateId }: { templateId: string }) {
         ))}
         <div className="actions">
           <button type="button" className="pri" onClick={download} disabled={blocked} title={blocked ? "Заполните поля и исправьте ошибки" : undefined}>Скачать .docx</button>
-          <button type="button" onClick={copy}>Копировать текст</button>
-          <button type="button" onClick={() => window.print()}>Печать / PDF</button>
+          <button type="button" onClick={copy}>Копировать</button>
+          <button type="button" onClick={() => window.print()}>Печать</button>
           <button type="button" onClick={() => reset(startData(t))}>Очистить</button>
         </div>
         <p role="status" className="muted">{msg}</p>

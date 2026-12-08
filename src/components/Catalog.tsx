@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { BRANCHES, CHECKED_AT, CATEGORIES, DOCS, ACTS, docVerified, searchDocs, type CatalogDoc } from "@/core/catalog";
 import { templateFor } from "@/core/templates";
 import { AppLink } from "./link";
+import { PaperStack } from "./PaperStack";
 import { Checked } from "./Shell";
 
 type Filter = "all" | "verified";
@@ -54,7 +55,6 @@ export function Catalog() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filtered, view]);
 
-  const ready = DOCS.filter((d) => templateFor(d)).length;
   const verified = DOCS.filter(docVerified).length;
 
   // Подсветка раздела в боковой навигации при прокрутке.
@@ -81,28 +81,26 @@ export function Catalog() {
   };
 
   return (
-    <main className="wrap page">
-      <section className="hero">
-        <div>
-          <p className="eyebrow">Актуальность проверена {CHECKED_AT}</p>
-          <h1>Юридические документы: от претензии до кассационной жалобы</h1>
-          <p className="lead">{DOCS.length} документов, сгруппированных по отраслям права и видам документов. Для каждого — анкета, готовый текст с суммами и сроками прописью, ссылки на действующие нормы и выгрузка в .docx. Всё считается в браузере: данные никуда не отправляются.</p>
+    <main className="page">
+      <section className="band">
+        <div className="wrap band-row">
+          <div className="band-text">
+            <h1>Документы по праву Казахстана</h1>
+            <p className="lead">Претензии, иски, жалобы, договоры, доверенности: {DOCS.length} шаблонов с анкетой, ссылками на нормы и выгрузкой в Word. Всё работает в браузере, данные никуда не уходят.</p>
+            <div className="search-bar" role="search">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m20 20-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+              <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Например: алименты, АППК, судебный исполнитель" aria-label="Поиск по документам" />
+            </div>
+            <p className="band-note">Нормы и статусы {ACTS.length} актов проверены {CHECKED_AT}.</p>
+          </div>
+          <PaperStack />
         </div>
-        <dl className="stats">
-          <div><dt>Документов</dt><dd>{DOCS.length}</dd></div>
-          <div><dt>Отраслей права</dt><dd>{BRANCHES.length}</dd></div>
-          <div><dt>Актов в базе</dt><dd>{ACTS.length}</dd></div>
-          <div><dt>Конструкторов</dt><dd>{ready}</dd></div>
-        </dl>
       </section>
 
-      <div className="search-bar" role="search">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m20 20-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Найти документ: «алименты», «АППК», «судебный исполнитель», «ТОО»…" aria-label="Поиск по документам" />
-        <div className="chips" role="group" aria-label="Фильтр">
-          <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>Все <span>{DOCS.length}</span></button>
-          <button type="button" aria-pressed={filter === "verified"} onClick={() => setFilter("verified")}>Акты сверены <span>{verified}</span></button>
-        </div>
+      <div className="wrap">
+      <div className="chips" role="group" aria-label="Фильтр">
+        <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>Все документы <span>{DOCS.length}</span></button>
+        <button type="button" aria-pressed={filter === "verified"} onClick={() => setFilter("verified")}>Только со сверенными актами <span>{verified}</span></button>
       </div>
 
       <div className="catalog-grid">
@@ -185,6 +183,7 @@ export function Catalog() {
             })
           )}
         </div>
+      </div>
       </div>
     </main>
   );

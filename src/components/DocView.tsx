@@ -45,7 +45,7 @@ export function DocView({ id }: { id: string }) {
       <header className="doc-head">
         <h1>{d.title}</h1>
         <div className="doc-badges">
-          {tpl ? <span className="badge badge-ready">Конструктор</span> : <span className="badge">Справка</span>}
+          {!tpl && <span className="badge">Справка</span>}
           <span className={`badge ${ok ? "badge-ok" : "badge-check"}`} title="Статус актов по реестру НПА">{ok ? "Акты сверены" : "Есть акты для сверки"}</span>
           {tpl && <span className="badge badge-check" title="Номера статей и цитаты в тексте набраны по памяти">Цитаты: сверить</span>}
         </div>
@@ -79,7 +79,7 @@ export function DocView({ id }: { id: string }) {
                 <h3>Ещё в подразделе «{d.sub}»</h3>
                 <ul className="mini-list">
                   {siblings.map((s) => (
-                    <li key={s.id}><AppLink to={`/d/${s.id}`}>{s.title}</AppLink>{templateFor(s) && <span className="badge badge-ready">Конструктор</span>}</li>
+                    <li key={s.id}><AppLink to={`/d/${s.id}`}>{s.title}</AppLink></li>
                   ))}
                 </ul>
               </>

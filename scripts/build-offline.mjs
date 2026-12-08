@@ -23,7 +23,7 @@ const result = await build({
 
 const js = result.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
 const themeBoot = `try{var t=localStorage.getItem("lc-kz:theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
-const css = await readFile(path.join(root, "src/app/globals.css"), "utf8");
+const css = (await readFile(path.join(root, "src/app/fonts.css"), "utf8")) + (await readFile(path.join(root, "src/app/globals.css"), "utf8"));
 
 const html = `<!DOCTYPE html>
 <html lang="ru">
