@@ -6,6 +6,7 @@ import type { Lang } from "@/core/i18n";
 import { getGuide, guidesFor, type Guide, type GuideStep } from "@/core/guides";
 import { NORMS, needsQuoteCheck, normLabel, normQuote, normSummary, type Norm, type NormId } from "@/core/norms";
 import { AppLink } from "./link";
+import { AskLawyer } from "./Contacts";
 import { Checked } from "./Shell";
 import { useLang } from "./lang";
 
@@ -153,6 +154,7 @@ export function GuideView({ id }: { id: string }) {
           <div><dt>{t("Сколько займёт")}</dt><dd>{g.time}</dd></div>
         </dl>
       </header>
+      <AskLawyer topic={g.title} guide />
 
       <div className="guide-layout">
         <ol className="g-steps">{g.steps.map((s, k) => <Step key={k} s={s} i={k} />)}</ol>

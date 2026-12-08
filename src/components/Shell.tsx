@@ -5,6 +5,7 @@ import { CHECKED_AT, DOCS, ACTS, splitChecks } from "@/core/catalog";
 import { LEGAL_PAGES } from "@/core/legal";
 import { useLang } from "./lang";
 import { FirstVisitNotice } from "./Legal";
+import { FooterContacts } from "./Contacts";
 import { GUIDES } from "@/core/guides";
 import { AppLink } from "./link";
 import { ThemeToggle } from "./ThemeToggle";
@@ -49,6 +50,7 @@ export function Shell({ active, children }: { active?: "docs" | "guides" | "laws
           <p>{t("Актуальность норм и статусов актов проверена {d}.", { d: CHECKED_AT })} {t("Пометка")} <span className="chk-tag">{t("проверить")}</span> {t("значит, что номер статьи или срок ещё не сверены с официальной базой adilet.zan.kz: юрист сверяет их до отправки документа.")}</p>
           {lang === "kk" && <p className="muted">{t("Казахский перевод интерфейса, документов и норм сделан автоматически и требует вычитки юристом-носителем языка. Официальные тексты норм — на adilet.zan.kz.")}</p>}
           <p className="muted">{t("Сервис готовит проект документа и не заменяет юридическую консультацию.")}</p>
+          <FooterContacts />
           <nav className="foot-links" aria-label={t("Правовая информация")}>
             {LEGAL_PAGES.map((p) => <AppLink key={p.id} to={`/legal/${p.id}`}>{lang === "kk" ? p.titleKk : p.title}</AppLink>)}
             <span>© {new Date().getFullYear()} Legal Lego</span>

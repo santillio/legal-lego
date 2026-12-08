@@ -4,6 +4,7 @@ import { catalogFor, docVerified, type CatalogDoc } from "@/core/catalog";
 import { guidesForDoc } from "@/core/guides";
 import { templateFor } from "@/core/templates";
 import { Builder } from "./Builder";
+import { AskLawyer } from "./Contacts";
 import { AppLink } from "./link";
 import { Checked } from "./Shell";
 import { DisclaimerNote } from "./Legal";
@@ -64,6 +65,8 @@ export function DocView({ id }: { id: string }) {
           {guides.map((g) => <AppLink key={g.id} to={`/g/${g.id}`}>{g.title}</AppLink>)}
         </p>
       )}
+
+      <AskLawyer topic={d.title} />
 
       {tpl ? (
         <>

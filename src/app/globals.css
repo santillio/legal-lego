@@ -381,3 +381,18 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   .blank, .sheet .blank { background: none; color: #000; }
   .sheet.editable .fld { box-shadow: none; background: none; }
 }
+
+/* Контакты юриста */
+.foot-contacts { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px; color: var(--ink-2); }
+.foot-contacts a { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-2); color: var(--ink-2); }
+.foot-contacts a:hover { color: var(--blue); border-color: currentColor; }
+.ask-lawyer { margin: 0 0 20px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.ask-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.ask-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.ask-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line-2); color: var(--ink); text-decoration: none; font-size: 14px; }
+.ask-btn:hover { border-color: var(--ink-2); }
+.ask-wa { background: #1f8f4e; border-color: #1f8f4e; color: #fff; }
+.ask-wa:hover { background: #18733f; }
+.ask-note { margin: 10px 0 0; font-size: 12.5px; color: var(--mute); }
+.ask-note a { color: inherit; text-decoration: underline; }
+@media print { .ask-lawyer, .foot-contacts { display: none !important; } }

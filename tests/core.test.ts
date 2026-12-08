@@ -62,3 +62,25 @@ describe("тексты", () => {
     expect(text).toContain("восьмого декабря две тысячи двадцать шестого года");
   });
 });
+
+import { canAsk, contactUrl, hasContacts, CONTACTS } from "../src/core/contacts";
+describe("контакты юриста", () => {
+  const empty = { whatsapp: "", telegram: "", instagram: "", email: "" };
+  const full = { whatsapp: "+7 (700) 000-00-00", telegram: "@lawyer_test", instagram: "https://instagram.com/lawyer_test", email: "test@example.kz" };
+  it("без контактов ничего не показывается", () => {
+    expect(hasContacts(empty)).toBe(false);
+    expect(canAsk(empty)).toBe(false);
+    expect(contactUrl(empty, "whatsapp", "x")).toBeNull();
+  });
+  it("ссылки собираются из любого написания", () => {
+    expect(contactUrl(full, "whatsapp", "Вопрос «Иск»")).toBe(`https://wa.me/77000000000?text=${encodeURIComponent("Вопрос «Иск»")}`);
+    expect(contactUrl(full, "telegram")).toBe("https://t.me/lawyer_test");
+    expect(contactUrl(full, "instagram")).toBe("https://instagram.com/lawyer_test");
+    expect(contactUrl(full, "email", "Тема")).toBe(`mailto:test@example.kz?subject=${encodeURIComponent("Тема")}`);
+    expect(canAsk({ ...empty, instagram: "x" })).toBe(false);
+  });
+  it("в конфиге нет выдуманных контактов: только пусто или похоже на настоящие", () => {
+    expect(CONTACTS.email === "" || /@/.test(CONTACTS.email)).toBe(true);
+    expect(CONTACTS.whatsapp === "" || /^\+?\d[\d\s()-]{9,}$/.test(CONTACTS.whatsapp)).toBe(true);
+  });
+});
