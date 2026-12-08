@@ -70,7 +70,7 @@ export function Catalog() {
     <main className="wrap page">
       <section className="hero">
         <div>
-          <p className="eyebrow">Право Республики Казахстан · Актуальность проверена {CHECKED_AT}</p>
+          <p className="eyebrow">Актуальность проверена {CHECKED_AT}</p>
           <h1>Юридические документы: от претензии до кассационной жалобы</h1>
           <p className="lead">{DOCS.length} документов в {CATEGORIES.length} разделах. Для каждого — анкета, готовый текст с суммами и сроками прописью, ссылки на действующие нормы и выгрузка в .docx. Всё считается в браузере: данные никуда не отправляются.</p>
         </div>
