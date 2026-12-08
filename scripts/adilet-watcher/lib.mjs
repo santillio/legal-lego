@@ -150,6 +150,8 @@ const words = (s) => norm(s).replace(/[^a-zа-яәғқңөұүһі0-9 ]/gi, " ")
  */
 export function bestLine(quote, lines) {
   const q = new Set(words(quote));
+  // Начало цитаты: фрагмент, который начинается так же, получает преимущество (цитата обычно с начала пункта).
+  const head = words(quote).slice(0, 4).join(" ");
   let best = null;
   for (let i = 0; i < lines.length; i++) {
     for (let k = 1; k <= 8 && i + k <= lines.length; k++) {
@@ -159,7 +161,7 @@ export function bestLine(quote, lines) {
       let common = 0;
       for (const x of q) if (w.has(x)) common++;
       const prec = common / w.size, rec = common / Math.max(q.size, 1);
-      const score = prec + rec ? (2 * prec * rec) / (prec + rec) : 0;
+      const score = (prec + rec ? (2 * prec * rec) / (prec + rec) : 0) + (head && words(chunk).slice(0, 6).join(" ").includes(head) ? 0.15 : 0);
       if (!best || score > best.score) best = { line: chunk, score };
     }
   }

@@ -62,6 +62,7 @@ jobs:
               T=check; [ "$(date -u +%u)" = "1" ] && T=check+weekly
             else T=collect; fi
           fi
+          [ "${{ github.event_name }}" = "push" ] && T=check
           [ -z "$T" ] && T=all
           echo "task=$T" >> "$GITHUB_OUTPUT"
           echo "Задача: $T"
