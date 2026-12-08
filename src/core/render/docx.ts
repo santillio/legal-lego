@@ -7,7 +7,7 @@ import {
   TabStopType,
   TextRun,
 } from "docx";
-import { NORMS, normLabel } from "../norms";
+import { NORMS, needsQuoteCheck, normLabel, type Norm } from "../norms";
 import type { DocModel, Run } from "../types";
 
 const FONT = "Times New Roman";
@@ -18,6 +18,7 @@ function runs(doc: DocModel, rs: Run[]): TextRun[] {
     if (typeof r === "string") return new TextRun({ text: r, font: FONT, size: SIZE });
     if ("text" in r) return new TextRun({ text: r.text, bold: r.bold, font: FONT, size: SIZE });
     if ("blank" in r) return new TextRun({ text: `[${r.blank}]`, highlight: "yellow", font: FONT, size: SIZE });
+    if ("flag" in r) return new TextRun({ text: ` [${r.flag}]`, highlight: "cyan", italics: true, font: FONT, size: 20 });
     return new TextRun({ text: String(doc.norms.indexOf(r.norm) + 1), superScript: true, font: FONT, size: SIZE });
   });
 }
@@ -63,9 +64,12 @@ export function buildDocx(doc: DocModel): Document {
   }
   if (doc.norms.length) {
     children.push(new Paragraph({ spacing: { before: 480 }, children: [new TextRun({ text: "Нормативные ссылки", bold: true, font: FONT, size: 22 })] }));
+    // Пометки в списке норм — только в черновике: чистовик (без пометок в тексте) идёт без них.
+    const draft = JSON.stringify(doc.blocks).includes('"flag"');
     doc.norms.forEach((id, i) => {
-      const n = NORMS[id];
-      children.push(new Paragraph({ children: [new TextRun({ text: `${i + 1}. ${normLabel(n)} — ${n.summary}`, font: FONT, size: 22 })] }));
+      const n2: Norm = NORMS[id];
+      const mark = draft && n2.status === "unverified" || needsQuoteCheck(n2) ? " [проверить]" : "";
+      children.push(new Paragraph({ children: [new TextRun({ text: `${i + 1}. ${normLabel(n2)} — ${n2.summary}${mark}`, font: FONT, size: 22 })] }));
     });
   }
   return new Document({

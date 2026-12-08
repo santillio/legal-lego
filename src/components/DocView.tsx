@@ -46,7 +46,8 @@ export function DocView({ id }: { id: string }) {
         <h1>{d.title}</h1>
         <div className="doc-badges">
           {tpl ? <span className="badge badge-ready">Конструктор</span> : <span className="badge">Справка</span>}
-          <span className={`badge ${ok ? "badge-ok" : "badge-check"}`}>{ok ? "Нормы сверены" : "Есть нормы для сверки"}</span>
+          <span className={`badge ${ok ? "badge-ok" : "badge-check"}`} title="Статус актов по реестру НПА">{ok ? "Акты сверены" : "Есть акты для сверки"}</span>
+          {tpl && <span className="badge badge-check" title="Номера статей и цитаты в тексте набраны по памяти">Цитаты: сверить</span>}
         </div>
       </header>
 

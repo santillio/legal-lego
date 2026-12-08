@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { compose, defaults, emptyData, hasBlanks, toPlainText } from "@/core/doc";
-import { NORMS, normLabel } from "@/core/norms";
+import { compose, hasBlanks, hasFlags, startData, toPlainText, withoutFlags } from "@/core/doc";
+import { NORMS, needsQuoteCheck, normLabel, type Norm } from "@/core/norms";
 import { getTemplate } from "@/core/templates";
-import type { FormData } from "@/core/types";
+import type { Field, FormData } from "@/core/types";
 import { DocPreview } from "./DocPreview";
 
-const KEY = (id: string) => `lc-kz:draft:${id}`;
+// v2: черновики больше не стартуют с примерных данных.
+const KEY = (id: string) => `lc-kz:draft2:${id}`;
+const FLAGS_KEY = "lc-kz:flags";
 
 // Латиница в имени файла: часть браузеров отбрасывает кириллицу в атрибуте download.
 const TR: Record<string, string> = { а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "kh", ц: "ts", ч: "ch", ш: "sh", щ: "shch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya" };
@@ -18,15 +20,23 @@ function fileName(title: string, date?: string): string {
 
 export function Builder({ templateId }: { templateId: string }) {
   const t = getTemplate(templateId)!;
-  const [data, setData] = useState<FormData>(() => defaults(t));
+  const [data, setData] = useState<FormData>(() => startData(t));
   const [msg, setMsg] = useState("");
+  const [flags, setFlags] = useState(true);
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem(KEY(t.id));
-      if (saved) setData({ ...defaults(t), ...JSON.parse(saved) });
+      if (saved) setData({ ...startData(t), ...JSON.parse(saved) });
+      if (localStorage.getItem(FLAGS_KEY) === "0") setFlags(false);
     } catch {}
   }, [t]);
+
+  const fields = useMemo(() => Object.fromEntries(t.groups.flatMap((g) => g.fields).map((f) => [f.key, f])) as Record<string, Field>, [t]);
+  const toggleFlags = (on: boolean) => {
+    setFlags(on);
+    try { localStorage.setItem(FLAGS_KEY, on ? "1" : "0"); } catch {}
+  };
 
   const update = (k: string, v: string) =>
     setData((d) => {
@@ -35,11 +45,13 @@ export function Builder({ templateId }: { templateId: string }) {
       return next;
     });
 
-  const doc = useMemo(() => compose(t, data), [t, data]);
+  const full = useMemo(() => compose(t, data), [t, data]);
+  const doc = useMemo(() => (flags ? full : withoutFlags(full)), [full, flags]);
   const warnings = useMemo(() => t.validate(data), [t, data]);
   const calc = t.calc?.(data) ?? [];
   const blocked = hasBlanks(doc) || warnings.some((w) => w.level === "error");
-  const unverified = doc.norms.filter((n) => NORMS[n].status === "unverified").length;
+  const isUnverified = (n: Norm) => n.status === "unverified" || needsQuoteCheck(n);
+  const unverified = doc.norms.filter((n) => isUnverified(NORMS[n])).length;
 
   async function download() {
     const { docxBlob } = await import("@/core/render/docx");
@@ -90,11 +102,12 @@ export function Builder({ templateId }: { templateId: string }) {
                 <div key={f.key}>
                   <label htmlFor={id}>{f.label}{f.required ? " *" : ""}</label>
                   {f.type === "textarea" ? (
-                    <textarea id={id} value={v} onChange={(e) => update(f.key, e.target.value)} />
+                    <textarea id={id} value={v} placeholder={f.placeholder ?? f.label} onChange={(e) => update(f.key, e.target.value)} />
                   ) : (
                     <input
                       id={id}
                       value={v}
+                      placeholder={f.placeholder ?? f.label}
                       type={f.type === "number" ? "number" : f.type === "date" ? "date" : "text"}
                       inputMode={f.type === "bin" || f.type === "iin" ? "numeric" : f.type === "number" ? "decimal" : undefined}
                       maxLength={f.type === "bin" || f.type === "iin" ? 12 : undefined}
@@ -113,14 +126,14 @@ export function Builder({ templateId }: { templateId: string }) {
           <button type="button" className="pri" onClick={download} disabled={blocked} title={blocked ? "Заполните поля и исправьте ошибки" : undefined}>Скачать .docx</button>
           <button type="button" onClick={copy}>Копировать текст</button>
           <button type="button" onClick={() => window.print()}>Печать / PDF</button>
-          <button type="button" onClick={() => reset(defaults(t))}>Пример</button>
-          <button type="button" onClick={() => reset(emptyData(t))}>Очистить</button>
+          <button type="button" onClick={() => reset(startData(t))}>Очистить</button>
         </div>
         <p role="status" className="muted">{msg}</p>
       </form>
 
       <div className="side">
-        <DocPreview doc={doc} />
+        <p className="muted small edit-hint">Текст можно править прямо в документе: нажмите на подсвеченное место.</p>
+        <DocPreview doc={doc} edit={{ data, fields, update }} />
         <section className="notes">
           <h3>Проверки и нормы</h3>
           {warnings.map((w, i) => <p key={i} className={w.level === "error" ? "err" : "warn"}>{w.text}</p>)}
@@ -128,16 +141,23 @@ export function Builder({ templateId }: { templateId: string }) {
             <div className="calc">{calc.map((c) => <div key={c.label}><small>{c.label}</small><strong>{c.value}</strong></div>)}</div>
           )}
           {doc.norms.map((id, i) => {
-            const n = NORMS[id];
+            const n: Norm = NORMS[id];
             return (
               <div key={id} className="norm">
                 <b>{i + 1}</b>
                 <span>{normLabel(n)}. {n.summary}</span>
-                <span className={`tag ${n.status === "verified" ? "ok" : "no"}`}>{n.status === "verified" ? "сверено" : "проверить"}</span>
+                <span className={`tag ${isUnverified(n) ? "no" : "ok"}`}>{isUnverified(n) ? "проверить" : "сверено"}</span>
+                {n.quote && <q className="norm-quote">{n.quote}</q>}
               </div>
             );
           })}
-          {unverified > 0 && <p className="muted small">Нормы с пометкой «проверить» юрист сверяет с adilet.zan.kz до отправки документа.</p>}
+          {unverified > 0 && <p className="muted small">Нормы с пометкой «проверить»: номер статьи и цитата набраны по памяти. Юрист сверяет их с adilet.zan.kz до отправки документа.</p>}
+          {(hasFlags(full)) && (
+            <label className="chk small">
+              <input type="checkbox" checked={flags} onChange={(e) => toggleFlags(e.target.checked)} />
+              Показывать пометки «проверить» в тексте и в выгрузке (снимите, когда сверили)
+            </label>
+          )}
         </section>
       </div>
     </div>

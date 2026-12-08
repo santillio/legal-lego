@@ -140,7 +140,7 @@ export const COMPLAINTS: Spec[] = [
         title: "Услуга",
         fields: [
           { key: "service", label: "Услуга, услугодатель, дата обращения", type: "text", example: "регистрация по месту жительства, ЦОН Алмалинского района, 18.11.2026", required: true },
-          { key: "violation", label: "Нарушение стандарта", type: "textarea", example: "сверх перечня потребовали справку с КСК; срок оказания услуги нарушен на 7 рабочих дней", required: true },
+          { key: "violation", label: "Нарушение стандарта", type: "textarea", example: "сверх перечня потребовали справку с КСК; срок оказания услуги нарушен на 7 (семь) рабочих дней", required: true },
         ],
       },
     ],
@@ -209,7 +209,7 @@ export const COMPLAINTS: Spec[] = [
         title: "Нотариальное действие",
         fields: [
           { key: "notary", label: "Нотариус", type: "text", example: "нотариус г. Караганды Пример О. В., лицензия № 0005555", required: true },
-          { key: "action", label: "Действие или отказ (дата)", type: "textarea", example: "постановлением от 25.11.2026 отказано в выдаче свидетельства о праве на наследство по мотиву пропуска срока, хотя заявление подано 15.03.2026 — в пределах 6 месяцев", required: true },
+          { key: "action", label: "Действие или отказ (дата)", type: "textarea", example: "постановлением от 25.11.2026 отказано в выдаче свидетельства о праве на наследство по мотиву пропуска срока, хотя заявление подано 15.03.2026 — в пределах 6 (шести) месяцев", required: true },
           { key: "demand", label: "Требование", type: "textarea", example: "признать отказ незаконным и обязать нотариуса выдать свидетельство о праве на наследство", required: true },
         ],
       },
@@ -233,7 +233,7 @@ export const COMPLAINTS: Spec[] = [
         fields: [
           { key: "bank", label: "Банк / организация", type: "text", example: "АО «Банк Пример»", required: true },
           { key: "contract", label: "Договор (№, дата)", type: "text", example: "договор банковского займа № 4471-26 от 15.01.2026", required: true },
-          { key: "violation", label: "Нарушение", type: "textarea", example: "банк в одностороннем порядке повысил ставку вознаграждения с 18 до 24 процентов годовых", required: true },
+          { key: "violation", label: "Нарушение", type: "textarea", example: "банк в одностороннем порядке повысил ставку вознаграждения с 18 (восемнадцати) до 24 (двадцати четырёх) процентов годовых", required: true },
           { key: "bankAnswer", label: "Ответ банка на претензию", type: "text", example: "письмо № 12-07/1188 от 20.11.2026 — отказ", required: true },
         ],
       },

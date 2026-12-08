@@ -17,9 +17,9 @@ export const NOTICES: Spec[] = [
         title: "Отказ",
         fields: [
           CONTRACT,
-          { key: "grounds", label: "Основание (пункт договора или закона)", type: "textarea", example: "п. 8.3 Договора: право покупателя отказаться от договора при просрочке поставки более 30 дней; поставка просрочена на 45 дней", required: true },
+          { key: "grounds", label: "Основание (пункт договора или закона)", type: "textarea", example: "п. 8.3 Договора: право покупателя отказаться от договора при просрочке поставки более 30 (тридцати) календарных дней; поставка просрочена на 45 (сорок пять) календарных дней", required: true },
           { key: "endDate", label: "Дата прекращения договора", type: "date", example: "2026-12-15", required: true },
-          { key: "settlement", label: "Расчёты и возврат имущества", type: "textarea", example: "просим вернуть предоплату 2 000 000 (два миллиона) теңге в течение 10 дней со дня прекращения договора", required: true },
+          { key: "settlement", label: "Расчёты и возврат имущества", type: "textarea", example: "Просим вернуть предоплату 2 000 000 (два миллиона) теңге в течение 10 (десяти) календарных дней со дня прекращения договора", required: true },
         ],
       },
     ],
@@ -43,7 +43,7 @@ export const NOTICES: Spec[] = [
         fields: [
           CONTRACT,
           { key: "what", label: "Что предлагается", type: "text", example: "расторгнуть договор по соглашению сторон", required: true },
-          { key: "why", label: "Причина", type: "textarea", example: "существенное изменение обстоятельств: рост закупочных цен на сталь более чем на 40 процентов", required: true },
+          { key: "why", label: "Причина", type: "textarea", example: "существенное изменение обстоятельств: рост закупочных цен на сталь более чем на 40 (сорок) процентов", required: true },
           { key: "terms", label: "Предлагаемые условия", type: "textarea", example: "стороны прекращают обязательства с 31.12.2026, взаимных претензий не имеют; аванс засчитывается в оплату поставленного товара", required: true },
           { key: "answerDays", label: "Срок для ответа, календарных дней", type: "number", example: "30", required: true },
         ],
@@ -214,7 +214,7 @@ export const NOTICES: Spec[] = [
       {
         title: "Изменение",
         fields: [
-          { key: "changes", label: "Новые условия", type: "textarea", example: "сменный режим работы 2/2 по 11 часов с переводом на суммированный учёт рабочего времени", required: true },
+          { key: "changes", label: "Новые условия", type: "textarea", example: "сменный режим работы 2/2 по 11 (одиннадцать) часов с переводом на суммированный учёт рабочего времени", required: true },
           { key: "reason", label: "Причина", type: "text", example: "переход склада на круглосуточный режим работы", required: true },
           { key: "effective", label: "Дата введения", type: "date", example: "2027-01-01", required: true },
         ],
@@ -285,7 +285,7 @@ export const NOTICES: Spec[] = [
           { key: "company", label: "Товарищество", type: "text", example: "ТОО «Нур Строй Сервис», БИН 190340098761", required: true },
           { key: "share", label: "Размер доли", type: "text", example: "30 (тридцать) процентов уставного капитала", required: true },
           { key: "price", label: "Цена, теңге", type: "number", example: "15000000", required: true },
-          { key: "terms", label: "Иные условия", type: "text", example: "оплата в течение 30 дней после подписания договора", required: true },
+          { key: "terms", label: "Иные условия", type: "text", example: "оплата в течение 30 (тридцати) календарных дней после подписания договора", required: true },
           { key: "buyer", label: "Предполагаемый покупатель", type: "text", example: "Ахметов Ерлан Серикович" },
         ],
       },

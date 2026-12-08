@@ -25,7 +25,7 @@ function DocRow({ d, showCat }: { d: CatalogDoc; showCat?: boolean | "type" }) {
         <span className="doc-acts"><Checked text={d.acts} /></span>
         <span className="doc-badges">
           {!templateFor(d) && <span className="badge">Справка</span>}
-          <span className={`badge ${ok ? "badge-ok" : "badge-check"}`} title={ok ? "Нормы сверены" : "Есть нормы для сверки"}>{ok ? "Сверено" : "Сверить"}</span>
+          <span className={`badge ${ok ? "badge-ok" : "badge-check"}`} title={ok ? "Акты сверены по реестру; цитаты в тексте сверить" : "Есть акты для сверки"}>{ok ? "Сверено" : "Сверить"}</span>
         </span>
       </AppLink>
     </li>
@@ -92,7 +92,7 @@ export function Catalog() {
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Найти документ: «алименты», «АППК», «судебный исполнитель», «ТОО»…" aria-label="Поиск по документам" />
         <div className="chips" role="group" aria-label="Фильтр">
           <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>Все <span>{DOCS.length}</span></button>
-          <button type="button" aria-pressed={filter === "verified"} onClick={() => setFilter("verified")}>Нормы сверены <span>{verified}</span></button>
+          <button type="button" aria-pressed={filter === "verified"} onClick={() => setFilter("verified")}>Акты сверены <span>{verified}</span></button>
         </div>
       </div>
 

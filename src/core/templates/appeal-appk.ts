@@ -1,5 +1,6 @@
 import { addWorkingDays, formatRu, parseISO } from "../dates";
 import { val } from "../doc";
+import { quoteRuns } from "../spec";
 import { countWords } from "../numbers";
 import { checkIinBin } from "../validators";
 import type { Template, Warning } from "../types";
@@ -80,6 +81,7 @@ export const appealAppk: Template = {
         kind: "p",
         runs: ["В соответствии с Административным процедурно-процессуальным кодексом Республики Казахстан", { norm: "appk63" }, " прошу ", val(d, "ask", "просьба")],
       },
+      { kind: "p", runs: [...quoteRuns("appk76q"), "."] },
       {
         kind: "p",
         runs: [

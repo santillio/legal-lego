@@ -5,7 +5,7 @@ import type { NormId } from "./norms";
 /** Значение поля или пометка «не заполнено». */
 export function val(d: FormData, key: string, label: string): Run {
   const v = (d[key] ?? "").trim();
-  return v ? v : { blank: label };
+  return v ? { text: v, field: key } : { blank: label, field: key };
 }
 
 export function dateOr(d: FormData, key: string): Date | null {
@@ -17,6 +17,15 @@ export function defaults(t: Template): FormData {
   const out: FormData = {};
   for (const g of t.groups)
     for (const f of g.fields) out[f.key] = f.example ?? (f.type === "date" ? todayISO() : "");
+  return out;
+}
+
+/** Старт анкеты: все поля пустые (с подсказками), дата — сегодня. */
+export function startData(t: Template): FormData {
+  const out = emptyData(t);
+  if ("date" in out) out.date = todayISO();
+  // Флажки (полномочия, опции) — это не данные лица: оставляем типовой набор.
+  for (const g of t.groups) for (const f of g.fields) if (f.type === "checkbox") out[f.key] = f.example ?? "";
   return out;
 }
 
@@ -48,6 +57,7 @@ export function toPlainText(doc: DocModel): string {
     if (typeof r === "string") return r;
     if ("text" in r) return r.text;
     if ("blank" in r) return `[${r.blank}]`;
+    if ("flag" in r) return ` [${r.flag}]`;
     return `[${doc.norms.indexOf(r.norm) + 1}]`;
   };
   const line = (rs: Run[]) => rs.map(run).join("");
@@ -66,4 +76,23 @@ export function toPlainText(doc: DocModel): string {
 
 export function hasBlanks(doc: DocModel): boolean {
   return JSON.stringify(doc.blocks).includes('"blank"');
+}
+
+/** Документ без служебных пометок «проверить» (для чистовой выгрузки). */
+export function withoutFlags(doc: DocModel): DocModel {
+  const f = (rs: Run[]) => rs.filter((r) => !(typeof r === "object" && "flag" in r));
+  const blocks = doc.blocks.map((b): Block => {
+    switch (b.kind) {
+      case "p": return { ...b, runs: f(b.runs) };
+      case "address": return { ...b, lines: b.lines.map(f) };
+      case "list": return { ...b, items: b.items.map(f) };
+      case "sign": return { ...b, left: f(b.left) };
+      default: return b;
+    }
+  });
+  return { ...doc, blocks };
+}
+
+export function hasFlags(doc: DocModel): boolean {
+  return JSON.stringify(doc.blocks).includes('"flag"');
 }

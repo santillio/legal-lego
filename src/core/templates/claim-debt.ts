@@ -1,5 +1,6 @@
 import { addDays, daysBetween, formatRu, parseISO } from "../dates";
 import { val } from "../doc";
+import { quoteRuns } from "../spec";
 import { countWords, decimalWords, moneyWords } from "../numbers";
 import { checkIinBin } from "../validators";
 import type { Block, FormData, Template, Warning } from "../types";
@@ -127,6 +128,8 @@ export const claimDebt: Template = {
         ],
       });
     blocks.push(
+      { kind: "p", runs: [...quoteRuns("gk272q"), "."] },
+      { kind: "p", runs: [...quoteRuns("gk353q"), "."] },
       {
         kind: "p",
         runs: [

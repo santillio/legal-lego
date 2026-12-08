@@ -1,4 +1,5 @@
 import type { Spec } from "../spec";
+import { BASIS } from "./basis";
 import { APPLICATIONS } from "./applications";
 import { CIVIL } from "./civil";
 import { CLAIMS } from "./claims";
@@ -10,4 +11,4 @@ import { NOTICES } from "./notices";
 import { POA } from "./poa";
 import { REQUESTS } from "./requests";
 
-export const SPECS: Spec[] = [...CLAIMS, ...REQUESTS, ...APPLICATIONS, ...COMPLAINTS, ...CIVIL, ...CRIMINAL, ...NOTICES, ...POA, ...CONTRACTS, ...CORPORATE];
+export const SPECS: Spec[] = [...CLAIMS, ...REQUESTS, ...APPLICATIONS, ...COMPLAINTS, ...CIVIL, ...CRIMINAL, ...NOTICES, ...POA, ...CONTRACTS, ...CORPORATE].map((s) => ({ ...s, basis: s.basis ?? BASIS[s.doc] }));

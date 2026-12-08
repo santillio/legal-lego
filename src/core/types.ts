@@ -3,9 +3,10 @@ import type { NormId } from "./norms";
 /** Модель документа, независимая от формата вывода (HTML, DOCX). */
 export type Run =
   | string
-  | { text: string; bold?: boolean }
-  | { blank: string } // незаполненное поле
-  | { norm: NormId }; // сноска на норму
+  | { text: string; bold?: boolean; field?: string } // field — ключ поля анкеты: значение можно править прямо в документе
+  | { blank: string; field?: string } // незаполненное поле
+  | { norm: NormId } // сноска на норму
+  | { flag: string }; // служебная пометка («проверить»), убирается перед выгрузкой
 
 export type Block =
   | { kind: "address"; lines: Run[][] }
@@ -29,6 +30,8 @@ export interface Field {
   example?: string;
   required?: boolean;
   hint?: string;
+  /** Подсказка в пустом поле: что туда вписать. */
+  placeholder?: string;
 }
 
 export interface FieldGroup {
