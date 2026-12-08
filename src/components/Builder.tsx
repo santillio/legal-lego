@@ -144,7 +144,6 @@ export function Builder({ templateId }: { templateId: string }) {
       </form>
 
       <div className="side">
-        <p className="muted small edit-hint">Текст можно править прямо в документе: нажмите на подсвеченное место.</p>
         <DocPreview doc={doc} edit={{ data, fields, update }} />
         <section className="notes">
           <h3>Проверки и нормы</h3>
