@@ -85,7 +85,7 @@ export function Catalog() {
       <section className="band">
         <div className="wrap band-row">
           <div className="band-text">
-            <h1>Документы по праву Казахстана</h1>
+            <h1>Конструктор юридических документов</h1>
             <p className="lead">Претензии, иски, жалобы, договоры, доверенности: {DOCS.length} шаблонов с анкетой, ссылками на нормы и выгрузкой в Word. Всё работает в браузере, данные никуда не уходят.</p>
             <div className="search-bar" role="search">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m20 20-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
