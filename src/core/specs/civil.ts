@@ -1,13 +1,12 @@
 /** Раздел 5. Гражданский и административный процесс. */
 import type { Spec } from "../spec";
-import type { Field, FormData, CalcItem } from "../types";
+import type { FormData, CalcItem } from "../types";
 import { moneyWords } from "../numbers";
 
 const DISTRICT = "Алмалинский районный суд г. Алматы";
 const SMES = "Специализированный межрайонный экономический суд г. Алматы";
 const PLAINTIFF = { role: "Истец", kind: "any" as const, contacts: true };
 const DEFENDANT = { role: "Ответчик", kind: "any" as const, contacts: true };
-const CASE: Field = { key: "caseNo", label: "Номер дела", type: "text", example: "7511-26-00-2/1452", required: true };
 const MRP = 4325;
 
 /** Госпошлина по имущественному иску: НК ст. 665 — 1 % для физлиц, 3 % для юрлиц. */

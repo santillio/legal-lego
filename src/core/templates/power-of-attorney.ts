@@ -82,7 +82,7 @@ export const powerOfAttorney: Template = {
     const items: Run[][] = POWERS.filter(([k]) => d[k]).map(([, , text], i, arr) => [text + (i === arr.length - 1 ? "." : ";")]);
     return [
       { kind: "title", lines: ["ДОВЕРЕННОСТЬ"] },
-      { kind: "p", runs: ["г. ", val(d, "city", "город"), ", ", date ? dateWords(date) : { blank: "дата обязательна" }], align: "left" },
+      { kind: "p", runs: ["г. ", val(d, "city", "город"), ", ", date ? { text: dateWords(date), field: "date" } : { blank: "дата обязательна", field: "date" }], align: "left" },
       {
         kind: "p",
         runs: [
@@ -94,13 +94,13 @@ export const powerOfAttorney: Template = {
       },
       items.length ? { kind: "list", ordered: true, items } : { kind: "p", runs: [{ blank: "полномочия не выбраны" }] },
       { kind: "p", runs: ["Для выполнения поручения представитель вправе подавать и получать документы, расписываться за доверителя и совершать иные действия, связанные с выполнением поручения."] },
-      { kind: "p", runs: [...quoteRuns("gk167q"), "."] },
+      { kind: "p", runs: [...quoteRuns("gk167"), "."] },
       ...(d.pWaive || d.pSettle || d.pAppeal || d.pEnforce ? [{ kind: "p" as const, runs: [...quoteRuns("gpk61"), "."] }] : []),
       {
         kind: "p",
         runs: [
           "Доверенность выдана без права передоверия и действительна ",
-          until ? `до ${formatRu(until)} (${dateWords(until)})` : "в течение 1 (одного) года со дня выдачи",
+          { text: until ? `до ${formatRu(until)} (${dateWords(until)})` : "в течение 1 (одного) года со дня выдачи", field: "until" },
           { norm: "gk170" }, ".",
         ],
       },

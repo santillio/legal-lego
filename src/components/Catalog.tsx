@@ -6,10 +6,10 @@ import { templateFor } from "@/core/templates";
 import { AppLink } from "./link";
 import { Checked } from "./Shell";
 
-type Filter = "all" | "ready" | "verified";
+type Filter = "all" | "verified";
 type View = "branch" | "type";
 
-function DocRow({ d, showCat }: { d: CatalogDoc; showCat?: boolean | "type" }) {
+function DocRow({ d, showCat }: { d: CatalogDoc; showCat?: boolean }) {
   const cat = CATEGORIES.find((c) => c.id === d.cat)!;
   const ok = docVerified(d);
   return (
@@ -18,7 +18,7 @@ function DocRow({ d, showCat }: { d: CatalogDoc; showCat?: boolean | "type" }) {
         <span className="doc-main">
           <span className="doc-title">{d.title}</span>
           <span className="doc-meta">
-            {showCat === "type" ? <span className="doc-cat">{cat.title}</span> : showCat && <span className="doc-cat">{cat.title} · {d.sub}</span>}
+            {showCat && <span className="doc-cat">{cat.title} · {d.sub}</span>}
             {d.to && <span><span className="lbl">{d.cat === "poa" ? "Форма" : "Кому"}</span> {d.to}</span>}
           </span>
         </span>
@@ -41,9 +41,18 @@ export function Catalog() {
   const [active, setActive] = useState(groups[0].id);
 
   const filtered = useMemo(() => {
-    const base = filter === "ready" ? DOCS.filter((d) => templateFor(d)) : filter === "verified" ? DOCS.filter(docVerified) : DOCS;
+    const base = filter === "verified" ? DOCS.filter(docVerified) : DOCS;
     return searchDocs(q, base);
   }, [q, filter]);
+
+  // Если фильтр скрыл подсвеченный раздел, подсвечиваем первый непустой.
+  useEffect(() => {
+    if (!filtered.some((d) => inGroup(d, active))) {
+      const first = groups.find((g) => filtered.some((d) => inGroup(d, g.id)));
+      if (first) setActive(first.id);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filtered, view]);
 
   const ready = DOCS.filter((d) => templateFor(d)).length;
   const verified = DOCS.filter(docVerified).length;
@@ -54,12 +63,12 @@ export function Catalog() {
     const io = new IntersectionObserver(
       (entries) => {
         const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (vis) setActive(vis.target.id.replace("cat-", ""));
+        if (vis) setActive(vis.target.id.slice(`${view}-`.length));
       },
       { rootMargin: "-80px 0px -60% 0px" },
     );
     groups.forEach((c) => {
-      const el = document.getElementById(`cat-${c.id}`);
+      const el = document.getElementById(`${view}-${c.id}`);
       if (el) io.observe(el);
     });
     return () => io.disconnect();
@@ -68,7 +77,7 @@ export function Catalog() {
 
   const go = (id: string) => {
     setQ("");
-    requestAnimationFrame(() => document.getElementById(`cat-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    requestAnimationFrame(() => document.getElementById(`${view}-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
 
   return (
@@ -135,7 +144,7 @@ export function Catalog() {
               if (!docs.length) return null;
               if (view === "branch")
                 return (
-                  <section key={c.id} id={`cat-${c.id}`} className="cat-section">
+                  <section key={c.id} id={`${view}-${c.id}`} className="cat-section">
                     <header className="cat-head">
                       <span className="cat-num">{String(c.n).padStart(2, "0")}</span>
                       <div><h2>{c.title} <span className="count">{docs.length}</span></h2></div>
@@ -153,7 +162,7 @@ export function Catalog() {
                   </section>
                 );
               return (
-                <section key={c.id} id={`cat-${c.id}`} className="cat-section">
+                <section key={c.id} id={`${view}-${c.id}`} className="cat-section">
                   <header className="cat-head">
                     <span className="cat-num">{String(c.n).padStart(2, "0")}</span>
                     <div>

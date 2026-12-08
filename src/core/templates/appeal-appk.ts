@@ -81,7 +81,7 @@ export const appealAppk: Template = {
         kind: "p",
         runs: ["В соответствии с Административным процедурно-процессуальным кодексом Республики Казахстан", { norm: "appk63" }, " прошу ", val(d, "ask", "просьба")],
       },
-      { kind: "p", runs: [...quoteRuns("appk76q"), "."] },
+      { kind: "p", runs: [...quoteRuns("appk76"), "."] },
       {
         kind: "p",
         runs: [
@@ -90,7 +90,7 @@ export const appealAppk: Template = {
         ],
       },
       { kind: "sign", left: [val(d, "fromName", "заявитель")], right: "______________" },
-      { kind: "p", runs: ["г. ", val(d, "city", "город"), ", ", formatRu(date)], align: "left" },
+      { kind: "p", runs: ["г. ", val(d, "city", "город"), ", ", { text: formatRu(date), field: "date" }], align: "left" },
     ];
   },
 };

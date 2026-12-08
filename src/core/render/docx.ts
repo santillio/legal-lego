@@ -8,6 +8,7 @@ import {
   TextRun,
 } from "docx";
 import { NORMS, needsQuoteCheck, normLabel, type Norm } from "../norms";
+import { hasFlags } from "../doc";
 import type { DocModel, Run } from "../types";
 
 const FONT = "Times New Roman";
@@ -65,10 +66,10 @@ export function buildDocx(doc: DocModel): Document {
   if (doc.norms.length) {
     children.push(new Paragraph({ spacing: { before: 480 }, children: [new TextRun({ text: "Нормативные ссылки", bold: true, font: FONT, size: 22 })] }));
     // Пометки в списке норм — только в черновике: чистовик (без пометок в тексте) идёт без них.
-    const draft = JSON.stringify(doc.blocks).includes('"flag"');
+    const draft = hasFlags(doc);
     doc.norms.forEach((id, i) => {
       const n2: Norm = NORMS[id];
-      const mark = draft && n2.status === "unverified" || needsQuoteCheck(n2) ? " [проверить]" : "";
+      const mark = draft && (n2.status === "unverified" || needsQuoteCheck(n2)) ? " [проверить]" : "";
       children.push(new Paragraph({ children: [new TextRun({ text: `${i + 1}. ${normLabel(n2)} — ${n2.summary}${mark}`, font: FONT, size: 22 })] }));
     });
   }

@@ -8,13 +8,15 @@ interface Edit {
   data: FormData;
   fields: Record<string, Field>;
   update: (key: string, value: string) => void;
+  /** Открытое место правки: одно поле может стоять в документе несколько раз (шапка, текст, подпись). */
   active: string | null;
-  setActive: (key: string | null) => void;
+  setActive: (occurrence: string | null) => void;
 }
 const EditCtx = createContext<Edit | null>(null);
 
 function InlineInput({ f, e }: { f: Field; e: Edit }) {
   const ref = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
+  const original = useRef(e.data[f.key] ?? "");
   useEffect(() => { ref.current?.focus(); ref.current?.select?.(); }, []);
   const close = () => e.setActive(null);
   const common = {
@@ -25,7 +27,9 @@ function InlineInput({ f, e }: { f: Field; e: Edit }) {
     onChange: (ev: { target: { value: string } }) => e.update(f.key, ev.target.value),
     onBlur: close,
     onKeyDown: (ev: React.KeyboardEvent) => {
-      if (ev.key === "Escape" || (ev.key === "Enter" && (f.type !== "textarea" || ev.ctrlKey || ev.metaKey))) { ev.preventDefault(); close(); }
+      // Escape — отмена правки, Enter (в многострочном поле — Ctrl+Enter) — готово.
+      if (ev.key === "Escape") { ev.preventDefault(); e.update(f.key, original.current); close(); }
+      else if (ev.key === "Enter" && (f.type !== "textarea" || ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); close(); }
     },
   };
   return (
@@ -40,7 +44,7 @@ function InlineInput({ f, e }: { f: Field; e: Edit }) {
   );
 }
 
-function R({ r, doc }: { r: Run; doc: DocModel }) {
+function R({ r, doc, at }: { r: Run; doc: DocModel; at: string }) {
   const e = useContext(EditCtx);
   if (typeof r === "string") return <>{r}</>;
   if ("norm" in r) return <sup>{doc.norms.indexOf(r.norm) + 1}</sup>;
@@ -52,7 +56,7 @@ function R({ r, doc }: { r: Run; doc: DocModel }) {
     if (cls) return <span className={cls}>{inner}</span>;
     return "bold" in r && r.bold ? <b>{inner}</b> : <>{inner}</>;
   }
-  if (e.active === field) return <InlineInput f={e.fields[field]} e={e} />;
+  if (e.active === at) return <InlineInput f={e.fields[field]} e={e} />;
   const content = "bold" in r && r.bold ? <b>{inner}</b> : inner;
   return (
     <span
@@ -60,13 +64,13 @@ function R({ r, doc }: { r: Run; doc: DocModel }) {
       role="button"
       tabIndex={0}
       title={`Изменить: ${e.fields[field].label}`}
-      onClick={() => e.setActive(field)}
-      onKeyDown={(ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); e.setActive(field); } }}
+      onClick={() => e.setActive(at)}
+      onKeyDown={(ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); e.setActive(at); } }}
     >{content}</span>
   );
 }
 
-const Line = ({ rs, doc }: { rs: Run[]; doc: DocModel }) => <>{rs.map((r, i) => <R key={i} r={r} doc={doc} />)}</>;
+const Line = ({ rs, doc, at }: { rs: Run[]; doc: DocModel; at: string }) => <>{rs.map((r, i) => <R key={i} r={r} doc={doc} at={`${at}.${i}`} />)}</>;
 
 export function DocPreview({ doc, edit }: { doc: DocModel; edit?: Omit<Edit, "active" | "setActive"> }) {
   const [active, setActive] = useState<string | null>(null);
@@ -77,17 +81,17 @@ export function DocPreview({ doc, edit }: { doc: DocModel; edit?: Omit<Edit, "ac
         {doc.blocks.map((b, i) => {
           switch (b.kind) {
             case "address":
-              return <div key={i} className="to">{b.lines.map((l, j) => <div key={j}><Line rs={l} doc={doc} />{"​"}</div>)}</div>;
+              return <div key={i} className="to">{b.lines.map((l, j) => <div key={j}><Line rs={l} doc={doc} at={`${i}.${j}`} />{"​"}</div>)}</div>;
             case "title":
               return <h2 key={i}>{b.lines.map((l, j) => <div key={j}>{l}</div>)}</h2>;
             case "p":
-              return <p key={i} className={b.align === "left" ? "left" : undefined}><Line rs={b.runs} doc={doc} /></p>;
+              return <p key={i} className={b.align === "left" ? "left" : undefined}><Line rs={b.runs} doc={doc} at={`${i}`} /></p>;
             case "list": {
               const Tag = b.ordered ? "ol" : "ul";
-              return <Tag key={i}>{b.items.map((it, j) => <li key={j}><Line rs={it} doc={doc} /></li>)}</Tag>;
+              return <Tag key={i}>{b.items.map((it, j) => <li key={j}><Line rs={it} doc={doc} at={`${i}.${j}`} /></li>)}</Tag>;
             }
             case "sign":
-              return <div key={i} className="sign"><span><Line rs={b.left} doc={doc} /></span><span>{b.right}</span></div>;
+              return <div key={i} className="sign"><span><Line rs={b.left} doc={doc} at={`${i}`} /></span><span>{b.right}</span></div>;
           }
         })}
       </article>

@@ -58,7 +58,6 @@ export const ACTS = data.acts as Act[];
 export const ACT_GROUPS = [...new Set(ACTS.map((a) => a.group))];
 
 export const getDoc = (id: string) => DOCS.find((d) => d.id === id);
-export const getCategory = (id: string) => CATEGORIES.find((c) => c.id === id);
 export const docByTemplate = (templateId: string) => DOCS.find((d) => d.template === templateId);
 
 /** Нужна ли сверка: в тексте есть пометка [проверить…]. */
@@ -94,7 +93,8 @@ export function searchDocs(q: string, docs: CatalogDoc[] = DOCS): CatalogDoc[] {
   const scored = docs
     .map((d) => {
       const title = norm(d.title);
-      const rest = norm(`${d.to} ${d.acts} ${d.req} ${d.term} ${d.sub}`);
+      const branches = d.branches.map((b) => BRANCHES.find((x) => x.id === b)?.title ?? "").join(" ");
+      const rest = norm(`${d.to} ${d.acts} ${d.req} ${d.term} ${d.sub} ${branches}`);
       let score = 0;
       for (const w of ws) {
         if (title.includes(w)) score += 3;

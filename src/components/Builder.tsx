@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { compose, hasBlanks, hasFlags, startData, toPlainText, withoutFlags } from "@/core/doc";
+import { compose, defaults, hasBlanks, hasFlags, startData, toPlainText, withoutFlags } from "@/core/doc";
 import { NORMS, needsQuoteCheck, normLabel, type Norm } from "@/core/norms";
 import { getTemplate } from "@/core/templates";
 import type { Field, FormData } from "@/core/types";
@@ -28,6 +28,18 @@ export function Builder({ templateId }: { templateId: string }) {
     try {
       const saved = localStorage.getItem(KEY(t.id));
       if (saved) setData({ ...startData(t), ...JSON.parse(saved) });
+      else {
+        // Черновик прежней версии: переносим то, что пользователь ввёл сам, без примерных данных.
+        const old = localStorage.getItem(`lc-kz:draft:${t.id}`);
+        if (old) {
+          const ex = defaults(t);
+          const own = Object.fromEntries(Object.entries(JSON.parse(old) as FormData).filter(([k, v]) => v && v !== ex[k]));
+          const next = { ...startData(t), ...own };
+          setData(next);
+          localStorage.setItem(KEY(t.id), JSON.stringify(next));
+          localStorage.removeItem(`lc-kz:draft:${t.id}`);
+        }
+      }
       if (localStorage.getItem(FLAGS_KEY) === "0") setFlags(false);
     } catch {}
   }, [t]);

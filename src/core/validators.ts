@@ -24,8 +24,3 @@ export function checkIinBin(value: string | undefined, label: string): string | 
   return null;
 }
 
-/** Генерирует корректный по контрольной сумме номер из 11 цифр (для примеров и тестов). */
-export function withCheckDigit(first11: string): string | null {
-  for (let c = 0; c <= 9; c++) if (isValidIinBin(first11 + c)) return first11 + c;
-  return null;
-}

@@ -43,7 +43,9 @@ describe("договоры", () => {
     expect(t).toMatch(/^1\. ПРЕДМЕТ/m);
     expect(t).toMatch(/^1\.1\. /m);
     expect(t).toMatch(/^\d+\. РЕКВИЗИТЫ И ПОДПИСИ СТОРОН/m);
-    expect(t).toContain("М. П.");
+    expect(t).toContain("______________");
+    const s = SPECS.find((x) => x.doc === id)!;
+    expect(t.includes("М. П.")).toBe(s.from.kind !== "person" || s.to?.kind !== "person");
     expect(t.length).toBeGreaterThan(2500);
   });
   it("купля-продажа: цена прописью, предоплата и форс-мажор", () => {
@@ -115,5 +117,21 @@ describe("правило «цифры прописью» в примерах", (
     expect(w("сроком на 5 лет")).toBe(true);
     expect(w("за ноябрь 2026 года")).toBe(false);
     expect(w("в течение 10 (десяти) дней")).toBe(false);
+    expect(w("5 рабочих мест")).toBe(false);
+    expect(w("в 2 частях")).toBe(false);
+    expect(w("5 рабочих дней")).toBe(true);
+    expect(w("на 3 года")).toBe(true);
+  });
+});
+
+describe("правка в документе", () => {
+  it.each(TEMPLATES.map((t) => t.id))("%s: у каждого заполненного поля есть место в тексте", (id) => {
+    const t = getTemplate(id)!;
+    const d: Record<string, string> = { ...defaults(t), date: "2026-12-08" };
+    const doc = compose(t, d);
+    const runs = doc.blocks.flatMap((b) => (b.kind === "p" ? b.runs : b.kind === "address" ? b.lines.flat() : b.kind === "list" ? b.items.flat() : b.kind === "sign" ? b.left : []));
+    const placed = new Set(runs.flatMap((r) => (typeof r === "object" && "field" in r && r.field ? [r.field] : [])));
+    const missing = t.groups.flatMap((g) => g.fields).filter((f) => f.type !== "checkbox" && (d[f.key] ?? "").trim() && !placed.has(f.key)).map((f) => f.key);
+    expect(missing).toEqual([]);
   });
 });

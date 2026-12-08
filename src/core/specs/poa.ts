@@ -79,7 +79,7 @@ export const POA: Spec[] = [
     dateInWords: true,
     from: PRINCIPAL_ORG,
     to: REP,
-    basis: ["gk167q", "gpk61"],
+    basis: ["gk167", "gpk61"],
     groups: [
       { title: "Поручение", fields: [ACTING, ID_DOC, { key: "cases", label: "Какие дела", type: "text", example: "по всем гражданским и административным делам, а также по делам об административных правонарушениях с участием Доверителя", required: true, hint: "Все дела или конкретное дело: суд, номер, стороны" }, UNTIL, SUBST] },
       { title: "Общие процессуальные права", fields: box(COURT) },
@@ -108,7 +108,7 @@ export const POA: Spec[] = [
     dateInWords: true,
     from: PRINCIPAL_PERSON,
     to: REP,
-    basis: ["gk167q", "gk118"],
+    basis: ["gk167", "gk118"],
     groups: [
       { title: "Имущество", fields: [
         FROM_DOC, ID_DOC,
@@ -157,7 +157,7 @@ export const POA: Spec[] = [
     dateInWords: true,
     from: { role: "Собственник", kind: "person" },
     to: REP,
-    basis: ["gk167q"],
+    basis: ["gk167"],
     groups: [
       { title: "Транспортное средство", fields: [
         FROM_DOC,
@@ -200,7 +200,7 @@ export const POA: Spec[] = [
     heading: ["ДОВЕРЕННОСТЬ", "на получение товарно-материальных ценностей"],
     from: PRINCIPAL_ORG,
     to: REP,
-    basis: ["gk167q"],
+    basis: ["gk167"],
     groups: [
       { title: "Ценности", fields: [
         ID_DOC,
@@ -220,8 +220,8 @@ export const POA: Spec[] = [
       "Представитель вправе подписывать накладные, акты приёма-передачи и иные документы о получении ценностей, проверять их количество и качество и составлять акты о расхождениях.",
       "Доверенность № {number} действительна до {until:date}[[gk170]]. Передоверие не допускается.",
       SAMPLE,
-      "?accountant Главный бухгалтер ______________ {accountant}",
     ],
+    after: ["?accountant Главный бухгалтер ______________ {accountant}"],
     check: termCheck,
   },
   {
@@ -291,7 +291,7 @@ export const POA: Spec[] = [
     dateInWords: true,
     from: { role: "Доверитель (клиент)", kind: "any" },
     to: { ...REP, role: "Юридический консультант" },
-    basis: ["gk167q", "gpk61"],
+    basis: ["gk167", "gpk61"],
     groups: [
       { title: "Поручение", fields: [
         { key: "actingAs", label: "В лице (для юрлица)", type: "text", example: "директора Сапарова Армана Болатовича, действующего на основании устава", hint: "Для физлица — пусто" },

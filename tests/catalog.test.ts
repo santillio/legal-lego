@@ -41,3 +41,13 @@ describe("каталог", () => {
     expect(ACTS.filter((a) => a.lost).map((a) => a.title)).toHaveLength(2);
   });
 });
+
+describe("отрасли права", () => {
+  it("у документа нет повторов отраслей, каждая отрасль не пустая", () => {
+    for (const d of DOCS) expect(new Set(d.branches).size, d.id).toBe(d.branches.length);
+    for (const b of BRANCHES) expect(DOCS.some((d) => d.branches.includes(b.id)), b.id).toBe(true);
+  });
+  it("поиск находит по названию отрасли", () => {
+    expect(searchDocs("наследственное право").length).toBeGreaterThan(0);
+  });
+});

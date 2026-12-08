@@ -1,4 +1,4 @@
-import { parseISO, todayISO } from "./dates";
+import { todayISO } from "./dates";
 import type { Block, DocModel, FormData, Run, Template } from "./types";
 import type { NormId } from "./norms";
 
@@ -6,10 +6,6 @@ import type { NormId } from "./norms";
 export function val(d: FormData, key: string, label: string): Run {
   const v = (d[key] ?? "").trim();
   return v ? { text: v, field: key } : { blank: label, field: key };
-}
-
-export function dateOr(d: FormData, key: string): Date | null {
-  return parseISO(d[key]);
 }
 
 /** Начальные значения: примеры из шаблона, пустые даты — сегодня. */
@@ -74,8 +70,15 @@ export function toPlainText(doc: DocModel): string {
     .join("\n\n");
 }
 
+/** Есть ли в документе run, подходящий под условие (по всем видам блоков). */
+function someRun(doc: DocModel, test: (r: Run) => boolean): boolean {
+  return doc.blocks.some((b) =>
+    b.kind === "p" ? b.runs.some(test) : b.kind === "address" ? b.lines.some((l) => l.some(test)) : b.kind === "list" ? b.items.some((l) => l.some(test)) : b.kind === "sign" ? b.left.some(test) : false,
+  );
+}
+
 export function hasBlanks(doc: DocModel): boolean {
-  return JSON.stringify(doc.blocks).includes('"blank"');
+  return someRun(doc, (r) => typeof r === "object" && "blank" in r);
 }
 
 /** Документ без служебных пометок «проверить» (для чистовой выгрузки). */
@@ -94,5 +97,5 @@ export function withoutFlags(doc: DocModel): DocModel {
 }
 
 export function hasFlags(doc: DocModel): boolean {
-  return JSON.stringify(doc.blocks).includes('"flag"');
+  return someRun(doc, (r) => typeof r === "object" && "flag" in r);
 }

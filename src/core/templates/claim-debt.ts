@@ -104,7 +104,7 @@ export const claimDebt: Template = {
         runs: [
           "Между ", val(d, "fromName", "отправитель"), " и ", val(d, "toName", "должник"),
           " заключён договор № ", val(d, "contract", "номер"), " от ",
-          d.contractDate ? formatRu(parseISO(d.contractDate)) : { blank: "дата" },
+          d.contractDate ? { text: formatRu(parseISO(d.contractDate)), field: "contractDate" } : { blank: "дата договора", field: "contractDate" },
           " (далее — Договор), предметом которого является ", val(d, "subject", "предмет"), ".",
         ],
       },
@@ -112,8 +112,8 @@ export const claimDebt: Template = {
         kind: "p",
         runs: [
           "Обязательства по Договору с нашей стороны исполнены в полном объёме. Срок оплаты истёк ",
-          c.due ? formatRu(c.due) : { blank: "дата" },
-          ", однако задолженность в размере ", { text: moneyWords(c.debt), bold: true },
+          c.due ? { text: formatRu(c.due), field: "due" } : { blank: "срок оплаты", field: "due" },
+          ", однако задолженность в размере ", { text: moneyWords(c.debt), bold: true, field: "debt" },
           " до настоящего времени не погашена. Обязательство должно исполняться надлежащим образом и в установленный срок",
           { norm: "gk272" }, ".",
         ],
@@ -123,17 +123,18 @@ export const claimDebt: Template = {
       blocks.push({
         kind: "p",
         runs: [
-          `За ${countWords(c.overdue, DAY)} просрочки по условиям Договора начислена неустойка из расчёта ${decimalWords(c.rate)} процента в день в размере `,
+          `За ${countWords(c.overdue, DAY)} просрочки по условиям Договора начислена неустойка из расчёта `,
+          { text: `${decimalWords(c.rate)} процента`, field: "penalty" }, " в день в размере ",
           { text: moneyWords(c.penalty), bold: true }, { norm: "gk293" }, ".",
         ],
       });
     blocks.push(
-      { kind: "p", runs: [...quoteRuns("gk272q"), "."] },
-      { kind: "p", runs: [...quoteRuns("gk353q"), "."] },
+      { kind: "p", runs: [...quoteRuns("gk272"), "."] },
+      { kind: "p", runs: [...quoteRuns("gk353"), "."] },
       {
         kind: "p",
         runs: [
-          `На основании изложенного требуем в срок до ${formatRu(c.payBy)} перечислить `,
+          "На основании изложенного требуем в срок до ", { text: formatRu(c.payBy), field: "answerDays" }, " перечислить ",
           { text: moneyWords(c.total), bold: true }, " по реквизитам, указанным в Договоре.",
         ],
       },
@@ -145,7 +146,7 @@ export const claimDebt: Template = {
         ],
       },
       { kind: "sign", left: [val(d, "signer", "подписант")], right: "______________" },
-      { kind: "p", runs: ["г. ", val(d, "city", "город"), ", ", formatRu(c.date)], align: "left" },
+      { kind: "p", runs: ["г. ", val(d, "city", "город"), ", ", { text: formatRu(c.date), field: "date" }], align: "left" },
     );
     return blocks;
   },
