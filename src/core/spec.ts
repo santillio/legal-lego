@@ -225,7 +225,7 @@ function header(spec: Spec, d: FormData): Block[] {
       lines.push(...partyLines(d, "to", spec.to, spec, c.toRole ?? spec.to.role));
     }
     if (c.caseNo && filled(d, "caseNo")) lines.push([""], ["Дело № ", ...runs(spec, d, "{caseNo}")]);
-    if (c.price) lines.push([""], ["Цена иска: ", ...runs(spec, d, "{price:money}")]);
+    if (c.price && filled(d, "price")) lines.push([""], ["Цена иска: ", ...runs(spec, d, "{price:money}")]);
     return [{ kind: "address", lines }];
   }
   return [];
@@ -291,6 +291,9 @@ export function fromSpec(spec: Spec): Template {
             const e = checkIinBin(d[f.key], f.label);
             if (e) w.push({ level: "error", text: `${g.title}: ${e}` });
           }
+      // Правило оформления: суммы в свободном тексте тоже с расшифровкой прописью.
+      const bare = groups.flatMap((g) => g.fields).filter((f) => (f.type === "text" || f.type === "textarea") && /\d[\d\s]*\d\s*теңге(?!\s*\d)/.test(d[f.key] ?? "") && !/\d\s*\(/.test(d[f.key] ?? ""));
+      if (bare.length) w.push({ level: "warning", text: `Суммы в полях «${bare.map((f) => f.label).join("», «")}» без расшифровки прописью. Правило: «167 (сто шестьдесят семь)».` });
       return [...w, ...(spec.check?.(d) ?? [])];
     },
     build: (d) => {
