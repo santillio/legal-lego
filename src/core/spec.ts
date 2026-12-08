@@ -211,8 +211,8 @@ function header(spec: Spec, d: FormData): Block[] {
       lines.push(...partyLines(d, "to", spec.to, spec));
       lines.push([""]);
     }
-    const from = partyLines(d, "from", spec.from, spec);
-    from[0] = ["от ", ...from[0]];
+    // «от Сейтказина Динара…» требует родительного падежа, поэтому пишем роль: «Заявитель: …».
+    const from = partyLines(d, "from", spec.from, spec, spec.from.role.replace(/\s*\(.*\)$/, ""));
     lines.push(...from);
     return [{ kind: "address", lines }];
   }
