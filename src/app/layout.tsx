@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ru">
       <body>
         <header className="top">
-          <a href="/" className="brand">Конструктор документов РК</a>
+          <Link href="/" className="brand">Конструктор документов РК</Link>
           <span className="muted">MVP · право Республики Казахстан</span>
         </header>
         {children}

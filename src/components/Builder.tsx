@@ -9,6 +9,13 @@ import { DocPreview } from "./DocPreview";
 
 const KEY = (id: string) => `lc-kz:draft:${id}`;
 
+// Латиница в имени файла: часть браузеров отбрасывает кириллицу в атрибуте download.
+const TR: Record<string, string> = { а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "kh", ц: "ts", ч: "ch", ш: "sh", щ: "shch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya" };
+function fileName(title: string, date?: string): string {
+  const base = title.toLowerCase().split("").map((c) => TR[c] ?? c).join("").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return `${base}${date ? `_${date}` : ""}.docx`;
+}
+
 export function Builder({ templateId }: { templateId: string }) {
   const t = getTemplate(templateId)!;
   const [data, setData] = useState<FormData>(() => defaults(t));
@@ -40,9 +47,12 @@ export function Builder({ templateId }: { templateId: string }) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${t.title} ${data.date || ""}.docx`.trim();
+    a.download = fileName(t.title, data.date);
+    a.rel = "noopener";
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
   }
 
   async function copy() {

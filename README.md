@@ -2,23 +2,24 @@
 
 Қазақша · [Русский](README.ru.md)
 
-[![GitHub Codespaces-те ашу](https://github.com/codespaces/badge.svg)](https://codespaces.new/santillio/legal-lego?quickstart=1)
+**[▶ Сервисті ашу](https://santillio.github.io/legal-lego/)** — браузерде жұмыс істейді, ештеңе орнатудың қажеті жоқ.
+
+**[⬇ Офлайн нұсқасын жүктеу](https://github.com/santillio/legal-lego/releases/latest/download/legal-lego.html)** — бір файл, екі рет басып ашыңыз; интернетсіз де жұмыс істейді.
 
 ## Жылдам іске қосу
 
-Компьютерде [Node.js 20+](https://nodejs.org) және Git болуы керек.
+1. **Сайт.** [https://santillio.github.io/legal-lego/](https://santillio.github.io/legal-lego/) сілтемесін ашыңыз. Барлығы браузерде жұмыс істейді: деректер ешқайда жіберілмейді, .docx файлы компьютерде жасалады.
+2. **Офлайн файл.** [legal-lego.html](https://github.com/santillio/legal-lego/releases/latest/download/legal-lego.html) файлын жүктеп алып, екі рет басыңыз. Node.js те, интернет те керек емес.
+3. **Әзірлеушілерге.** [Node.js 20+](https://nodejs.org) және Git қажет:
 
-```bash
-git clone https://github.com/santillio/legal-lego.git
-cd legal-lego
-```
+   ```bash
+   git clone https://github.com/santillio/legal-lego.git
+   cd legal-lego
+   ```
 
-- **Windows:** `start.bat` файлын екі рет басыңыз.
-- **macOS / Linux:** `./start.sh`
+   Windows: `start.bat` файлын екі рет басыңыз; macOS / Linux: `./start.sh`. Скрипт тәуелділіктерді орнатып, **http://localhost:3000** ашады.
 
-Скрипт тәуелділіктерді орнатады, серверді іске қосады және браузерде **http://localhost:3000** ашады. Тоқтату үшін — `Ctrl+C`.
-
-Компьютерге ештеңе орнатпай, браузерде іске қосу үшін жоғарыдағы Codespaces батырмасын басыңыз (GitHub есептік жазбасының тегін лимитінен жұмсалады).
+   [![GitHub Codespaces-те ашу](https://github.com/codespaces/badge.svg)](https://codespaces.new/santillio/legal-lego?quickstart=1)
 
 Заңгерлерге арналған сервис. Пайдаланушы үлгіні таңдап, сауалнаманы толтырады да, Қазақстан Республикасының құқығы бойынша дайын құжат алады: .docx файлы, басып шығару немесе PDF. Құжаттағы әрбір нормаға сілтеме қойылады, ал нормалардың әрқайсысында салыстырылу мәртебесі көрсетіледі.
 
@@ -47,6 +48,8 @@ npm install
 npm run dev      # http://localhost:3000
 npm test         # 42 тест: жазбаша сандар, мерзімдер, ЖСН/БСН, үлгілер, docx
 npm run build
+npm run build:pages    # статический сайт → out/
+npm run build:offline  # один файл → dist/legal-lego.html
 ```
 
 Node.js 20 немесе одан жаңа нұсқасы қажет.

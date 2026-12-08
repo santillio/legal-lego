@@ -8,7 +8,9 @@
     "build": "next build",
     "start": "next start",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:offline": "node scripts/build-offline.mjs",
+    "build:pages": "PAGES=1 next build"
   },
   "dependencies": {
     "docx": "9.16.2",
@@ -20,6 +22,7 @@
     "@types/node": "22.20.7",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
     "typescript": "5.9.3",
     "vitest": "3.2.7"
   }

@@ -2,23 +2,24 @@
 
 [Қазақша](README.md) · Русский
 
-[![Открыть в GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/santillio/legal-lego?quickstart=1)
+**[▶ Открыть сервис](https://santillio.github.io/legal-lego/)** — работает в браузере, ничего устанавливать не нужно.
+
+**[⬇ Скачать офлайн-версию](https://github.com/santillio/legal-lego/releases/latest/download/legal-lego.html)** — один файл, откройте двойным кликом; работает без интернета.
 
 ## Быстрый запуск
 
-Нужны [Node.js 20+](https://nodejs.org) и Git.
+1. **Сайт.** Откройте [https://santillio.github.io/legal-lego/](https://santillio.github.io/legal-lego/). Всё работает в браузере: данные никуда не отправляются, .docx собирается на компьютере.
+2. **Офлайн-файл.** Скачайте [legal-lego.html](https://github.com/santillio/legal-lego/releases/latest/download/legal-lego.html) и откройте двойным кликом. Не нужны ни Node.js, ни интернет.
+3. **Для разработчиков.** Нужны [Node.js 20+](https://nodejs.org) и Git:
 
-```bash
-git clone https://github.com/santillio/legal-lego.git
-cd legal-lego
-```
+   ```bash
+   git clone https://github.com/santillio/legal-lego.git
+   cd legal-lego
+   ```
 
-- **Windows:** дважды щёлкните `start.bat`.
-- **macOS / Linux:** `./start.sh`
+   Windows: дважды щёлкните `start.bat`; macOS / Linux: `./start.sh`. Скрипт ставит зависимости и открывает **http://localhost:3000**.
 
-Скрипт ставит зависимости, запускает сервер и открывает в браузере **http://localhost:3000**. Остановить — `Ctrl+C`.
-
-Чтобы запустить в браузере без установки, нажмите кнопку Codespaces выше (расходует бесплатный лимит аккаунта GitHub).
+   [![Открыть в GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/santillio/legal-lego?quickstart=1)
 
 Сервис для юристов. Пользователь выбирает шаблон, заполняет анкету и получает готовый документ (.docx, печать или PDF) по праву Республики Казахстан. В документе стоят ссылки на нормы, и у каждой нормы показан статус сверки.
 
@@ -47,6 +48,8 @@ npm install
 npm run dev      # http://localhost:3000
 npm test         # 42 теста: пропись, сроки, ИИН/БИН, шаблоны, docx
 npm run build
+npm run build:pages    # статический сайт → out/
+npm run build:offline  # один файл → dist/legal-lego.html
 ```
 
 Нужен Node.js 20 или новее.

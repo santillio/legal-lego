@@ -80,3 +80,8 @@ button:disabled { opacity: .5; cursor: not-allowed; }
   .sheet { border: 0; box-shadow: none; padding: 0; }
   .blank { background: none; color: #000; }
 }
+
+/* Навигация офлайн-версии */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.tabs a { padding: 8px 12px; border-radius: 8px; text-decoration: none; color: var(--ink); border: 1px solid var(--line); font-size: 14px; }
+.tabs a[aria-current="page"] { background: var(--blue); border-color: var(--blue); color: light-dark(#fff, #0f1217); }
