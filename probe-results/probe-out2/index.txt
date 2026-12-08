@@ -1,0 +1,7 @@
+plain 200 https://adilet.zan.kz/api/documents/by-ngr/K990000409_?language=rus len=969477 ct=application/json
+plain 200 https://adilet.zan.kz/api/documents/latest-by-category?language=rus len=15794 ct=application/json; charset=utf-8
+bundle /assets/index-C6GkAHNN.js len=630595 endpoints=2/2
+browser by-ngr len=969477
+search ERR locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('input').first()
