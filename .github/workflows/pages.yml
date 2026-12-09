@@ -40,6 +40,11 @@ jobs:
           path: e2e-report
       # офлайн-версия доступна с сайта: …/legal-lego/legal-lego.html
       - run: cp dist/legal-lego.html out/legal-lego.html && touch out/.nojekyll
+      # Тот же файл — для релиза «offline» (ссылка «Скачать» в README).
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline
+          path: dist/legal-lego.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -54,3 +59,26 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Офлайн-файл в релиз «offline»: README ссылается на …/releases/download/offline/legal-lego.html.
+  # Файл заменяется при каждом деплое, адрес ссылки не меняется.
+  offline-release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: offline
+      - name: Обновить релиз offline
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          NOTES="Скачайте legal-lego.html и откройте двойным кликом: установка и интернет не нужны. Файл обновляется автоматически при каждом обновлении сайта. Также: https://santillio.github.io/legal-lego/legal-lego.html"
+          if gh release view offline >/dev/null 2>&1; then
+            gh release upload offline legal-lego.html --clobber
+          else
+            gh release create offline legal-lego.html --title "Офлайн-версия (обновляется автоматически)" --notes "$NOTES" --target "$GITHUB_SHA" --latest
+          fi

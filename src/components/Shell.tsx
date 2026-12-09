@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { CHECKED_AT, ACTS, splitChecks } from "@/core/catalog";
 import { LEGAL_PAGES } from "@/core/legal";
@@ -19,6 +19,22 @@ function LangSwitch() {
       <button type="button" aria-pressed={lang === "ru"} onClick={() => setLang("ru")} lang="ru">RU</button>
       <button type="button" aria-pressed={lang === "kk"} onClick={() => setLang("kk")} lang="kk">ҚАЗ</button>
     </div>
+  );
+}
+
+/** Офлайн-файл: выкладывается на Pages при каждом деплое (pages.yml) и в релиз «offline». */
+export const OFFLINE_URL = "https://santillio.github.io/legal-lego/legal-lego.html";
+
+/** Ссылка на скачивание офлайн-файла; в самом офлайн-файле (file://) не нужна. */
+function OfflineLink() {
+  const { t } = useLang();
+  const [show, setShow] = useState(false);
+  useEffect(() => setShow(location.protocol !== "file:"), []);
+  if (!show) return null;
+  return (
+    <p className="foot-offline">
+      <a href={OFFLINE_URL} download="legal-lego.html">{t("Скачать офлайн-версию")}</a> <span className="muted">{t("один файл: откройте двойным кликом, работает без интернета")}</span>
+    </p>
   );
 }
 
@@ -54,6 +70,7 @@ export function Shell({ active, children }: { active?: "news" | "docs" | "guides
           <p>{t("Актуальность норм и статусов актов проверена {d}.", { d: CHECKED_AT })} {t("Пометка")} <span className="chk-tag">{t("проверить")}</span> {t("значит, что номер статьи или срок ещё не сверены с официальной базой adilet.zan.kz: юрист сверяет их до отправки документа.")}</p>
           {lang === "kk" && <p className="muted">{t("Казахский перевод интерфейса, документов и норм сделан автоматически и требует вычитки юристом-носителем языка. Официальные тексты норм — на adilet.zan.kz.")}</p>}
           <p className="muted">{t("Сервис готовит проект документа и не заменяет юридическую консультацию.")}</p>
+          <OfflineLink />
           <FooterContacts />
           <nav className="foot-links" aria-label={t("Правовая информация")}>
             {LEGAL_PAGES.map((p) => <AppLink key={p.id} to={`/legal/${p.id}`}>{lang === "kk" ? p.titleKk : p.title}</AppLink>)}

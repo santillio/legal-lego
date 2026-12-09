@@ -4,12 +4,12 @@
 
 **[▶ Сервисті ашу](https://santillio.github.io/legal-lego/)** — браузерде жұмыс істейді, ештеңе орнатудың қажеті жоқ.
 
-**[⬇ Офлайн нұсқасын жүктеу](https://github.com/santillio/legal-lego/releases/latest/download/legal-lego.html)** — бір файл, екі рет басып ашыңыз; интернетсіз де жұмыс істейді.
+**[⬇ Офлайн нұсқасын жүктеу](https://github.com/santillio/legal-lego/releases/download/offline/legal-lego.html)** — бір файл, екі рет басып ашыңыз; интернетсіз де жұмыс істейді.
 
 ## Жылдам іске қосу
 
 1. **Сайт.** [https://santillio.github.io/legal-lego/](https://santillio.github.io/legal-lego/) сілтемесін ашыңыз. Барлығы браузерде жұмыс істейді: деректер ешқайда жіберілмейді, .docx файлы компьютерде жасалады.
-2. **Офлайн файл.** [legal-lego.html](https://github.com/santillio/legal-lego/releases/latest/download/legal-lego.html) файлын жүктеп алып, екі рет басыңыз. Node.js те, интернет те керек емес.
+2. **Офлайн файл.** [legal-lego.html](https://github.com/santillio/legal-lego/releases/download/offline/legal-lego.html) файлын жүктеп алып, екі рет басыңыз. Node.js те, интернет те керек емес.
 3. **Әзірлеушілерге.** [Node.js 20+](https://nodejs.org) және Git қажет:
 
    ```bash

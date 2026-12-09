@@ -4,12 +4,12 @@
 
 **[▶ Открыть сервис](https://santillio.github.io/legal-lego/)** — работает в браузере, ничего устанавливать не нужно.
 
-**[⬇ Скачать офлайн-версию](https://github.com/santillio/legal-lego/releases/latest/download/legal-lego.html)** — один файл, откройте двойным кликом; работает без интернета.
+**[⬇ Скачать офлайн-версию](https://github.com/santillio/legal-lego/releases/download/offline/legal-lego.html)** — один файл, откройте двойным кликом; работает без интернета.
 
 ## Быстрый запуск
 
 1. **Сайт.** Откройте [https://santillio.github.io/legal-lego/](https://santillio.github.io/legal-lego/). Всё работает в браузере: данные никуда не отправляются, .docx собирается на компьютере.
-2. **Офлайн-файл.** Скачайте [legal-lego.html](https://github.com/santillio/legal-lego/releases/latest/download/legal-lego.html) и откройте двойным кликом. Не нужны ни Node.js, ни интернет.
+2. **Офлайн-файл.** Скачайте [legal-lego.html](https://github.com/santillio/legal-lego/releases/download/offline/legal-lego.html) и откройте двойным кликом. Не нужны ни Node.js, ни интернет.
 3. **Для разработчиков.** Нужны [Node.js 20+](https://nodejs.org) и Git:
 
    ```bash
