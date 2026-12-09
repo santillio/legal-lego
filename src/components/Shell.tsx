@@ -53,7 +53,7 @@ export function Shell({ active, children }: { active?: "news" | "docs" | "guides
             </span>
           </AppLink>
           <nav className="main-nav" aria-label={t("Разделы")}>
-            <AppLink to="/" current={active === "news"}>{t("Новости")}</AppLink>
+            <AppLink to="/" current={active === "news"}>{t("Главная")}</AppLink>
             <AppLink to="/documents" current={active === "docs"}>{t("Документы")}</AppLink>
             <AppLink to="/guides" current={active === "guides"}>{t("Гайды")} <span className="count">{GUIDES.length}</span></AppLink>
             <AppLink to="/laws" current={active === "laws"}>{t("Нормативная база")} <span className="count">{ACTS.length}</span></AppLink>

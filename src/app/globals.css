@@ -461,10 +461,18 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 
 /* ---------- Главная: лента «Что меняется в праве Казахстана» (бюллетень) ---------- */
 .nf-head { border-bottom: 1px solid var(--line); background: var(--bg); }
-.nf-head > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 40px; align-items: end; padding: 26px 0 18px; }
+.nf-head > .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: end; padding: 26px 0 18px; }
 .nf-date { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--mute); font-size: 13px; letter-spacing: .02em; }
 .nf-date b { color: var(--ink); font-weight: 600; }
-.nf-head h1 { margin: 10px 0 6px; font: 700 34px/1.1 var(--sans); letter-spacing: -.02em; }
+.nf-head h1, .nf-head .nf-title { margin: 10px 0 6px; font: 700 28px/1.1 var(--sans); letter-spacing: -.02em; }
+.home-docs { border-bottom: 1px solid var(--line); background: var(--panel); }
+.home-docs > .wrap { padding: 30px 0 24px; }
+.home-docs h1 { margin: 0 0 8px; font: 700 36px/1.1 var(--sans); letter-spacing: -.02em; }
+.home-find { max-width: 640px; margin: 18px 0 22px; }
+.home-pop-h { margin: 0 0 10px; font: 600 13px/1.2 var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
+.home-pop { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 18px; margin: 0 0 14px; padding: 0; list-style: none; }
+.home-pop a { display: block; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); text-decoration: none; font-size: 15px; line-height: 1.3; }
+.home-pop a:hover { border-color: var(--blue); color: var(--blue); }
 .nf-lead { margin: 0; max-width: 640px; color: var(--ink-2); font-size: 15.5px; }
 .nf-find { padding: 14px 16px 12px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel); }
 .nf-find label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; }
