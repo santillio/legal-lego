@@ -286,3 +286,87 @@ export function dateWords(d: Date): string {
   const year = r === 0 ? "двухтысячного" : `${words(y - r)} ${ordinalGenitive(r)}`;
   return `${ordinalGenitive(d.getDate())} ${MONTHS_GEN[d.getMonth()]} ${year} года`;
 }
+
+/* ----- родительный падеж (ревью v2, SYS-3): «в течение 3 (трёх) рабочих дней», «не более 10 (десяти) процентов» ----- */
+
+const GEN = {
+  units: [
+    ["", "одного", "двух", "трёх", "четырёх", "пяти", "шести", "семи", "восьми", "девяти"],
+    ["", "одной", "двух", "трёх", "четырёх", "пяти", "шести", "семи", "восьми", "девяти"],
+  ],
+  teens: ["десяти", "одиннадцати", "двенадцати", "тринадцати", "четырнадцати", "пятнадцати", "шестнадцати", "семнадцати", "восемнадцати", "девятнадцати"],
+  tens: ["", "", "двадцати", "тридцати", "сорока", "пятидесяти", "шестидесяти", "семидесяти", "восьмидесяти", "девяноста"],
+  hundreds: ["", "ста", "двухсот", "трёхсот", "четырёхсот", "пятисот", "шестисот", "семисот", "восьмисот", "девятисот"],
+  zero: "ноля",
+};
+
+function triadGen(n: number, fem: boolean): string {
+  const h = Math.floor(n / 100);
+  const r = n % 100;
+  const out: string[] = [];
+  if (h) out.push(GEN.hundreds[h]);
+  if (r >= 10 && r < 20) out.push(GEN.teens[r - 10]);
+  else {
+    if (r >= 20) out.push(GEN.tens[Math.floor(r / 10)]);
+    if (r % 10) out.push(GEN.units[fem ? 1 : 0][r % 10]);
+  }
+  return out.join(" ");
+}
+
+/** Группа после числительного в родительном: «одной тысячи», «двух тысяч», «пяти миллионов». */
+const genGroup = (forms: Forms): Forms => (forms[0] === "тысяча" ? ["тысячи", "тысяч", "тысяч"] : [forms[1], forms[2], forms[2]]);
+
+function spellDigitsGen(digits: string, fem: boolean): string {
+  if (/^0*$/.test(digits)) return GEN.zero;
+  const padded = digits.padStart(Math.ceil(digits.length / 3) * 3, "0");
+  const triads: number[] = [];
+  for (let i = 0; i < padded.length; i += 3) triads.push(Number(padded.slice(i, i + 3)));
+  const parts: string[] = [];
+  triads.forEach((t, i) => {
+    if (!t) return;
+    const grp = RU.groups[triads.length - 1 - i];
+    const text = triadGen(t, grp ? grp.fem : fem);
+    parts.push(grp ? `${text} ${plural(t, genGroup(grp.forms))}` : text);
+  });
+  return parts.join(" ").replace(/\s+/g, " ").trim();
+}
+
+/** Целое прописью в родительном падеже: «трёх», «двадцати одного», «одной тысячи пятисот». */
+export function wordsGen(value: number | bigint | string, fem = false): string {
+  const d = parseDecimal(value);
+  if (!d || d.int.length > MAX_DIGITS) throw new RangeError("Число нельзя написать прописью");
+  const text = spellDigitsGen(d.int, fem);
+  return d.neg && d.int !== "0" ? `минус ${text}` : text;
+}
+
+/** «3 (трёх) рабочих дней», «1 (одного) месяца»; forms — родительный: [ед., мн., мн.]. */
+export function countWordsGen(n: number | bigint | string, forms: Forms): string {
+  const d = integer(n);
+  if (!d || d.int.length > MAX_DIGITS) return `${String(n)} ${forms[2]}`;
+  return `${formatInt(n)} (${wordsGen(n)}) ${plural(tail3(d.int), forms)}`;
+}
+
+/** «до 3 200 000 (трёх миллионов двухсот тысяч) теңге 00 тиын». */
+export function moneyWordsGen(amount: number | bigint | string): string {
+  const nom = moneyWords(amount, "ru");
+  const m = nom.match(/^(-?[\d ]+) \((?:минус )?[^)]*\) (теңге \d\d тиын)$/);
+  if (!m) return nom;
+  const d = parseDecimal(m[1].replace(/ /g, ""))!;
+  return `${m[1]} (${d.neg ? "минус " : ""}${spellDigitsGen(d.int, false)}) ${m[2]}`;
+}
+
+const FRACTION_GEN: Record<number, Forms> = {
+  1: ["десятой", "десятых", "десятых"],
+  2: ["сотой", "сотых", "сотых"],
+  3: ["тысячной", "тысячных", "тысячных"],
+};
+
+/** «0,1 (ноля целых одной десятой)», «10 (десяти)». */
+export function decimalWordsGen(value: number | bigint | string): string {
+  const p = decimalParts(value);
+  if (!p) return String(value);
+  const { intPart, frac, minus, i } = p;
+  if (!frac) return `${intPart} (${minus}${spellDigitsGen(i, false)})`;
+  const whole = `${minus}${spellDigitsGen(i, true)} ${plural(tail3(i), ["целой", "целых", "целых"])}`;
+  return `${intPart},${frac} (${whole} ${spellDigitsGen(frac, true)} ${plural(Number(frac), FRACTION_GEN[frac.length])})`;
+}
