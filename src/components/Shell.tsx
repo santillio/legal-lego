@@ -23,7 +23,7 @@ function LangSwitch() {
 }
 
 /** Офлайн-файл: выкладывается на Pages при каждом деплое (pages.yml) и в релиз «offline». */
-export const OFFLINE_URL = "https://santillio.github.io/legal-lego/legal-lego.html";
+const OFFLINE_URL = "https://santillio.github.io/legal-lego/legal-lego.html";
 
 /** Ссылка на скачивание офлайн-файла; в самом офлайн-файле (file://) не нужна. */
 function OfflineLink() {
