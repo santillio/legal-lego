@@ -114,14 +114,14 @@ for (const n of Object.values(NORMS)) {
   const moved = Object.values(p.arts).find((x) => x.no !== no && quoteFound(n.quote, x.lines.join("\n")));
   if (moved) {
     const reason = `норма перенесена: ст. ${no} → ст. ${moved.no} (редакция ${ruDate(p.act.revision)})`;
-    editNorm(n.id, { oldArticle: no, newArticle: moved.no, reason });
+    editNorm(n.id, { oldArticle: no, newArticle: moved.no, reason, was: n.was ?? `${n.article}` });
     cur.norms[n.id] = { act: key, article: moved.no, title: moved.title, hash: hash(moved.lines.join("\n")), lines: moved.lines };
     fixes.push({ id: n.id, kind: "moved", key, no, to: moved.no, reason, prev: prev?.lines, lines: moved.lines });
   } else if (art && lines.length) {
     const best = bestLine(n.quote, lines);
     const quote = tidyQuote(stripNumber(best.line), n.quote);
     const reason = `текст ст. ${no} изменился (редакция ${ruDate(p.act.revision)}), цитата заменена — сверьте`;
-    editNorm(n.id, { quote, oldQuote: n.quote, reason });
+    editNorm(n.id, { quote, oldQuote: n.quote, reason, was: n.was ?? n.quote });
     fixes.push({ id: n.id, kind: "quote", key, no, reason, oldQuote: n.quote, quote, score: best.score, prev: prev?.lines, lines });
   } else {
     const reason = `статьи ${no} нет в редакции ${ruDate(p.act.revision)}: исключена или перенумерована — найдите норму`;

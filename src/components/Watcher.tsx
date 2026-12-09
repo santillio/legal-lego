@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CHECKED_AT } from "@/core/catalog";
+import { CHECKED_AT, catT, getDoc } from "@/core/catalog";
+import { watcherPending, wordDiff, type Part } from "@/core/watcher";
+import { AppLink } from "./link";
 import { countWords } from "@/core/numbers";
 import { useLang } from "./lang";
 
@@ -15,7 +17,11 @@ const REPORT_URL = "https://github.com/santillio/legal-lego/blob/adilet-watcher-
 const OPEN_KEY = "lc-kz:watcher";
 
 interface WatchEvent { date: string; ngr?: string; title: string; rev?: string; kind: "revision" | "lost" }
-interface Status { checkedAt: string; acts: number; actsOk: number; quotes: number; quotesOk: number; flagged: number; events: WatchEvent[] }
+interface Status { checkedAt: string; acts: number; actsOk: number; quotes: number; quotesOk: number; flagged: number; events: WatchEvent[]; pr?: string | null }
+
+const Parts = ({ parts, mark }: { parts: Part[]; mark: "del" | "ins" }) => (
+  <>{parts.map((p, i) => (p.changed ? (mark === "del" ? <del key={i}>{p.text}</del> : <ins key={i}>{p.text}</ins>) : <span key={i}>{p.text}</span>))}</>
+);
 
 const ru = (iso?: string) => (iso ? iso.slice(0, 10).split("-").reverse().join(".") : "");
 
@@ -40,6 +46,7 @@ export function Watcher() {
   const [open, setOpen] = useState(false);
   const [s, setS] = useState<Status | null>(null);
   const [offline, setOffline] = useState(false);
+  const [showPending, setShowPending] = useState(false);
 
   useEffect(() => {
     try { setOpen(localStorage.getItem(OPEN_KEY) === "1"); } catch {}
@@ -54,7 +61,9 @@ export function Watcher() {
     try { localStorage.setItem(OPEN_KEY, v ? "1" : "0"); } catch {}
   };
   const n = (x: number, forms: readonly [string, string, string], kk: string) => (lang === "kk" ? countWords(x, kk, false, "kk") : countWords(x, forms));
-  const pending = s?.flagged ?? 0;
+  // Нормы с правкой робота в самом сайте; если правка ещё в pull request, их видно только по счётчику робота.
+  const list = watcherPending(lang);
+  const pending = Math.max(list.length, s?.flagged ?? 0);
 
   return (
     <aside className={`watcher${open ? " is-open" : ""}`} aria-label="Adilet Watcher">
@@ -70,10 +79,45 @@ export function Watcher() {
               <div><dt>{t("Последняя сверка")}</dt><dd>{ru(s.checkedAt)}</dd></div>
               <div><dt>{t("Под наблюдением")}</dt><dd>{n(s.acts, ["акт", "акта", "актов"], "акт")}</dd></div>
               <div><dt>{t("Цитаты совпадают дословно")}</dt><dd>{t("{a} из {b}", { a: s.quotesOk, b: s.quotes })}</dd></div>
-              {pending > 0 && <div className="watcher-pending"><dt>{t("Ждут проверки юриста")}</dt><dd>{n(pending, ["норма", "нормы", "норм"], "норма")}</dd></div>}
+              {pending > 0 && (
+                <div className="watcher-pending">
+                  <dt>
+                    <button type="button" className="watcher-more" aria-expanded={showPending} onClick={() => setShowPending(!showPending)}>{t("Ждут проверки юриста")}</button>
+                  </dt>
+                  <dd>
+                    <button type="button" className="watcher-more" aria-expanded={showPending} onClick={() => setShowPending(!showPending)}>{n(pending, ["норма", "нормы", "норм"], "норма")}</button>
+                  </dd>
+                </div>
+              )}
             </dl>
           ) : (
             <p className="watcher-lead muted">{offline ? t("Нет связи с роботом. Последняя сверка вручную: {d}.", { d: CHECKED_AT }) : t("Загружаю…")}</p>
+          )}
+          {showPending && (
+            <div className="watcher-list">
+              {list.length === 0 && s?.pr && <p>{t("Правка робота ещё не принята.")} <a href={s.pr} target="_blank" rel="noopener noreferrer">{t("Открыть правку")}</a></p>}
+              {list.map((p) => (
+                <section key={p.id} className="watcher-item">
+                  <b>{p.cite}</b>
+                  <p className="watcher-why">{p.reason}</p>
+                  {p.was && p.now && p.was !== p.now && ((d) => (
+                    <div className="watcher-diff" lang="ru">
+                      <p className="was"><small>{t("Было")}</small><Parts parts={d.was} mark="del" /></p>
+                      <p className="now"><small>{t("Стало")}</small><Parts parts={d.now} mark="ins" /></p>
+                    </div>
+                  ))(wordDiff(p.was, p.now))}
+                  {p.docs.length > 0 && (
+                    <p className="watcher-docs">
+                      {t("В шаблонах:")}{" "}
+                      {p.docs.map((d, i) => (
+                        <span key={d}>{i > 0 && ", "}<AppLink to={`/d/${d}`}>{catT(getDoc(d)?.title ?? d, lang)}</AppLink></span>
+                      ))}
+                    </p>
+                  )}
+                  {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer">{t("Текст на adilet.zan.kz")}</a>}
+                </section>
+              ))}
+            </div>
           )}
           {s && s.events.length > 0 && (
             <>
