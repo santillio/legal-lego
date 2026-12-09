@@ -3,7 +3,8 @@ import { SPECS } from "../src/core/specs";
 import { KK_SPECS } from "../src/core/specs/kk";
 
 // Падеж ФИО ({toName:gen}) есть только в русском тексте: в казахском склонение пишется в самом тексте.
-const tokens = (l: string) => [...l.matchAll(/\{\w+(?::\w+)?\}|\[\[[^\]]+\]\]/g)].map((m) => m[0].replace(/:(gen|dat|ins)\}$/, "}")).sort();
+// Падеж ФИО (:gen) и числа (:days.gen) — только в русском тексте; формы по полу {g:…} в казахском не нужны.
+const tokens = (l: string) => [...l.matchAll(/\{\w+(?::\w+(?:\.gen)?)?\}|\[\[[^\]]+\]\]/g)].map((m) => m[0].replace(/\.gen\}$/, "}").replace(/:(gen|dat|ins|acc)\}$/, "}")).sort();
 const prefix = (l: string) => l.match(/^(@[\w|]+ )?([?!]\w+ )*(# )?/)![0];
 
 describe("казахские тексты документов", () => {

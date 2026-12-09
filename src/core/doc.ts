@@ -72,10 +72,54 @@ function placeOccurrences(b: Block, d: FormData, seen: Map<string, number>): Blo
   }
 }
 
+const textOf = (r: Run) => (typeof r === "string" ? r : "text" in r ? r.text : null);
+const withText = (r: Run, text: string): Run => (typeof r === "string" ? text : { ...(r as { text: string }), text });
+/** Не поднимать букву: сокращения и адреса в начале строки («г. Алматы, …»). */
+const KEEP_LOWER = /^(г\.|ул\.|пр\.|д\.|кв\.|тел\.|e-mail|www\.|https?:)/i;
+
+/**
+ * Чистка строки после подстановки значений (ревью v2, SYS-7, SYS-8):
+ *  - «Ахметов Е. С.» + «.» шаблона → одна точка;
+ *  - cap: первая буква строки — заглавная, даже если поле введено со строчной («приказом № 45-к…»).
+ */
+export function tidyRuns(runs: Run[], cap: boolean): Run[] {
+  const out = [...runs];
+  for (let i = 1; i < out.length; i++) {
+    const next = textOf(out[i]);
+    if (!next?.startsWith(".") || next.startsWith("..")) continue;
+    // Предыдущий кусок с текстом (сноски и пометки между ними не мешают: «Е. С.[1].» не трогаем).
+    const prev = textOf(out[i - 1]);
+    if (prev && /\.$/.test(prev) && !/\.\.$/.test(prev)) out[i] = withText(out[i], next.slice(1));
+  }
+  if (cap) {
+    const i = out.findIndex((r) => (textOf(r) ?? "").trim() !== "" || (typeof r === "object" && "blank" in r));
+    const first = i >= 0 ? textOf(out[i]) : null;
+    if (first) {
+      const lead = first.match(/^\s*/)![0];
+      const rest = first.slice(lead.length);
+      if (!KEEP_LOWER.test(rest) && /^\p{Ll}/u.test(rest)) out[i] = withText(out[i], lead + rest.charAt(0).toUpperCase() + rest.slice(1));
+    }
+  }
+  return out;
+}
+
+/** Предложение (заканчивается точкой) — начинается с заглавной; пункты перечня через «;» не трогаем. */
+const endsSentence = (rs: Run[]) => /[.!?»)]\s*$/.test(rs.map((r) => textOf(r) ?? "").join("").trim()) && !/;\s*$/.test(rs.map((r) => textOf(r) ?? "").join(""));
+
+function tidyBlock(b: Block): Block {
+  switch (b.kind) {
+    case "p": return { ...b, runs: tidyRuns(b.runs, true) };
+    case "list": return { ...b, items: b.items.map((it) => tidyRuns(it, endsSentence(it))) };
+    case "address": return { ...b, lines: b.lines.map((l) => tidyRuns(l, false)) };
+    case "sign": return { ...b, left: tidyRuns(b.left, false) };
+    default: return b;
+  }
+}
+
 /** Собирает документ и нумерует сноски по порядку появления. */
 export function compose(t: Template, d: FormData): DocModel {
   const seen = new Map<string, number>();
-  const blocks: Block[] = t.build(d).map((b) => placeOccurrences(b, d, seen));
+  const blocks: Block[] = t.build(d).map((b) => tidyBlock(placeOccurrences(b, d, seen)));
   const norms: NormId[] = [];
   const visit = (runs: Run[]) => {
     for (const r of runs) if (typeof r === "object" && "norm" in r && !norms.includes(r.norm)) norms.push(r.norm);

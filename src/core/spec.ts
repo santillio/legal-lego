@@ -12,7 +12,12 @@
  *   [[normId]]     сноска на норму из реестра норм
  *   [[Q:normId]]   «В соответствии с п. 1 ст. 272 Гражданского кодекса РК: «цитата»» + сноска + пометка «проверить»;
  *   [[q:normId]]   то же со строчной буквы
- *   {key:gen}      ФИО в родительном падеже (:dat — дательном, :ins — творительном); организации не склоняются
+ *   {key:gen}      ФИО в родительном падеже (:dat — дательном, :ins — творительном, :acc — винительном); организации не склоняются
+ *   {key:days.gen} число с единицей в родительном падеже: «в течение 3 (трёх) рабочих дней», «не более 10 (десяти) процентов»;
+ *                  так же :wdays.gen, :months.gen, :years.gen, :num.gen, :pct.gen, :money.gen
+ *   {g:key:приобрёл|приобрела}         форма по полу лица из поля key (ФИО; пол — по отчеству, ИИН, фамилии);
+ *   {g:key:именуемый|именуемая|именуемое} третья форма — для организации (ТОО, АО — «именуемое»);
+ *                  пол не определить — «приобрёл(а)», «именуемый(ая, ое)»
  *   {key:list}     (отдельной строкой) — нумерованный список из строк поля
  * Условия в начале абзаца или пункта:
  *   "?key …"  — только если поле заполнено (для флажка — отмечено);
@@ -22,10 +27,10 @@
  * Вид документа (Spec.variant): "@a|b …" — абзац только для видов a или b; можно сочетать: "@a ?key …".
  */
 import { formatRu, parseISO } from "./dates";
-import { declineName } from "./decline";
+import { declineName, partyGender } from "./decline";
 import { catT, getDoc } from "./catalog";
 import { L, tr, type Lang } from "./i18n";
-import { canSpell, countWords, dateWords, dateWordsKk, decimalWords, formatInt, MAX_DIGITS, moneyWords, parseDecimal, plural, words } from "./numbers";
+import { canSpell, countWords, countWordsGen, dateWords, dateWordsKk, decimalWords, decimalWordsGen, formatInt, MAX_DIGITS, moneyWords, moneyWordsGen, parseDecimal, plural, words, wordsGen } from "./numbers";
 import { NORMS, needsCheck, normKk, type Norm, type NormId } from "./norms";
 import { checkIinBin } from "./validators";
 import { matchWhen } from "./doc";
@@ -169,19 +174,23 @@ export function runs(spec: Spec, d: FormData, text: string): Run[] {
   const lang = langOf(spec);
   // Вставка внутри строки: «?key текст?» — текст выводится, только если поле заполнено.
   text = text.replace(/\?(\w+)([^?]*)\?/g, (_, key: string, inner: string) => (filled(d, key) ? inner : ""));
+  // Формы по полу: «{g:fromName:приобрёл|приобрела}», для организаций — третья форма.
+  text = text.replace(/\{g:(\w+):([^{}]+)\}/g, (_, key: string, forms: string) => genderForm(d, key, forms.split("|")));
   const out: Run[] = [];
-  const re = /\{(\w+)(?::(\w+))?\}|\[\[(?:([Qq]):)?(\w+)\]\]/g;
+  const re = /\{(\w+)(?::(\w+)(?:\.(gen))?)?\}|\[\[(?:([Qq]):)?(\w+)\]\]/g;
   let last = 0;
   for (let m; (m = re.exec(text)); ) {
     if (m.index > last) out.push(text.slice(last, m.index));
     last = m.index + m[0].length;
-    if (m[4]) {
-      if (!(m[4] in NORMS)) continue;
-      if (m[3]) out.push(...quoteRuns(m[4] as NormId, m[3] === "Q", lang));
-      else out.push({ norm: m[4] as NormId });
+    if (m[5]) {
+      if (!(m[5] in NORMS)) continue;
+      if (m[4]) out.push(...quoteRuns(m[5] as NormId, m[4] === "Q", lang));
+      else out.push({ norm: m[5] as NormId });
       continue;
     }
     const [key, fmt] = [m[1], m[2]];
+    // Родительный падеж: явный «.gen» или предлог перед числом («в течение», «не более», «до» …).
+    const gen = lang === "ru" && (m[3] === "gen" || (NUMERIC.has(fmt) && GEN_BEFORE.test(text.slice(Math.max(0, m.index - 40), m.index))));
     const raw = (d[key] ?? "").trim();
     if (!raw) {
       out.push({ blank: labelOf(spec, key), field: key });
@@ -195,7 +204,7 @@ export function runs(spec: Spec, d: FormData, text: string): Run[] {
     try {
       switch (fmt) {
         case "money":
-          t(num ? moneyWords(raw, lang) : raw, !!num);
+          t(num ? (gen ? moneyWordsGen(raw) : moneyWords(raw, lang)) : raw, !!num);
           break;
         case "date":
           t(formatRu(parseISO(raw)) || raw);
@@ -209,17 +218,18 @@ export function runs(spec: Spec, d: FormData, text: string): Run[] {
         case "wdays":
         case "months":
         case "years":
-          t(int ? countWords(int, L[lang].units[fmt], false, lang) : raw);
+          t(int ? (gen ? countWordsGen(int, GEN_UNITS[fmt]) : countWords(int, L[lang].units[fmt], false, lang)) : raw);
           break;
         case "num":
-          t(int && canSpell(int) ? `${formatInt(int)} (${words(int, { lang })})` : raw);
+          t(int && canSpell(int) ? `${formatInt(int)} (${gen ? wordsGen(int) : words(int, { lang })})` : raw);
           break;
         case "pct":
-          t(num ? `${decimalWords(raw, lang)} ${lang === "kk" ? "пайыз" : !num.frac.slice(0, 3).replace(/0+$/, "") ? plural(Number(num.int.slice(-3)), ["процент", "процента", "процентов"]) : "процента"}` : raw);
+          t(num ? `${gen ? decimalWordsGen(raw) : decimalWords(raw, lang)} ${lang === "kk" ? "пайыз" : !num.frac.slice(0, 3).replace(/0+$/, "") ? plural(Number(num.int.slice(-3)), gen ? ["процента", "процентов", "процентов"] : ["процент", "процента", "процентов"]) : "процента"}` : raw);
           break;
         case "gen":
         case "dat":
-        case "ins": {
+        case "ins":
+        case "acc": {
           // ФИО в падеже (только русский текст и только для людей): «от Тұрарова Санжара».
           const declined = lang === "ru" ? declineName(raw, fmt, d[key.replace(/Name$/, "Id")]) : raw;
           out.push(declined !== raw ? { text: declined, field: key, own: "case" } : { text: raw, field: key });
@@ -234,6 +244,34 @@ export function runs(spec: Spec, d: FormData, text: string): Run[] {
   }
   if (last < text.length) out.push(text.slice(last));
   return out;
+}
+
+const NUMERIC = new Set(["money", "days", "wdays", "months", "years", "num", "pct"]);
+/** После этих слов числительное — в родительном: «в течение 3 (трёх) рабочих дней», «не более 10 (десяти) процентов», «до 500 000 (пятисот тысяч)». */
+const GEN_BEFORE = /(?:^|[\s(])(?:в течение|на протяжении|не более|не менее|не свыше|не позднее|свыше|более|менее|до|около|в пределах)\s+$/i;
+
+/** Единицы после числительного в родительном падеже: «одного рабочего дня», «трёх рабочих дней». */
+const GEN_UNITS = {
+  days: ["календарного дня", "календарных дней", "календарных дней"],
+  wdays: ["рабочего дня", "рабочих дней", "рабочих дней"],
+  months: ["месяца", "месяцев", "месяцев"],
+  years: ["года", "лет", "лет"],
+} as const;
+
+/**
+ * Форма по полу лица из поля key: forms = [муж, жен] или [муж, жен, ср. для организации].
+ * Пол не определить — общая запись по старому образцу: «приобрёл(а)», «именуемый(ая, ое)».
+ */
+function genderForm(d: FormData, key: string, forms: string[]): string {
+  const [m, f = m, n] = forms;
+  const g = partyGender(d[key] ?? "", d[key.replace(/Name$/, "Id")]);
+  if (g === "m") return m;
+  if (g === "f") return f;
+  if (g === "n" && n) return n;
+  // «приобрёл» + «приобрела» → «приобрёл(а)»; «именуемый» + «именуемая» + «именуемое» → «именуемый(ая, ое)».
+  const e = (x: string) => x.replace(/ё/g, "е").toLowerCase();
+  const tail = (x: string) => { let i = 0; while (i < m.length && e(m)[i] === e(x)[i]) i++; return x.slice(i); };
+  return `${m}(${[f, n].filter((x): x is string => !!x).map(tail).join(", ")})`;
 }
 
 /** «В соответствии с п. 1 ст. 272 Гражданского кодекса РК: «…»» + сноска + пометка «проверить». */
@@ -521,7 +559,7 @@ function placeDate(spec: Spec, d: FormData, date: string): Run[] {
 /** Ключи полей, которые спецификация выводит в тексте. */
 function usedKeys(spec: Spec): Set<string> {
   const text = [...spec.body, ...(spec.ask?.items ?? []), ...(spec.after ?? [])].join("\n");
-  return new Set([...text.matchAll(/\{(\w+)(?::\w+)?\}|[?!](\w+)/g)].map((m) => m[1] ?? m[2]));
+  return new Set([...text.matchAll(/\{(\w+)(?::[\w.]+)?\}|[?!](\w+)/g)].map((m) => m[1] ?? m[2]));
 }
 
 /** Казахский текст документа: заголовок, тело, просительная часть, строки после подписи. */
