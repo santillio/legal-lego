@@ -25,9 +25,12 @@
  *   "# …"     — заголовок раздела (для договоров и решений).
  * Внутри строки: "?key текст?" — текст только при заполненном поле.
  * Вид документа (Spec.variant): "@a|b …" — абзац только для видов a или b; можно сочетать: "@a ?key …".
+ *   "&person:key …" / "&org:key …" — только если в поле key человек (ИП тоже) / организация (ТОО, АО…).
+ *   [[!]]          пометка «проверить» в тексте: срок или формулировка не сверены.
+ * Вычисляемые значения (Spec.derive): {rest:money} — остаток долга и т. п.; в анкете их нет.
  */
 import { formatRu, parseISO } from "./dates";
-import { declineName, partyGender } from "./decline";
+import { declineName, isOrgName, partyGender } from "./decline";
 import { catT, getDoc } from "./catalog";
 import { L, tr, type Lang } from "./i18n";
 import { canSpell, countWords, countWordsGen, dateWords, dateWordsKk, decimalWords, decimalWordsGen, formatInt, MAX_DIGITS, moneyWords, moneyWordsGen, parseDecimal, plural, words, wordsGen } from "./numbers";
@@ -114,6 +117,8 @@ export interface Spec {
   lang?: Lang;
   /** Русский текст тела: по нему считается место вставки правового основания (строки совпадают с body). */
   ruBody?: string[];
+  /** Вычисляемые значения: в тексте как обычные поля ({rest:money}), в анкете их нет. Пустая строка — значения нет. */
+  derive?: Record<string, { label: string; value: (d: FormData) => string }>;
 }
 
 const langOf = (spec: Spec): Lang => spec.lang ?? "ru";
@@ -161,6 +166,7 @@ const META: FieldGroup = {
 /* ----- разметка ----- */
 
 function labelOf(spec: Spec, key: string): string {
+  if (spec.derive?.[key]) return tr(spec.derive[key].label, langOf(spec));
   for (const g of allGroups(spec)) for (const f of g.fields) if (f.key === key) return f.blank ?? f.label.replace(/^([А-ЯЁӘҒҚҢӨҰҮҺІA-Z])(?=[а-яёәғқңөұүһіa-z])/, (c) => c.toLowerCase());
   return key;
 }
@@ -177,11 +183,15 @@ export function runs(spec: Spec, d: FormData, text: string): Run[] {
   // Формы по полу: «{g:fromName:приобрёл|приобрела}», для организаций — третья форма.
   text = text.replace(/\{g:(\w+):([^{}]+)\}/g, (_, key: string, forms: string) => genderForm(d, key, forms.split("|")));
   const out: Run[] = [];
-  const re = /\{(\w+)(?::(\w+)(?:\.(gen))?)?\}|\[\[(?:([Qq]):)?(\w+)\]\]/g;
+  const re = /\{(\w+)(?::(\w+)(?:\.(gen))?)?\}|\[\[(?:([Qq]):)?(\w+|!)\]\]/g;
   let last = 0;
   for (let m; (m = re.exec(text)); ) {
     if (m.index > last) out.push(text.slice(last, m.index));
     last = m.index + m[0].length;
+    if (m[5] === "!") {
+      out.push({ flag: lang === "kk" ? "тексеру" : "проверить" });
+      continue;
+    }
     if (m[5]) {
       if (!(m[5] in NORMS)) continue;
       if (m[4]) out.push(...quoteRuns(m[5] as NormId, m[4] === "Q", lang));
@@ -199,7 +209,9 @@ export function runs(spec: Spec, d: FormData, text: string): Run[] {
     // «254 000», «254000,50», «-1.5» — разбор без потери точности (огромные суммы тоже).
     const num = parseDecimal(raw);
     const int = num && !num.frac ? raw : null;
-    const t = (text: string, bold?: boolean) => out.push(bold ? { text, bold, field: key } : { text, field: key });
+    // Вычисляемое значение не правится в документе: у него нет поля в анкете.
+    const derived = !!spec.derive?.[key];
+    const t = (text: string, bold?: boolean) => out.push(derived ? (bold ? { text, bold } : { text }) : bold ? { text, bold, field: key } : { text, field: key });
     // Любой ввод показывается хотя бы как есть: ошибка прописи не должна ронять документ.
     try {
       switch (fmt) {
@@ -300,6 +312,14 @@ function cond(d: FormData, line: string): string | null {
     if (v) {
       if (!v[1].split("|").includes(d.variant ?? "")) return null;
       line = line.slice(v[0].length);
+      continue;
+    }
+    const k = line.match(/^&(person|org):(\w+)\s+/);
+    if (k) {
+      const v = (d[k[2]] ?? "").trim();
+      // Пока поле пустое, показываем вариант для человека (так анкета и начинается).
+      if ((k[1] === "org") !== (!!v && isOrgName(v))) return null;
+      line = line.slice(k[0].length);
       continue;
     }
     const m = line.match(/^([?!])(\w+)\s+/);
@@ -651,6 +671,7 @@ export function fromSpec(spec: Spec): Template {
       // Поля, скрытые для выбранного вида документа, в текст не попадают, даже если заполнены раньше.
       const d = { ...d0 };
       for (const g of groups) for (const f of g.fields) if (!matchWhen(d0, f.when)) d[f.key] = "";
+      for (const [k, x] of Object.entries(spec.derive ?? {})) d[k] = x.value(d);
       const sv = withVariant(spec, d);
       const blocks: Block[] = [...header(sv, d), { kind: "title", lines: headingOf(sv, d) }];
       if (sv.form === "act") blocks.push({ kind: "p", runs: placeDate(sv, d, sv.dateInWords ? "{date:datewords}" : "{date:date}"), align: "left" });

@@ -152,6 +152,7 @@ export const CRIMINAL: Spec[] = [
         fields: [
           ERDR,
           { key: "article", label: "Статья УК", type: "text", example: "ч. 2 ст. 190 УК РК", required: true },
+          { key: "toStatus", label: "Процессуальный статус второй стороны", type: "text", example: "подозреваемый", required: true, hint: "Подозреваемый, обвиняемый или подсудимый (в женском роде — подозреваемая и т. д.)" },
           { key: "authority", label: "Кому подаётся (орган, должность, ФИО — в дательном падеже)", type: "text", example: "следователю СУ УП г. Алматы Примерову А. Б.", required: true, when: "variant:motion" },
           { key: "compensation", label: "Возмещение вреда", type: "text", example: "ущерб 480 000 (четыреста восемьдесят тысяч) теңге возмещён полностью 01.12.2026, о чём составлена расписка", required: true },
           { key: "mediator", label: "Медиатор (если был)", type: "text", example: "Каримова А. Т." },
@@ -159,8 +160,8 @@ export const CRIMINAL: Spec[] = [
       },
     ],
     body: [
-      "@agreement {g:fromName:Потерпевший|Потерпевшая} {fromName} и {toName} по уголовному делу {erdr} ({article}) заключили соглашение о примирении.",
-      "@motion {g:fromName:Потерпевший|Потерпевшая} {fromName} и {toName} обращаются к {authority} с ходатайством о прекращении уголовного дела {erdr} ({article}) в связи с примирением сторон.",
+      "@agreement {g:fromName:Потерпевший|Потерпевшая} {fromName} и {toStatus} {toName} по уголовному делу {erdr} ({article}) заключили соглашение о примирении.",
+      "@motion {g:fromName:Потерпевший|Потерпевшая} {fromName} и {toStatus} {toName} обращаются к {authority} с ходатайством о прекращении уголовного дела {erdr} ({article}) в связи с примирением сторон.",
       "?mediator Примирение достигнуто в порядке медиации с участием медиатора: {mediator}[[mediation]].",
       "1. Вред, причинённый правонарушением, заглажен: {compensation}.",
       "@agreement 2. {g:fromName:Потерпевший|Потерпевшая} претензий не имеет и просит освободить лицо от уголовной ответственности в связи с примирением[[uk]], [[upk]].",

@@ -15,9 +15,16 @@ const text = (id: string, over: Record<string, string> = {}) => {
   return toPlainText(compose(t, { ...defaults(t), date: "2026-12-08", ...over }));
 };
 
+/**
+ * Документы без цитаты-основания (ревью v2, SYS-9): общая норма (ст. 272 ГК, ч. 1 ст. 8 ГПК, права акционера)
+ * была не по предмету. Профильную статью ещё не сверили — пока только сноски на акт. Сверили — убрать отсюда.
+ */
+const NO_BASIS = new Set(["applications-08", "applications-09", "complaints-02", "complaints-12", "criminal-08", "corporate-04"]);
+
 describe("цитаты норм в тексте", () => {
   it("у каждой спецификации есть правовое основание с цитатой", () => {
     for (const s of SPECS) {
+      if (NO_BASIS.has(s.doc)) { expect(s.basis ?? [], s.doc).toEqual([]); continue; }
       expect(s.basis?.length, s.doc).toBeGreaterThan(0);
       for (const id of s.basis!) {
         const n: Norm = NORMS[id];
@@ -26,7 +33,7 @@ describe("цитаты норм в тексте", () => {
       }
     }
   });
-  it.each(SPECS.map((s) => s.doc))("%s: «В соответствии с … : «…»», сверенная цитата без пометки", (id) => {
+  it.each(SPECS.map((s) => s.doc).filter((d) => !NO_BASIS.has(d)))("%s: «В соответствии с … : «…»», сверенная цитата без пометки", (id) => {
     const t = text(id);
     expect(t).toMatch(/В соответствии со? (пп\. \d+\) )?(п\.|ч\.|ст\.) [^:]+: «[^»]+»\[\d+\]/);
     if (watcherDocs.has(id)) expect(t).toMatch(/«[^»]+»\[\d+\] \[проверить\]/);
