@@ -3,7 +3,7 @@
 // Пишет watcher-out/ (status.json, report.md, title.txt, changed) и правит рабочую копию, если нужна правка:
 // src/core/norms.ts, src/core/mrp.ts, watcher/baseline.json, watcher/acts.json. В main ничего не пушит.
 import fs from "node:fs";
-import { fetchAct, htmlToLines, splitArticles, articleNo, quoteFound, bestLine, stripNumber, hash, diffLines, findMrp, kzDate, ruDate, num, closeBrowser } from "./lib.mjs";
+import { classifyChange, trimToQuote, fetchAct, htmlToLines, splitArticles, articleNo, quoteFound, bestLine, stripNumber, hash, diffLines, findMrp, kzDate, ruDate, num, closeBrowser } from "./lib.mjs";
 import { P, readJson, writeJson, loadProject, editNorm, markActNorm, readMrp, writeMrp } from "./project.mjs";
 
 const STATE = process.argv[2] || "watcher-state";
@@ -27,13 +27,14 @@ const cur = { checkedAt: today, acts: {}, norms: {} };
 const problems = []; // ошибки робота: акт не найден, номер ведёт не туда
 const revisions = []; // новые редакции актов
 const fixes = []; // правки цитат и статей (помечены «проверить»)
+const editorial = []; // уточнены пунктуация или написание: смысл тот же, без пометки
 const touched = []; // статья изменилась, цитата на месте
 const lost = []; // акт утратил силу
 const mrpNotes = [];
 const parsed = {};
 /** Новая цитата в стиле старой: без висящих «:»/«;», с «…» в конце, если старая была сокращена. */
 const tidyQuote = (q, old) => {
-  let s = q.replace(/[\s:;,]+$/, "");
+  let s = q.replace(/[\s:;,.]+$/, "");
   if (/…\s*$/.test(old) && !s.endsWith("…")) s += " …";
   return s;
 };
@@ -119,10 +120,18 @@ for (const n of Object.values(NORMS)) {
     fixes.push({ id: n.id, kind: "moved", key, no, to: moved.no, reason, prev: prev?.lines, lines: moved.lines });
   } else if (art && lines.length) {
     const best = bestLine(n.quote, lines);
-    const quote = tidyQuote(stripNumber(best.line), n.quote);
-    const reason = `текст ст. ${no} изменился (редакция ${ruDate(p.act.revision)}), цитата заменена — сверьте`;
-    editNorm(n.id, { quote, oldQuote: n.quote, reason, was: n.was ?? n.quote });
-    fixes.push({ id: n.id, kind: "quote", key, no, reason, oldQuote: n.quote, quote, score: best.score, prev: prev?.lines, lines });
+    const quote = tidyQuote(stripNumber(trimToQuote(best.line, n.quote)), n.quote);
+    const cls = classifyChange(n.quote, quote);
+    const pendingAlready = String(n.source || "").startsWith("Adilet Watcher");
+    if (cls.kind !== "substantive" && !pendingAlready) {
+      const reason = `уточнено: ${cls.notes.join(", ")} по редакции ${ruDate(p.act.revision)}`;
+      editNorm(n.id, { quote, oldQuote: n.quote, reason, editorial: true });
+      editorial.push({ id: n.id, key, no, notes: cls.notes, oldQuote: n.quote, quote });
+    } else {
+      const reason = `текст ст. ${no} изменился (редакция ${ruDate(p.act.revision)}), цитата заменена — сверьте`;
+      editNorm(n.id, { quote, oldQuote: n.quote, reason, was: n.was ?? n.quote });
+      fixes.push({ id: n.id, kind: "quote", key, no, reason, oldQuote: n.quote, quote, score: best.score, prev: prev?.lines, lines, changes: cls.notes });
+    }
   } else {
     const reason = `статьи ${no} нет в редакции ${ruDate(p.act.revision)}: исключена или перенумерована — найдите норму`;
     editNorm(n.id, { reason });
@@ -143,7 +152,7 @@ function mentions(key, no) {
   return hits;
 }
 
-const changed = bootstrap || revisions.length || fixes.length || touched.length || mrpNotes.length || lost.length;
+const changed = bootstrap || revisions.length || fixes.length || editorial.length || touched.length || mrpNotes.length || lost.length;
 const nextBase = { checkedAt: today, acts: { ...(base?.acts || {}), ...cur.acts }, norms: { ...(base?.norms || {}), ...cur.norms } };
 if (changed) writeJson(P("watcher/baseline.json"), nextBase);
 
@@ -178,11 +187,16 @@ if (fixes.length) {
     if (d.length) md.push(`- Документы: ${d.join(", ")}`);
     const m = mentions(f.key, f.no);
     if (m.length) md.push(`- Ещё упоминается (правит юрист): ${m.join(", ")}`);
+    if (f.changes?.length) md.push(`- Что поменялось по словам: ${f.changes.join("; ").slice(0, 600)}`);
     if (f.kind === "quote") md.push("", "Цитата было / стало:", block(["- " + f.oldQuote, "+ " + f.quote]), "Казахский перевод цитаты (src/core/kk/norms.ts) робот не трогал: в казахском документе у неё и так стоит «тексеру».");
     if (f.prev && f.lines) md.push("", "<details><summary>Текст статьи: было / стало</summary>", "", block(diffLines(f.prev, f.lines)), "</details>");
     else if (f.lines?.length) md.push("", "<details><summary>Текст статьи сейчас</summary>", "", block(f.lines.map((l) => "  " + l)), "</details>");
     md.push("");
   }
+}
+if (editorial.length) {
+  md.push("", "## Уточнены пунктуация и написание (без пометки «проверить»)", "", "Смысл нормы тот же: робот заменил цитату официальным текстом и не помечает её для юриста.", "");
+  for (const e of editorial) md.push(`- **${e.id}**, ${cite(e.id)}: ${e.notes.join(", ")}.`, "", block(["- " + e.oldQuote, "+ " + e.quote]), "");
 }
 if (touched.length) {
   md.push("", "## Статьи изменились, цитата на месте", "", "Робот текст не менял: цитата дословно стоит в новой редакции. Проверьте, не поменялся ли смысл нормы для шаблона.", "");

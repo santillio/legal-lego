@@ -205,3 +205,67 @@ export function inWords(n) {
   return String(n);
 }
 export const num = (n) => `${n} (${inWords(n)})`;
+
+/** Слова без пунктуации, регистра, ё и кавычек: для сравнения «по сути». */
+export const looseWords = (s) => norm(s).replace(/[^a-zа-яәғқңөұүһі0-9]+/gi, " ").trim().split(" ").filter(Boolean);
+
+function lev(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+
+/**
+ * Насколько новая цитата отличается от старой:
+ *  - same        — совпадают дословно;
+ *  - editorial   — только пунктуация, пробелы, кавычки, регистр, ё/е или написание слова
+ *                  (1–2 (одна-две) буквы, как «заимодатель» → «займодатель»): смысл не меняется;
+ *  - substantive — другие слова, цифры, добавлен или убран текст: нужна проверка юриста.
+ * notes — что именно поменялось, для отчёта.
+ */
+export function classifyChange(oldQ, newQ) {
+  if (norm(oldQ) === norm(newQ)) return { kind: "same", notes: [] };
+  const A = looseWords(oldQ.replace(/…/g, " ")), B = looseWords(newQ.replace(/…/g, " "));
+  const n = A.length, m = B.length;
+  const dp = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const hunks = [];
+  let i = 0, j = 0, cur = null;
+  const flush = () => { if (cur) hunks.push(cur); cur = null; };
+  while (i < n || j < m) {
+    if (i < n && j < m && A[i] === B[j]) { flush(); i++; j++; }
+    else if (j < m && (i >= n || dp[i][j + 1] >= dp[i + 1][j])) { (cur ??= { del: [], add: [] }).add.push(B[j++]); }
+    else { (cur ??= { del: [], add: [] }).del.push(A[i++]); }
+  }
+  flush();
+  const notes = [];
+  for (const h of hunks) {
+    const ok = h.del.length === h.add.length && h.del.every((w, k) => {
+      const v = h.add[k];
+      return !/\d/.test(w + v) && Math.min(w.length, v.length) >= 4 && lev(w, v) <= 2;
+    });
+    if (!ok) return { kind: "substantive", notes: hunks.map((x) => `«${x.del.join(" ") || "—"}» → «${x.add.join(" ") || "—"}»`) };
+    notes.push(...h.del.map((w, k) => `написание: «${w}» → «${h.add[k]}»`));
+  }
+  if (!hunks.length) notes.push("пунктуация");
+  else if (looseWords(oldQ).join(" ") !== looseWords(newQ).join(" ")) {
+    // слова поменялись только написанием; пунктуация могла поменяться тоже
+    if (norm(oldQ).replace(/[^ .,;:()"-]/g, "") !== norm(newQ).replace(/[^ .,;:()"-]/g, "")) notes.push("пунктуация");
+  }
+  return { kind: "editorial", notes: [...new Set(notes)] };
+}
+
+/**
+ * Обрезает найденный фрагмент до того, что цитировалось: лишние предложения в начале и в конце
+ * (почти без общих слов со старой цитатой) отбрасываются.
+ */
+export function trimToQuote(chunk, oldQ) {
+  const q = new Set(looseWords(oldQ));
+  const parts = chunk.split(/(?<=[.;:])\s+/);
+  const share = (s) => { const w = looseWords(s); return w.length ? w.filter((x) => q.has(x)).length / w.length : 0; };
+  let a = 0, b = parts.length - 1;
+  while (a < b && share(parts[a]) < 0.3) a++;
+  while (b > a && share(parts[b]) < 0.3) b--;
+  return parts.slice(a, b + 1).join(" ");
+}
