@@ -5,7 +5,7 @@ import os from "node:os";
 import { createRequire } from "node:module";
 import { build } from "esbuild";
 
-export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 export const P = (...a) => path.join(ROOT, ...a);
 export const readJson = (f, def) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : def);
 export const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(v, null, 1) + "\n"); };

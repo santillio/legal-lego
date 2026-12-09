@@ -131,7 +131,7 @@ export function norm(s) {
 export const hash = (s) => createHash("sha256").update(s).digest("hex").slice(0, 16);
 
 /** Части цитаты между «…»: каждая должна дословно стоять в тексте статьи. */
-export function quoteParts(quote) {
+function quoteParts(quote) {
   return String(quote)
     .split("…")
     .map((p) => norm(p).replace(/^[\s,;:.-]+|[\s,;:.-]+$/g, ""))
@@ -198,7 +198,7 @@ export function findMrp(lines) {
 const ONES = ["ноль", "один", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять", "десять", "одиннадцать", "двенадцать", "тринадцать", "четырнадцать", "пятнадцать", "шестнадцать", "семнадцать", "восемнадцать", "девятнадцать"];
 const TENS = ["", "", "двадцать", "тридцать", "сорок", "пятьдесят", "шестьдесят", "семьдесят", "восемьдесят", "девяносто"];
 const HUND = ["", "сто", "двести", "триста", "четыреста", "пятьсот", "шестьсот", "семьсот", "восемьсот", "девятьсот"];
-export function inWords(n) {
+function inWords(n) {
   if (n < 20) return ONES[n];
   if (n < 100) return [TENS[Math.floor(n / 10)], n % 10 ? ONES[n % 10] : ""].filter(Boolean).join(" ");
   if (n < 1000) return [HUND[Math.floor(n / 100)], n % 100 ? inWords(n % 100) : ""].filter(Boolean).join(" ");
@@ -207,7 +207,7 @@ export function inWords(n) {
 export const num = (n) => `${n} (${inWords(n)})`;
 
 /** Слова без пунктуации, регистра, ё и кавычек: для сравнения «по сути». */
-export const looseWords = (s) => norm(s).replace(/[^a-zа-яәғқңөұүһі0-9]+/gi, " ").trim().split(" ").filter(Boolean);
+const looseWords = (s) => norm(s).replace(/[^a-zа-яәғқңөұүһі0-9]+/gi, " ").trim().split(" ").filter(Boolean);
 
 function lev(a, b) {
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);

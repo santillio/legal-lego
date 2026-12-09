@@ -73,12 +73,10 @@ export function articleKk(ru: string): [string, string] {
   const bap = `${art}-бап`;
   if (!kind && sub) return [`${art}-баптың ${sub}) тармақшасы`, `${art}-бабының ${sub}) тармақшасына`];
   if (!kind) return [bap, `${art}-бабына`];
-  const unit = kind === "п" ? "тармақ" : "бөлік";
   const unitPoss = kind === "п" ? "тармағы" : "бөлігі";
   const unitDat = kind === "п" ? "тармағына" : "бөлігіне";
   const unitGen = kind === "п" ? "тармағының" : "бөлігінің";
   if (sub) return [`${art}-баптың ${part}-${unitGen} ${sub}) тармақшасы`, `${art}-бабы ${part}-${unitGen} ${sub}) тармақшасына`];
-  void unit;
   return [`${art}-баптың ${part}-${unitPoss}`, `${art}-бабының ${part}-${unitDat}`];
 }
 

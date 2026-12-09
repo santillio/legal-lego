@@ -220,7 +220,7 @@ export const normSummary = (n: Norm, lang: Lang = "ru") => (lang === "kk" ? norm
 export const normQuote = (n: Norm, lang: Lang = "ru") => (lang === "kk" ? normKk(n.id as NormId).quote ?? n.quote : n.quote);
 
 /** Цитата не сверена с текстом акта: в документе ставится пометка «проверить». */
-export function needsQuoteCheck(n: Norm, lang: Lang = "ru"): boolean {
+function needsQuoteCheck(n: Norm, lang: Lang = "ru"): boolean {
   if (!n.quote) return false;
   return lang === "kk" ? !n.quoteCheckedKk : !n.quoteChecked;
 }

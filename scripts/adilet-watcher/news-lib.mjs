@@ -51,10 +51,10 @@ export function match(title) {
 }
 
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", laquo: "«", raquo: "»", nbsp: " ", mdash: "—", ndash: "–" };
-export const decode = (s) => String(s).replace(/&(#\d+|#x[\da-f]+|\w+);/gi, (m, e) => (e[0] === "#" ? String.fromCodePoint(e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : +e.slice(1)) : ENT[e.toLowerCase()] ?? m));
+const decode = (s) => String(s).replace(/&(#\d+|#x[\da-f]+|\w+);/gi, (m, e) => (e[0] === "#" ? String.fromCodePoint(e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : +e.slice(1)) : ENT[e.toLowerCase()] ?? m));
 export const clean = (s) => decode(String(s).replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 /** 24/12/2026 или 24.12.2026 → 2026-12-24 */
-export const isoDay = (s) => { const m = String(s || "").match(/(\d{2})[./](\d{2})[./](\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : null; };
+const isoDay = (s) => { const m = String(s || "").match(/(\d{2})[./](\d{2})[./](\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : null; };
 
 /**
  * legalacts.egov.kz/list — проекты НПА на публичном обсуждении (страница на казахском: переключатель языка
