@@ -1,10 +1,8 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { ACTS_KK } from "@/core/kk/norms";
 import { astanaNow, dotDate } from "@/core/feed";
 import { watcherPending } from "@/core/watcher";
-import acts from "../../watcher/acts.json";
 import { AppLink } from "./link";
 import { useLang } from "./lang";
 import { STATUS_URL, WATCHER_OPEN, type Status } from "./Watcher";
@@ -22,7 +20,7 @@ type Block = { h: string; p?: ReactNode[]; ul?: ReactNode[] };
 const RU: Block[] = [
   { h: "Кто это", p: [
     "Adilet Watcher — робот нашего сервиса. Это не искусственный интеллект и не юрист, а программа, которая по расписанию открывает официальную базу законов adilet.zan.kz и сравнивает её с тем, что написано в наших шаблонах.",
-    "Зачем он нужен: законы в Казахстане меняются постоянно, а шаблон, который цитирует старую редакцию статьи, подводит юриста. Человек не может каждый день перечитывать шестьдесят кодексов и законов. Робот может.",
+    "Зачем он нужен: законы в Казахстане меняются постоянно, а шаблон, который цитирует старую редакцию статьи, подводит юриста. Человек не может каждый день перечитывать десятки кодексов и законов. Робот может.",
   ] },
   { h: "Что он делает каждый день", ul: [
     "В 06:00 по Астане берёт действующие редакции всех актов, на которые ссылаются шаблоны, и смотрит, не вышла ли новая.",
@@ -60,7 +58,7 @@ const RU: Block[] = [
 const KK: Block[] = [
   { h: "Бұл кім", p: [
     "Adilet Watcher — біздің сервистің роботы. Бұл жасанды интеллект те, заңгер де емес, кесте бойынша adilet.zan.kz ресми заңдар базасын ашып, оны біздің үлгілерде жазылғанмен салыстыратын бағдарлама.",
-    "Не үшін керек: Қазақстанда заңдар үнемі өзгереді, ал баптың ескі редакциясын келтіретін үлгі заңгерді қиын жағдайға қалдырады. Адам күн сайын алпыс кодекс пен заңды қайта оқи алмайды. Робот оқи алады.",
+    "Не үшін керек: Қазақстанда заңдар үнемі өзгереді, ал баптың ескі редакциясын келтіретін үлгі заңгерді қиын жағдайға қалдырады. Адам күн сайын ондаған кодекс пен заңды қайта оқи алмайды. Робот оқи алады.",
   ] },
   { h: "Күн сайын не істейді", ul: [
     "Астана уақытымен 06:00-де үлгілер сілтеме жасайтын барлық актілердің қолданыстағы редакцияларын алып, жаңасы шыққан-шықпағанын қарайды.",
@@ -99,15 +97,12 @@ export function WatcherAbout() {
   const { lang, t } = useLang();
   const [s, setS] = useState<Status | null>(null);
   const [offline, setOffline] = useState(false);
-  const [showActs, setShowActs] = useState(false);
   useEffect(() => {
     fetch(STATUS_URL, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject())).then(setS).catch(() => setOffline(true));
   }, []);
-  const list = (acts as { acts: { key: string; ngr: string; normActs: string[]; title?: string }[] }).acts;
   const pending = watcherPending(lang).length;
   const checked = s?.updatedAt ? astanaNow(s.updatedAt) : null;
   const blocks = lang === "kk" ? KK : RU;
-  const actName = (a: (typeof list)[number]) => (lang === "kk" && a.normActs[0] ? ACTS_KK[a.normActs[0]]?.[0] : undefined) ?? a.normActs[0] ?? a.title ?? a.ngr;
 
   return (
     <main className="wrap page legal-page">
@@ -122,7 +117,6 @@ export function WatcherAbout() {
 
         <dl className="aw-now" aria-label={t("Сейчас")}>
           <div><dt>{t("Последняя сверка")}</dt><dd>{checked ? t("{d} в {time} по Астане", { d: dotDate(checked.day), time: checked.time }) : offline ? t("нет связи с роботом") : "…"}</dd></div>
-          <div><dt>{t("Актов под наблюдением")}</dt><dd>{s?.acts ?? list.length}</dd></div>
           <div><dt>{t("Ждут проверки юриста")}</dt><dd>{pending ? <button type="button" className="nf-linkish nf-red" onClick={() => dispatchEvent(new Event(WATCHER_OPEN))}>{pending}</button> : 0}</dd></div>
         </dl>
 
@@ -134,15 +128,6 @@ export function WatcherAbout() {
           </section>
         ))}
 
-        <h2>{t("Какие акты он проверяет")}</h2>
-        <button type="button" className="nf-linkish" aria-expanded={showActs} onClick={() => setShowActs(!showActs)}>
-          {showActs ? t("Свернуть") : t("Показать все акты: {n}", { n: list.length })}
-        </button>
-        {showActs && (
-          <ol className="aw-acts">
-            {list.map((a) => <li key={a.key}><a href={`https://adilet.zan.kz/${lang === "kk" ? "kaz" : "rus"}/docs/${a.ngr}`} {...ext}>{actName(a)}</a></li>)}
-          </ol>
-        )}
       </article>
     </main>
   );

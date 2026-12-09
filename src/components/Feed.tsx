@@ -5,7 +5,6 @@ import { CHECKED_AT, catalogFor } from "@/core/catalog";
 import { FEED_URL, LABEL, RUBRICS, astanaNow, bundledFeed, dayParts, dotDate, mergeFeeds, titleOf, type Feed as FeedData, type FeedItem } from "@/core/feed";
 import { NORMS, type Norm, type NormId } from "@/core/norms";
 import { watcherPending, wordDiff, type Part } from "@/core/watcher";
-import acts from "../../watcher/acts.json";
 import { AppLink, useGo } from "./link";
 import { useLang } from "./lang";
 import { STATUS_URL, WATCHER_OPEN, type Status } from "./Watcher";
@@ -258,7 +257,6 @@ export function Feed() {
               <span className="nf-stamp-eye" aria-hidden="true">AW</span>
               <div>
                 <p>{checked ? (checked.day === now?.day ? t("Сверка сегодня в {time} по Астане.", { time: checked.time }) : t("Сверка {d} в {time} по Астане.", { d: dotDate(checked.day), time: checked.time })) : t("Последняя ручная сверка {d}.", { d: CHECKED_AT })}</p>
-                <p>{t("Актов под наблюдением: {a}.", { a: status?.acts ?? acts.acts.length })}</p>
                 {pending > 0 && <p><button type="button" className="nf-linkish nf-red" onClick={() => dispatchEvent(new Event(WATCHER_OPEN))}>{t("Ждут проверки юриста: {n}", { n: pending })}</button></p>}
               </div>
             </div>

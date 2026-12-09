@@ -87,7 +87,6 @@ export function Watcher() {
           {s ? (
             <dl className="watcher-facts">
               <div><dt>{t("Последняя сверка")}</dt><dd>{ru(s.checkedAt)}</dd></div>
-              <div><dt>{t("Под наблюдением")}</dt><dd>{n(s.acts, ["акт", "акта", "актов"], "акт")}</dd></div>
               {pending > 0 && (
                 <div className="watcher-pending">
                   <dt>

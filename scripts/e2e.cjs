@@ -2,7 +2,7 @@
  * Проверка в настоящем браузере (Chromium через Playwright) по собранному офлайн-файлу dist/legal-lego.html.
  * Запуск: npm run build:offline && npm run e2e
  *
- * Страница «Об Adilet Watcher»: ссылки, цифры, список актов.
+ * Страница «Об Adilet Watcher»: ссылки и текст.
  * Главная (лента новостей): записи, вкладки, фильтр, ссылки на шаблоны, поиск → каталог, переход к отрасли.
  * Для каждого документа, на русском и казахском, для каждого вида документа:
  *  - страница открывается без ошибок в консоли;
@@ -97,9 +97,6 @@ const SHOTS = new Set(["claims-02", "complaints-07", "applications-11", "contrac
     if (!(await page.locator(".site-foot a[href='#/watcher']").count())) problems.push(`${lang}: в подвале нет ссылки на страницу робота`);
     const awText = await page.locator("main").innerText();
     if (/undefined|NaN|\{\w+\}/.test(awText) || (await page.locator(".aw-about h2").count()) < 6) problems.push(`${lang} страница робота: текст не собрался`);
-    await page.locator(".aw-about button[aria-expanded]").click();
-    const actsN = await page.locator(".aw-acts li").count();
-    if (actsN < 50) problems.push(`${lang} страница робота: в списке актов ${actsN}`);
     await page.screenshot({ path: path.join(outDir, `${lang}-watcher.png`), fullPage: true });
 
     for (const id of IDS) {
