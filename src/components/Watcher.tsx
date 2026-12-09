@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CHECKED_AT, catT, getDoc } from "@/core/catalog";
-import { watcherPending, wordDiff, type Part } from "@/core/watcher";
+import { quotesTotal, watcherPending, wordDiff, type Part } from "@/core/watcher";
 import { AppLink } from "./link";
 import { countWords } from "@/core/numbers";
 import { useLang } from "./lang";
@@ -63,7 +63,9 @@ export function Watcher() {
   const n = (x: number, forms: readonly [string, string, string], kk: string) => (lang === "kk" ? countWords(x, kk, false, "kk") : countWords(x, forms));
   // Нормы с правкой робота в самом сайте; если правка ещё в pull request, их видно только по счётчику робота.
   const list = watcherPending(lang);
-  const pending = Math.max(list.length, s?.flagged ?? 0);
+  // Счётчик робота нужен, только пока его правка лежит в pull request и на сайт не попала.
+  const pending = list.length || (s?.flagged ?? 0);
+  const quotes = quotesTotal();
 
   return (
     <aside className={`watcher${open ? " is-open" : ""}`} aria-label="Adilet Watcher">
@@ -78,7 +80,7 @@ export function Watcher() {
             <dl className="watcher-facts">
               <div><dt>{t("Последняя сверка")}</dt><dd>{ru(s.checkedAt)}</dd></div>
               <div><dt>{t("Под наблюдением")}</dt><dd>{n(s.acts, ["акт", "акта", "актов"], "акт")}</dd></div>
-              <div><dt>{t("Цитаты совпадают дословно")}</dt><dd>{t("{a} из {b}", { a: s.quotesOk, b: s.quotes })}</dd></div>
+              <div><dt>{t("Цитаты совпадают дословно")}</dt><dd>{t("{a} из {b}", { a: Math.max(0, quotes - pending), b: quotes })}</dd></div>
               {pending > 0 && (
                 <div className="watcher-pending">
                   <dt>

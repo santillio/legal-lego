@@ -28,7 +28,7 @@ export async function loadProject() {
 const NORMS_TS = () => P("src/core/norms.ts");
 
 /** Правка строки нормы в norms.ts: новая цитата, новый номер статьи, пометка «проверить». */
-export function editNorm(id, { quote, oldQuote, oldArticle, newArticle, reason, was }) {
+export function editNorm(id, { quote, oldQuote, oldArticle, newArticle, reason, was, editorial }) {
   const file = NORMS_TS();
   const lines = fs.readFileSync(file, "utf8").split("\n");
   const i = lines.findIndex((l) => l.startsWith(`  ${id}: `));
@@ -40,6 +40,15 @@ export function editNorm(id, { quote, oldQuote, oldArticle, newArticle, reason, 
     l = l.replace(from, () => JSON.stringify(quote));
   }
   if (newArticle && oldArticle && newArticle !== oldArticle) l = l.split(`ст. ${oldArticle}`).join(`ст. ${newArticle}`);
+  if (editorial) {
+    // Редакционная правка (пунктуация, написание): цитата заменяется официальным текстом, пометки «проверить» нет.
+    const note = JSON.stringify(`Текст сверен с adilet.zan.kz; ${reason}`);
+    if (/^ {2}\w+: gk\(/.test(l)) l = l.includes(", { ") ? l.replace(/source: "[^"]*"/, () => `source: ${note}`) : l.replace(/\),$/, `, { source: ${note} }),`);
+    else l = /a\("\w+", \{ source: /.test(l) ? l.replace(/source: "[^"]*"/, () => `source: ${note}`) : l.replace(/a\("(\w+)", \{ /, (m) => `${m}source: ${note}, `);
+    lines[i] = l;
+    fs.writeFileSync(file, lines.join("\n"));
+    return;
+  }
   const src = JSON.stringify(`Adilet Watcher: ${reason}`);
   if (/^ {2}\w+: gk\(/.test(l)) {
     if (l.includes(", { quoteChecked: false")) l = l.replace(/source: "[^"]*"/, () => `source: ${src}`);
