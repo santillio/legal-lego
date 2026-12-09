@@ -372,12 +372,17 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   .band-compact .wrap { grid-template-columns: minmax(0, 1fr); }
   .band-compact .band-note { grid-column: 1; }
 }
+/* Печать: только лист. Поля страницы 0 — браузер не выводит колонтитулы (дату, вкладку, адрес);
+   поля задаёт сам лист и повторяет их на каждой странице (box-decoration-break: clone). */
+@page { margin: 0; size: A4; }
 @media print {
-  .site-head, .site-foot, .notice, .disclaimer-note, .form, .notes, .crumbs, .doc-head, .facts-box, .pager, .skip { display: none !important; }
+  .site-head, .site-foot, .notice, .disclaimer-note, .form, .notes, .crumbs, .doc-head, .doc-guides, .facts-box, .pager, .skip { display: none !important; }
+  html, body, main, .page, .wrap, .builder, .side, .doc-page { margin: 0 !important; padding: 0 !important; max-width: none !important; width: auto !important; }
+  .sheet { padding: 20mm 15mm 20mm 30mm !important; max-width: none !important; border-radius: 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   body { background: #fff; color: #000; }
   .builder { display: block; }
   .side { background: none; padding: 0; }
-  .sheet { box-shadow: none; padding: 0; color: #000; background: #fff; }
+  .sheet { box-shadow: none; color: #000; background: #fff; }
   .blank, .sheet .blank { background: none; color: #000; }
   .sheet.editable .fld { box-shadow: none; background: none; }
 }

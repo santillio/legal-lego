@@ -6,7 +6,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "Legal Lego — юридические документы по праву РК", template: "%s — Legal Lego" },
-  description: "136 юридических документов по праву Республики Казахстан: адресат, нормы, реквизиты, сроки и конструкторы с выгрузкой .docx.",
+  description: "137 юридических документов по праву Республики Казахстан: адресат, нормы, реквизиты, сроки и конструкторы с выгрузкой .docx.",
 };
 
 export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#111317" }] };
