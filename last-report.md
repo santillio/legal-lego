@@ -1,4 +1,4 @@
-# Adilet Watcher: базовая сверка с adilet.zan.kz, 08.12.2026
+# Adilet Watcher: базовая сверка с adilet.zan.kz, 09.12.2026
 
 Проверено актов: 60 (шестьдесят) из 60 (шестьдесят). Цитат в шаблонах: 73 (семьдесят три), дословно совпадают с действующей редакцией: 69 (шестьдесят девять).
 
@@ -137,10 +137,4 @@
 ---
 Автотесты на этой правке: прошли.
 
-Запуск робота: https://github.com/santillio/legal-lego/actions/runs/48072351613
-
-
----
-**Откройте pull request одной кнопкой:** https://github.com/santillio/legal-lego/compare/claude/project-thread-jx3c59...adilet-watcher/update?expand=1
-
-Робот не смог открыть его сам: в настройках репозитория выключено «Allow GitHub Actions to create and approve pull requests» (Settings → Actions → General).
+Запуск робота: https://github.com/santillio/legal-lego/actions/runs/48224280072
