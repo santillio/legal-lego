@@ -11,6 +11,10 @@ on:
   schedule:
     - cron: "0 1 * * *"     # сверка, 06:00 по Кызылорде
     - cron: "30 */4 * * *"  # сбор новых актов
+  # ВРЕМЕННО: проверка, что робот открывает PR (убрать)
+  push:
+    branches: [claude/project-thread-jx3c59]
+    paths: [".github/workflows/adilet-watcher.yml"]
   workflow_dispatch:
     inputs:
       task:
@@ -58,6 +62,7 @@ jobs:
               T=check; [ "$(date -u +%u)" = "1" ] && T=check+weekly
             else T=collect; fi
           fi
+          [ "${{ github.event_name }}" = "push" ] && T=check
           [ -z "$T" ] && T=all
           echo "task=$T" >> "$GITHUB_OUTPUT"
           echo "Задача: $T"
