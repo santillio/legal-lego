@@ -214,8 +214,8 @@ export function Feed() {
               {updated && <span>{updated.day === now?.day ? t("Лента обновлена в {time} по Астане", { time: updated.time }) : t("Лента обновлена {d} в {time} по Астане", { d: dotDate(updated.day), time: updated.time })}</span>}
               <span>{t("Источники: adilet, legalacts, Курултай, zakon.kz")}</span>
             </div>
-            <h1>{t("Что меняется в праве Казахстана")}</h1>
-            <p className="nf-lead">{t("Поправки, проекты и законопроекты по дням. Отмечаем, что касается наших шаблонов, и сами правим тексты норм после проверки юристом.")}</p>
+            <h1>{t("Сводка Adilet Watcher")}</h1>
+            <p className="nf-lead">{t("Что меняется в праве Казахстана: поправки, проекты и законопроекты по дням. Отмечаем, что касается наших шаблонов, и сами правим тексты норм после проверки юристом.")} <AppLink to="/watcher">{t("Кто такой Adilet Watcher")}</AppLink></p>
           </div>
           <form className="nf-find" role="search" onSubmit={search}>
             <label htmlFor="nf-q">{t("Нужен документ?")}</label>
@@ -255,7 +255,7 @@ export function Feed() {
 
         <aside className="nf-rail" aria-label={t("Колонка ленты")}>
           <section>
-            <h4>Adilet Watcher</h4>
+            <h4><AppLink to="/watcher">Adilet Watcher</AppLink></h4>
             <div className="nf-stamp">
               <span className="nf-stamp-eye" aria-hidden="true">AW</span>
               <div>

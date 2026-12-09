@@ -57,6 +57,7 @@ export function Shell({ active, children }: { active?: "news" | "docs" | "guides
           <FooterContacts />
           <nav className="foot-links" aria-label={t("Правовая информация")}>
             {LEGAL_PAGES.map((p) => <AppLink key={p.id} to={`/legal/${p.id}`}>{lang === "kk" ? p.titleKk : p.title}</AppLink>)}
+            <AppLink to="/watcher">{t("Об Adilet Watcher")}</AppLink>
             <span>© {new Date().getFullYear()} Legal Lego</span>
           </nav>
         </div>

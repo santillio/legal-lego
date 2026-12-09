@@ -2,6 +2,7 @@
  * Проверка в настоящем браузере (Chromium через Playwright) по собранному офлайн-файлу dist/legal-lego.html.
  * Запуск: npm run build:offline && npm run e2e
  *
+ * Страница «Об Adilet Watcher»: ссылки, цифры, список актов.
  * Главная (лента новостей): записи, вкладки, фильтр, ссылки на шаблоны, поиск → каталог, переход к отрасли.
  * Для каждого документа, на русском и казахском, для каждого вида документа:
  *  - страница открывается без ошибок в консоли;
@@ -86,6 +87,20 @@ const SHOTS = new Set(["claims-02", "complaints-07", "applications-11", "contrac
     await page.waitForTimeout(300);
     const top = await page.locator("#branch-labor").evaluate((e) => e.getBoundingClientRect().top).catch(() => null);
     if (top === null || top < -5 || top > 300) problems.push(`${lang} каталог: ссылка на отрасль не прокрутила к разделу (top=${top})`);
+
+    // «Об Adilet Watcher»: ссылки из шапки ленты и из подвала, цифры, список актов.
+    await page.goto(`${file}#/`);
+    await page.reload();
+    await page.locator(".nf-lead a").click();
+    await page.waitForTimeout(200);
+    if (!page.url().endsWith("#/watcher")) problems.push(`${lang} главная: ссылка «Кто такой Adilet Watcher» не открыла страницу робота`);
+    if (!(await page.locator(".site-foot a[href='#/watcher']").count())) problems.push(`${lang}: в подвале нет ссылки на страницу робота`);
+    const awText = await page.locator("main").innerText();
+    if (/undefined|NaN|\{\w+\}/.test(awText) || (await page.locator(".aw-about h2").count()) < 6) problems.push(`${lang} страница робота: текст не собрался`);
+    await page.locator(".aw-about button[aria-expanded]").click();
+    const actsN = await page.locator(".aw-acts li").count();
+    if (actsN < 50) problems.push(`${lang} страница робота: в списке актов ${actsN}`);
+    await page.screenshot({ path: path.join(outDir, `${lang}-watcher.png`), fullPage: true });
 
     for (const id of IDS) {
       await page.goto(`${file}#/d/${id}`);

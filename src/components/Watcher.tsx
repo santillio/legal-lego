@@ -144,6 +144,7 @@ export function Watcher() {
             </>
           )}
           {s && s.events.length === 0 && <p className="watcher-sub muted">{t("Новых поправок к актам шаблонов пока нет.")}</p>}
+          <AppLink to="/watcher" className="watcher-link">{t("Об Adilet Watcher")}</AppLink>
           <a className="watcher-link" href={REPORT_URL} target="_blank" rel="noopener noreferrer">{t("Отчёт последней сверки")}</a>
         </div>
       )}
