@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { CHECKED_AT, ACTS, splitChecks } from "@/core/catalog";
-import { LEGAL_PAGES } from "@/core/legal";
+import { isLegalDraft, LEGAL_PAGES } from "@/core/legal";
 import { useLang } from "./lang";
 import { FirstVisitNotice } from "./Legal";
 import { FooterContacts } from "./Contacts";
@@ -53,7 +53,7 @@ export function Shell({ active, children }: { active?: "news" | "docs" | "guides
             </span>
           </AppLink>
           <nav className="main-nav" aria-label={t("Разделы")}>
-            <AppLink to="/" current={active === "news"}>{t("Новости")}</AppLink>
+            <AppLink to="/" current={active === "news"}>{t("Главная")}</AppLink>
             <AppLink to="/documents" current={active === "docs"}>{t("Документы")}</AppLink>
             <AppLink to="/guides" current={active === "guides"}>{t("Гайды")} <span className="count">{GUIDES.length}</span></AppLink>
             <AppLink to="/laws" current={active === "laws"}>{t("Нормативная база")} <span className="count">{ACTS.length}</span></AppLink>
@@ -73,7 +73,7 @@ export function Shell({ active, children }: { active?: "news" | "docs" | "guides
           <OfflineLink />
           <FooterContacts />
           <nav className="foot-links" aria-label={t("Правовая информация")}>
-            {LEGAL_PAGES.map((p) => <AppLink key={p.id} to={`/legal/${p.id}`}>{lang === "kk" ? p.titleKk : p.title}</AppLink>)}
+            {LEGAL_PAGES.map((p) => <AppLink key={p.id} to={`/legal/${p.id}`}>{lang === "kk" ? p.titleKk : p.title}{isLegalDraft(p.id) ? ` (${t("проект")})` : ""}</AppLink>)}
             <AppLink to="/watcher">{t("Об Adilet Watcher")}</AppLink>
             <span>© {new Date().getFullYear()} Legal Lego</span>
           </nav>

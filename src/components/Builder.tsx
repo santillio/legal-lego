@@ -20,7 +20,8 @@ function fileName(title: string, date?: string): string {
   return `${base}${date ? `_${date}` : ""}.docx`;
 }
 
-export function Builder({ templateId }: { templateId: string }) {
+/** onCheck — сколько норм собранного документа требуют проверки (для бейджа в шапке страницы). */
+export function Builder({ templateId, onCheck }: { templateId: string; onCheck?: (n: number) => void }) {
   const { lang, t: ui } = useLang();
   // Язык документа: по умолчанию — язык интерфейса, можно переключить отдельно. Черновик общий для обоих языков.
   const [docLang, setDocLang] = useState<Lang>(lang);
@@ -71,6 +72,7 @@ export function Builder({ templateId }: { templateId: string }) {
   const blocked = hasBlanks(doc) || warnings.some((w) => w.level === "error");
   const isUnverified = (n: Norm) => needsCheck(n, doc.lang);
   const unverified = doc.norms.filter((n) => isUnverified(NORMS[n])).length;
+  useEffect(() => { onCheck?.(unverified); }, [onCheck, unverified]);
 
   // Во встроенном просмотре (iframe мессенджера, почты, чата) браузер обычно запрещает скачивание.
   const [framed, setFramed] = useState(false);

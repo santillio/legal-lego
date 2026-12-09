@@ -133,6 +133,9 @@ function DayItems({ list, today }: { list: FeedItem[]; today: string }) {
   );
 }
 
+/** Популярные документы на первом экране главной. */
+const POPULAR = ["claims-01", "claims-06", "civil-01", "contracts-04", "contracts-08", "poa-01", "applications-11", "complaints-03", "claims-07", "corporate-02"];
+
 export function Feed() {
   const { lang, t } = useLang();
   const go = useGo();
@@ -203,6 +206,28 @@ export function Feed() {
 
   return (
     <main className="page nf">
+      {/* Первый экран — документы (ревью v2, PROD-1); сводка Adilet Watcher — вторым экраном. */}
+      <section className="home-docs" aria-labelledby="home-docs-h">
+        <div className="wrap">
+          <h1 id="home-docs-h">{t("Документы по праву Казахстана")}</h1>
+          <p className="nf-lead">{t("Претензии, иски, жалобы, договоры и доверенности по шаблонам: заполните анкету, проверьте места с пометкой «проверить» и скачайте документ.")}</p>
+          <form className="nf-find home-find" role="search" onSubmit={search}>
+            <label htmlFor="nf-q">{t("Найти документ")}</label>
+            <div className="nf-find-row">
+              <input id="nf-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Например: претензия, доверенность, иск")} />
+              <button type="submit">{t("Найти")}</button>
+            </div>
+          </form>
+          <h2 className="home-pop-h">{t("Часто нужны")}</h2>
+          <ul className="home-pop">
+            {POPULAR.map((id) => cat.DOCS.find((d) => d.id === id)).filter((d): d is NonNullable<typeof d> => !!d).map((d) => (
+              <li key={d.id}><AppLink to={`/d/${d.id}`}>{d.title}</AppLink></li>
+            ))}
+          </ul>
+          <p className="nf-hint"><AppLink to="/documents">{t("Весь каталог: по отраслям права и видам документов")} →</AppLink></p>
+        </div>
+      </section>
+
       <div className="nf-head">
         <div className="wrap">
           <div>
@@ -211,17 +236,9 @@ export function Feed() {
               {updated && <span>{updated.day === now?.day ? t("Лента обновлена в {time} по Астане", { time: updated.time }) : t("Лента обновлена {d} в {time} по Астане", { d: dotDate(updated.day), time: updated.time })}</span>}
               <span>{t("Источники: adilet, legalacts, Курултай, zakon.kz")}</span>
             </div>
-            <h1>{t("Сводка Adilet Watcher")}</h1>
+            <h2 className="nf-title">{t("Сводка Adilet Watcher")}</h2>
             <p className="nf-lead">{t("Что меняется в праве Казахстана: поправки, проекты и законопроекты по дням. Отмечаем, что касается наших шаблонов, и сами правим тексты норм после проверки юристом.")} <AppLink to="/watcher">{t("Кто такой Adilet Watcher")}</AppLink></p>
           </div>
-          <form className="nf-find" role="search" onSubmit={search}>
-            <label htmlFor="nf-q">{t("Нужен документ?")}</label>
-            <div className="nf-find-row">
-              <input id="nf-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Например: претензия, доверенность, иск")} />
-              <button type="submit">{t("Найти")}</button>
-            </div>
-            <p className="nf-hint">{t("Или откройте")} <AppLink to="/documents">{t("каталог документов по отраслям и видам")}</AppLink></p>
-          </form>
         </div>
       </div>
 

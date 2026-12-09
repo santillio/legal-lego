@@ -5,10 +5,10 @@
  * Пользователь всегда может поправить место в документе вручную (правка «только здесь»).
  */
 
-export type Case = "gen" | "dat" | "ins";
+export type Case = "gen" | "dat" | "ins" | "acc";
 export type Gender = "m" | "f";
 
-const CASES: Case[] = ["gen", "dat", "ins"];
+const CASES: Case[] = ["gen", "dat", "ins", "acc"];
 export const isCase = (s: string | undefined): s is Case => !!s && (CASES as string[]).includes(s);
 
 /** Признаки организации или ИП: такое имя не склоняем. */
@@ -43,8 +43,8 @@ export function looksLikePerson(name: string): boolean {
   return words.every((w) => /^[A-ZА-ЯЁӘҒҚҢӨҰҮҺІ][a-zа-яёәғқңөұүһі'-]*\.?([A-ZА-ЯЁӘҒҚҢӨҰҮҺІ]\.)*$/u.test(w));
 }
 
-const END: Record<Case, number> = { gen: 0, dat: 1, ins: 2 };
-const pick = (c: Case, forms: [string, string, string]) => forms[END[c]];
+const END: Record<Exclude<Case, "acc">, number> = { gen: 0, dat: 1, ins: 2 };
+const pick = (c: Exclude<Case, "acc">, forms: [string, string, string]) => forms[END[c]];
 /** После г, к, х, ж, ш, ч, щ пишется «и», а не «ы». */
 const yi = (stem: string) => (/[гкхжшчщ]$/i.test(stem) ? "и" : "ы");
 /** После ж, ш, ч, щ, ц безударное окончание творительного — «ей». */
@@ -56,6 +56,13 @@ function keepCase(word: string, out: string) {
 }
 
 function surname(w: string, g: Gender, c: Case): string {
+  if (c === "acc") {
+    // Винительный: у мужчин совпадает с родительным (одушевлённые), у женщин — «Ахметову», «Жуковскую».
+    if (g === "m") return surname(w, g, "gen");
+    if (/(ова|ева|ёва|ина|ына)$/i.test(w)) return w.slice(0, -1) + "у";
+    if (/(ская|цкая)$/i.test(w)) return w.slice(0, -2) + "ую";
+    return w;
+  }
   if (g === "m") {
     if (/(ов|ев|ёв|ин|ын)$/i.test(w)) return w + pick(c, ["а", "у", "ым"]);
     if (/(ский|цкий)$/i.test(w)) return w.slice(0, -2) + pick(c, ["ого", "ому", "им"]);
@@ -71,6 +78,11 @@ function surname(w: string, g: Gender, c: Case): string {
 
 function firstName(w: string, g: Gender, c: Case): string {
   if (/[еёиоуыэю]$/i.test(w)) return w; // Али, Мади, Маргулан? (на согласный — ниже)
+  if (c === "acc") {
+    if (/я$/i.test(w)) return w.slice(0, -1) + "ю"; // Мария → Марию, Илья → Илью
+    if (/а$/i.test(w)) return w.slice(0, -1) + "у"; // Динара → Динару
+    return g === "m" ? firstName(w, g, "gen") : w; // Ерлан → Ерлана; Айгерим — без изменений
+  }
   if (/ия$/i.test(w)) return w.slice(0, -1) + pick(c, ["и", "и", "ей"]);
   if (/я$/i.test(w)) return w.slice(0, -1) + pick(c, ["и", "е", "ей"]);
   if (/а$/i.test(w)) {
@@ -83,6 +95,7 @@ function firstName(w: string, g: Gender, c: Case): string {
 }
 
 function patronymic(w: string, g: Gender, c: Case): string {
+  if (c === "acc") return g === "m" ? patronymic(w, g, "gen") : /(вна|чна|шна)$/i.test(w) ? w.slice(0, -1) + "у" : w;
   if (g === "m" && /(вич|ич)$/i.test(w)) return w + pick(c, ["а", "у", "ем"]);
   if (g === "f" && /(вна|чна|шна)$/i.test(w)) return w.slice(0, -1) + pick(c, ["ы", "е", "ой"]);
   return w; // Аңсарұлы, Маратқызы — не склоняются
@@ -93,6 +106,12 @@ function patronymic(w: string, g: Gender, c: Case): string {
  * Не человек или пол не определить — возвращает как есть.
  */
 export function declineName(name: string, c: Case, iin?: string): string {
+  // «Ахметов Алихан Ерланович, 12.04.2017 г. р.» — склоняем ФИО до запятой, остальное оставляем.
+  const comma = name.indexOf(",");
+  if (comma > 0) {
+    const head = declineName(name.slice(0, comma), c, iin);
+    return head === name.slice(0, comma) ? name : head + name.slice(comma);
+  }
   const s = name.trim();
   if (!looksLikePerson(s)) return name;
   const g = guessGender(s, iin);
@@ -105,4 +124,33 @@ export function declineName(name: string, c: Case, iin?: string): string {
       return keepCase(w, out);
     })
     .join(" ");
+}
+
+/** Организации по первому слову: «ТОО … именуемое», «компания … именуемая», «банк … именуемый». */
+const ORG_N = /^(ТОО|АО|ОО|ГУ|РГП|РГКП|ГКП|КГП|ЧУ|ОЮЛ|ПТ|КТ|ЖШС|АҚ|товарищество|общество|учреждение|предприятие|объединение)(?=[\s«"“,]|$)/i;
+const ORG_F = /^(компания|корпорация|организация|ассоциация|комиссия|палата|коллегия|школа|больница)(?=[\s«"“,]|$)/i;
+const ORG_M = /^(ПК|кооператив|банк|фонд|комитет|департамент|акимат|союз|центр|филиал|суд|орган)(?=[\s«"“,]|$)/i;
+
+/** Сторона — организация (ТОО, АО, ГУ, «…» в кавычках), а не человек или ИП. */
+export function isOrgName(name: string): boolean {
+  const s = name.split(",")[0].trim();
+  if (!s || /^(ИП|индивидуальный предприниматель)\s/i.test(s)) return false;
+  return ORG.test(s) || ORG_N.test(s) || ORG_F.test(s) || ORG_M.test(s);
+}
+
+/**
+ * Род стороны для согласования («приобрёл/приобрела», «именуемый/именуемая/именуемое»):
+ * m, f — человек; n — организация среднего рода (ТОО, АО); null — не определить.
+ * ИП — по ФИО предпринимателя, если пол виден, иначе мужской («индивидуальный предприниматель»).
+ */
+export function partyGender(name: string, iin?: string): Gender | "n" | null {
+  const s = name.split(",")[0].trim().replace(/^[«"“]/, "");
+  if (!s) return null;
+  const ip = s.match(/^(ИП|индивидуальный предприниматель)\s+(.+)$/i);
+  if (ip) return guessGender(ip[2].replace(/[«»"“”]/g, ""), iin) ?? "m";
+  if (ORG_N.test(s)) return "n";
+  if (ORG_F.test(s)) return "f";
+  if (ORG_M.test(s)) return "m";
+  if (ORG.test(s)) return null;
+  return looksLikePerson(s) ? guessGender(s, iin) : null;
 }

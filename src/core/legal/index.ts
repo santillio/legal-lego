@@ -17,6 +17,12 @@ export const LEGAL_PAGES: LegalPage[] = [
 
 export const getLegal = (id: string) => LEGAL_PAGES.find((p) => p.id === id);
 
+/** Реквизиты владельца, без которых документ не действует: пока хоть один в тексте — страница помечается «Проект». */
+const OWNER_GAPS = /\[(Наименование\/ФИО владельца|БИН\/ИИН|Юридический адрес|Почтовый адрес|Телефон|e-mail для обращений|Дата редакции|ФИО ответственного за обработку ПД|Город|Иесінің атауы\/ТАӘ|БСН\/ЖСН|Заңды мекенжайы|Пошталық мекенжай|өтініштерге арналған e-mail|Редакция күні|ДД өңдеуге жауапты тұлғаның ТАӘ|Қала)\]/;
+
+/** Документ ещё проект: владелец не заполнил реквизиты (PRIV-1 ревью v2). Заполнил — пометка уходит сама. */
+export const isLegalDraft = (id: string) => OWNER_GAPS.test(LEGAL_TEXTS[id].ru) || OWNER_GAPS.test(LEGAL_TEXTS[id].kk);
+
 export type LegalBlock =
   | { kind: "h"; text: string }
   | { kind: "p"; text: string }
