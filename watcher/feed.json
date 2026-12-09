@@ -211,18 +211,14 @@
    "docs": []
   },
   {
-   "id": "watch:2026-12-09:gkG:fix",
-   "kind": "fix",
+   "id": "watch:2026-12-09:gkG:check",
+   "kind": "check",
    "date": "2026-12-09",
    "time": "06:00",
    "act": "gkG",
    "norms": [
     "gk299",
     "gk370"
-   ],
-   "notes": [
-    "пунктуация",
-    "написание слова"
    ],
    "url": "https://adilet.zan.kz/rus/docs/K940001000_",
    "src": "watcher",
@@ -236,16 +232,13 @@
    ]
   },
   {
-   "id": "watch:2026-12-09:gkS:fix",
-   "kind": "fix",
+   "id": "watch:2026-12-09:gkS:check",
+   "kind": "check",
    "date": "2026-12-09",
    "time": "06:00",
    "act": "gkS",
    "norms": [
     "gk715"
-   ],
-   "notes": [
-    "написание слова «заимодатель» → «займодатель»"
    ],
    "url": "https://adilet.zan.kz/rus/docs/K990000409_",
    "src": "watcher",

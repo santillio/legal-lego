@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { CHECKED_AT, catalogFor } from "@/core/catalog";
 import { FEED_URL, LABEL, RUBRICS, astanaNow, bundledFeed, dayParts, dotDate, mergeFeeds, titleOf, type Feed as FeedData, type FeedItem } from "@/core/feed";
 import { NORMS, type Norm, type NormId } from "@/core/norms";
-import { quotesTotal, watcherPending, wordDiff, type Part } from "@/core/watcher";
+import { watcherPending, wordDiff, type Part } from "@/core/watcher";
 import acts from "../../watcher/acts.json";
 import { AppLink, useGo } from "./link";
 import { useLang } from "./lang";
@@ -81,8 +81,7 @@ function Item({ x, today }: { x: FeedItem; today: string }) {
   const fresh = /рассмотрени|қарал/i.test(x.status || "");
 
   let note: string | undefined;
-  if (x.kind === "check") note = stillFlagged ? t("Adilet Watcher нашёл новую редакцию. Цитату в шаблонах пометил «проверить»: юрист сверит и подтвердит.") : t("Adilet Watcher нашёл новую редакцию, юрист её проверил: пометка в шаблонах снята.");
-  else if (x.kind === "fix") note = t("Изменились только знаки препинания или написание слов, смысл тот же. Цитаты в шаблонах поправлены без пометки «проверить».");
+  if (x.kind === "check") note = stillFlagged ? t("Норма изменилась и ждёт проверки юриста. В шаблонах она помечена «проверить».") : t("Норма изменилась, юрист проверил новую редакцию: шаблоны обновлены.");
   else if (x.kind === "revision") note = t("Вышла новая редакция акта, на который ссылаются шаблоны. Робот сверит цитаты при утренней проверке.");
   else if (x.kind === "lost") note = t("Акт утратил силу или не действует. Нормы этого акта в шаблонах помечены «проверить».");
   else if (x.kind === "draft" && x.until) note = x.until >= today ? t("Проект на публичном обсуждении: замечания принимают на портале до {d}.", { d: dotDate(x.until) }) : t("Публичное обсуждение проекта завершилось {d}.", { d: dotDate(x.until) });
@@ -192,7 +191,6 @@ export function Feed() {
   }
 
   const pending = watcherPending(lang).length || (status?.flagged ?? 0);
-  const quotes = quotesTotal();
   const checked = status?.updatedAt ? astanaNow(status.updatedAt) : null;
   const updated = feed.updatedAt ? astanaNow(feed.updatedAt) : null;
   const head = now ? dayParts(now.day, lang) : null;
@@ -260,7 +258,7 @@ export function Feed() {
               <span className="nf-stamp-eye" aria-hidden="true">AW</span>
               <div>
                 <p>{checked ? (checked.day === now?.day ? t("Сверка сегодня в {time} по Астане.", { time: checked.time }) : t("Сверка {d} в {time} по Астане.", { d: dotDate(checked.day), time: checked.time })) : t("Последняя ручная сверка {d}.", { d: CHECKED_AT })}</p>
-                <p>{t("Актов под наблюдением: {a}. Цитат совпадает дословно: {q} из {n}.", { a: status?.acts ?? acts.acts.length, q: quotes - watcherPending(lang).length, n: quotes })}</p>
+                <p>{t("Актов под наблюдением: {a}.", { a: status?.acts ?? acts.acts.length })}</p>
                 {pending > 0 && <p><button type="button" className="nf-linkish nf-red" onClick={() => dispatchEvent(new Event(WATCHER_OPEN))}>{t("Ждут проверки юриста: {n}", { n: pending })}</button></p>}
               </div>
             </div>

@@ -41,7 +41,7 @@ export function editNorm(id, { quote, oldQuote, oldArticle, newArticle, reason, 
   }
   if (newArticle && oldArticle && newArticle !== oldArticle) l = l.split(`ст. ${oldArticle}`).join(`ст. ${newArticle}`);
   if (editorial) {
-    // Редакционная правка (пунктуация, написание): цитата заменяется официальным текстом, пометки «проверить» нет.
+    // Правка без смысла (кавычки, ё/е, пробелы): цитата заменяется официальным текстом, пометки «проверить» нет.
     const note = JSON.stringify(`Текст сверен с adilet.zan.kz; ${reason}`);
     if (/^ {2}\w+: gk\(/.test(l)) l = l.includes(", { ") ? l.replace(/source: "[^"]*"/, () => `source: ${note}`) : l.replace(/\),$/, `, { source: ${note} }),`);
     else l = /a\("\w+", \{ source: /.test(l) ? l.replace(/source: "[^"]*"/, () => `source: ${note}`) : l.replace(/a\("(\w+)", \{ /, (m) => `${m}source: ${note}, `);

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CHECKED_AT, catT, getDoc } from "@/core/catalog";
-import { quotesTotal, watcherPending, wordDiff, type Part } from "@/core/watcher";
+import { watcherPending, wordDiff, type Part } from "@/core/watcher";
 import { AppLink } from "./link";
 import { countWords } from "@/core/numbers";
 import { useLang } from "./lang";
@@ -74,7 +74,6 @@ export function Watcher() {
   const list = watcherPending(lang);
   // Счётчик робота нужен, только пока его правка лежит в pull request и на сайт не попала.
   const pending = list.length || (s?.flagged ?? 0);
-  const quotes = quotesTotal();
 
   return (
     <aside className={`watcher${open ? " is-open" : ""}`} aria-label="Adilet Watcher">
@@ -89,7 +88,6 @@ export function Watcher() {
             <dl className="watcher-facts">
               <div><dt>{t("Последняя сверка")}</dt><dd>{ru(s.checkedAt)}</dd></div>
               <div><dt>{t("Под наблюдением")}</dt><dd>{n(s.acts, ["акт", "акта", "актов"], "акт")}</dd></div>
-              <div><dt>{t("Цитаты совпадают дословно")}</dt><dd>{t("{a} из {b}", { a: Math.max(0, quotes - pending), b: quotes })}</dd></div>
               {pending > 0 && (
                 <div className="watcher-pending">
                   <dt>

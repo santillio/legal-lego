@@ -26,8 +26,8 @@ const actKeyOf = (n) => {
 const cur = { checkedAt: today, acts: {}, norms: {} };
 const problems = []; // ошибки робота: акт не найден, номер ведёт не туда
 const revisions = []; // новые редакции актов
-const fixes = []; // правки цитат и статей (помечены «проверить»)
-const editorial = []; // уточнены пунктуация или написание: смысл тот же, без пометки
+const fixes = []; // правки цитат и статей, в том числе пунктуация и написание (помечены «проверить»)
+const editorial = []; // уточнены только кавычки, ё/е или пробелы: без пометки
 const touched = []; // статья изменилась, цитата на месте
 const lost = []; // акт утратил силу
 const mrpNotes = [];
@@ -123,14 +123,19 @@ for (const n of Object.values(NORMS)) {
     const quote = tidyQuote(stripNumber(trimToQuote(best.line, n.quote)), n.quote);
     const cls = classifyChange(n.quote, quote);
     const pendingAlready = String(n.source || "").startsWith("Adilet Watcher");
-    if (cls.kind !== "substantive" && !pendingAlready) {
-      const reason = `уточнено: ${cls.notes.join(", ")} по редакции ${ruDate(p.act.revision)}`;
+    // Решение 09.12: пунктуация и написание слов тоже могут менять смысл («казнить нельзя помиловать»),
+    // поэтому молча меняются только ё/е, кавычки и пробелы; всё остальное идёт юристу с пометкой «проверить».
+    if (cls.kind === "same" && !pendingAlready) {
+      const reason = `уточнены кавычки, ё/е или пробелы по редакции ${ruDate(p.act.revision)}`;
       editNorm(n.id, { quote, oldQuote: n.quote, reason, editorial: true });
-      editorial.push({ id: n.id, key, no, notes: cls.notes, oldQuote: n.quote, quote });
+      editorial.push({ id: n.id, key, no, notes: ["кавычки, ё/е или пробелы"], oldQuote: n.quote, quote });
     } else {
+      const punct = cls.notes.includes("пунктуация"), spell = cls.notes.some((x) => x.startsWith("написание"));
+      // В norms.ts и на сайте — общая формулировка; что именно поменялось (пунктуация, написание), видно юристу в PR.
+      const what = cls.kind !== "editorial" ? null : punct && spell ? "изменены пунктуация и написание слова" : spell ? "изменено написание слова" : "изменена пунктуация";
       const reason = `текст ст. ${no} изменился (редакция ${ruDate(p.act.revision)}), цитата заменена — сверьте`;
       editNorm(n.id, { quote, oldQuote: n.quote, reason, was: n.was ?? n.quote });
-      fixes.push({ id: n.id, kind: "quote", key, no, reason, oldQuote: n.quote, quote, score: best.score, prev: prev?.lines, lines, changes: cls.notes });
+      fixes.push({ id: n.id, kind: "quote", key, no, reason: what ? `${what}, ${reason}` : reason, oldQuote: n.quote, quote, score: best.score, prev: prev?.lines, lines, changes: cls.notes });
     }
   } else {
     const reason = `статьи ${no} нет в редакции ${ruDate(p.act.revision)}: исключена или перенумерована — найдите норму`;
@@ -195,7 +200,7 @@ if (fixes.length) {
   }
 }
 if (editorial.length) {
-  md.push("", "## Уточнены пунктуация и написание (без пометки «проверить»)", "", "Смысл нормы тот же: робот заменил цитату официальным текстом и не помечает её для юриста.", "");
+  md.push("", "## Уточнены кавычки, ё/е или пробелы (без пометки «проверить»)", "", "Слова и знаки препинания те же: робот заменил цитату официальным текстом и не помечает её для юриста.", "");
   for (const e of editorial) md.push(`- **${e.id}**, ${cite(e.id)}: ${e.notes.join(", ")}.`, "", block(["- " + e.oldQuote, "+ " + e.quote]), "");
 }
 if (touched.length) {
@@ -227,7 +232,7 @@ const events = [
 const stamp = new Date(Date.now() + 5 * 3600e3).toISOString().slice(11, 16); // по Астане
 const byKey = (list) => list.reduce((m, x) => ((m[x.key] ??= []).push(x), m), {});
 const news = [
-  ...Object.entries(byKey(editorial)).map(([key, l]) => ({ id: `watch:${today}:${key}:fix`, kind: "fix", date: today, time: stamp, act: key, norms: l.map((x) => x.id), notes: [...new Set(l.flatMap((x) => x.notes || []))], url: actUrl(key) })),
+  // Замена кавычек, ё/е и пробелов — внутренняя кухня, в сводку для пользователей не идёт.
   ...Object.entries(byKey(fixes.filter((f) => f.kind !== "lost"))).map(([key, l]) => ({ id: `watch:${today}:${key}:check`, kind: "check", date: today, time: stamp, act: key, norms: l.map((x) => x.id), url: actUrl(key) })),
 ];
 writeJson(`${OUT}/status.json`, {

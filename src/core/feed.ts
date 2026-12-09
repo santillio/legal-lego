@@ -70,7 +70,8 @@ export function mergeFeeds(...feeds: (Feed | null | undefined)[]): Feed {
   for (const f of feeds) {
     if (!f?.items) continue;
     if (f.updatedAt && (!updatedAt || f.updatedAt > updatedAt)) updatedAt = f.updatedAt;
-    for (const x of f.items) if (x?.id && x.kind && /^\d{4}-\d{2}-\d{2}$/.test(x.date || "")) by.set(x.id, { ...x, docs: x.docs || [], branches: x.branches || [] });
+    // fix — замена кавычек и ё/е без смысла: внутренняя кухня робота, в сводке не показываем.
+    for (const x of f.items) if (x?.id && x.kind && x.kind !== "fix" && /^\d{4}-\d{2}-\d{2}$/.test(x.date || "")) by.set(x.id, { ...x, docs: x.docs || [], branches: x.branches || [] });
   }
   // Внутри дня: сначала то, что касается норм и шаблонов, потом проекты и акты, пресса — в конце; дальше по времени.
   const items = [...by.values()].sort((a, b) => b.date.localeCompare(a.date) || KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || Number(b.docs.length > 0) - Number(a.docs.length > 0) || (b.time || "").localeCompare(a.time || ""));
@@ -96,7 +97,7 @@ export function titleOf(x: FeedItem, lang: Lang): { text: string; lang: Lang } {
     const head = `${actOf(x.norms[0], lang)}, ${articles(x.norms, lang)}`;
     const tail = x.kind === "fix"
       ? (lang === "kk" ? "дәйексөздер нақтыланды" : x.norms.length > 1 ? "цитаты уточнены" : "цитата уточнена")
-      : (lang === "kk" ? "мәтін өзгерді" : "текст изменился");
+      : x.norms.length > 1 ? (lang === "kk" ? "нормалар өзгерді" : "нормы изменились") : (lang === "kk" ? "норма өзгерді" : "норма изменилась");
     return { text: `${head}: ${tail}`, lang };
   }
   if (lang === "kk") return x.titleKk ? { text: x.titleKk, lang: "kk" } : { text: x.title || "", lang: "ru" };

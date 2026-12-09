@@ -527,11 +527,11 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 @media (max-width: 1000px) { .nf-more-day { padding-left: 0; } }
 /* Страница «Об Adilet Watcher» */
 .aw-about .nf-lead { margin-bottom: 18px; }
-.aw-now { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 8px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line-2); }
+.aw-now { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 8px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line-2); }
 .aw-now div { padding: 12px 14px 12px 0; }
 .aw-now div + div { padding-left: 14px; border-left: 1px solid var(--line); }
 .aw-now dt { color: var(--mute); font: 700 11px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
 .aw-now dd { margin: 4px 0 0; color: var(--ink); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .aw-acts { columns: 2; column-gap: 32px; margin: 12px 0 0; padding-left: 22px; font-size: 14px; }
 .aw-acts li { break-inside: avoid; padding: 2px 0; }
-@media (max-width: 700px) { .aw-now { grid-template-columns: 1fr 1fr; } .aw-now div:nth-child(3) { padding-left: 0; border-left: 0; } .aw-acts { columns: 1; } }
+@media (max-width: 700px) { .aw-now { grid-template-columns: 1fr; } .aw-now div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } .aw-acts { columns: 1; } }
