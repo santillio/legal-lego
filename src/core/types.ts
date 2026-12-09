@@ -3,7 +3,12 @@ import type { NormId } from "./norms";
 /** Модель документа, независимая от формата вывода (HTML, DOCX). */
 export type Run =
   | string
-  | { text: string; bold?: boolean; field?: string } // field — ключ поля анкеты: значение можно править прямо в документе
+  /**
+   * field — ключ поля анкеты: значение можно править прямо в документе.
+   * occ — место в документе («fromName#2»), проставляет compose; own — текст этого места отличается от анкеты:
+   * «case» — просклонено автоматически, «here» — исправлено вручную только здесь.
+   */
+  | { text: string; bold?: boolean; field?: string; occ?: string; own?: "case" | "here" }
   | { blank: string; field?: string } // незаполненное поле
   | { norm: NormId } // сноска на норму
   | { flag: string }; // служебная пометка («проверить»), убирается перед выгрузкой

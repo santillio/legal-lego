@@ -2,7 +2,8 @@ import { describe, expect, test } from "vitest";
 import { SPECS } from "../src/core/specs";
 import { KK_SPECS } from "../src/core/specs/kk";
 
-const tokens = (l: string) => [...l.matchAll(/\{\w+(?::\w+)?\}|\[\[[^\]]+\]\]/g)].map((m) => m[0]).sort();
+// Падеж ФИО ({toName:gen}) есть только в русском тексте: в казахском склонение пишется в самом тексте.
+const tokens = (l: string) => [...l.matchAll(/\{\w+(?::\w+)?\}|\[\[[^\]]+\]\]/g)].map((m) => m[0].replace(/:(gen|dat|ins)\}$/, "}")).sort();
 const prefix = (l: string) => l.match(/^(@[\w|]+ )?([?!]\w+ )*(# )?/)![0];
 
 describe("казахские тексты документов", () => {

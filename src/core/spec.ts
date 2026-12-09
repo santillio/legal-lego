@@ -12,6 +12,7 @@
  *   [[normId]]     сноска на норму из реестра норм
  *   [[Q:normId]]   «В соответствии с п. 1 ст. 272 Гражданского кодекса РК: «цитата»» + сноска + пометка «проверить»;
  *   [[q:normId]]   то же со строчной буквы
+ *   {key:gen}      ФИО в родительном падеже (:dat — дательном, :ins — творительном); организации не склоняются
  *   {key:list}     (отдельной строкой) — нумерованный список из строк поля
  * Условия в начале абзаца или пункта:
  *   "?key …"  — только если поле заполнено (для флажка — отмечено);
@@ -21,6 +22,7 @@
  * Вид документа (Spec.variant): "@a|b …" — абзац только для видов a или b; можно сочетать: "@a ?key …".
  */
 import { formatRu, parseISO } from "./dates";
+import { declineName } from "./decline";
 import { catT, getDoc } from "./catalog";
 import { L, tr, type Lang } from "./i18n";
 import { canSpell, countWords, dateWords, dateWordsKk, decimalWords, formatInt, MAX_DIGITS, moneyWords, parseDecimal, plural, words } from "./numbers";
@@ -215,6 +217,14 @@ export function runs(spec: Spec, d: FormData, text: string): Run[] {
         case "pct":
           t(num ? `${decimalWords(raw, lang)} ${lang === "kk" ? "пайыз" : !num.frac.slice(0, 3).replace(/0+$/, "") ? plural(Number(num.int.slice(-3)), ["процент", "процента", "процентов"]) : "процента"}` : raw);
           break;
+        case "gen":
+        case "dat":
+        case "ins": {
+          // ФИО в падеже (только русский текст и только для людей): «от Тұрарова Санжара».
+          const declined = lang === "ru" ? declineName(raw, fmt, d[key.replace(/Name$/, "Id")]) : raw;
+          out.push(declined !== raw ? { text: declined, field: key, own: "case" } : { text: raw, field: key });
+          break;
+        }
         default:
           t(raw);
       }

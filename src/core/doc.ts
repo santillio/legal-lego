@@ -1,6 +1,7 @@
 import { todayISO } from "./dates";
 import type { Block, DocModel, FormData, Run, Template } from "./types";
 import type { NormId } from "./norms";
+import { declineName, type Case } from "./decline";
 
 /** Условие вида "key:a|b": значение поля key — одно из a, b. */
 export function matchWhen(d: FormData, when?: string): boolean {
@@ -9,11 +10,19 @@ export function matchWhen(d: FormData, when?: string): boolean {
   return vals.split("|").includes(d[key] ?? "");
 }
 
-/** Значение поля или пометка «не заполнено». */
-export function val(d: FormData, key: string, label: string): Run {
+/** Значение поля или пометка «не заполнено». c — падеж для ФИО («от Иванова»). */
+export function val(d: FormData, key: string, label: string, c?: Case): Run {
   const v = (d[key] ?? "").trim();
-  return v ? { text: v, field: key } : { blank: label, field: key };
+  if (!v) return { blank: label, field: key };
+  if (c) {
+    const declined = declineName(v, c, d[key.replace(/Name$/, "Id")]);
+    if (declined !== v) return { text: declined, field: key, own: "case" };
+  }
+  return { text: v, field: key };
 }
+
+/** Ключ ручной правки одного места документа: правка «только здесь» не меняет анкету. */
+export const overrideKey = (occ: string) => `here:${occ}`;
 
 /** Начальные значения: примеры из шаблона, пустые даты — сегодня. */
 export function defaults(t: Template): FormData {
@@ -40,9 +49,33 @@ export function emptyData(t: Template): FormData {
   return out;
 }
 
+/**
+ * Нумерует места каждого поля по порядку («fromName#0», «fromName#1») и подставляет ручные правки «только здесь».
+ * Номер места меняется, только если выше по тексту появится или исчезнет ещё одно место того же поля.
+ */
+function placeOccurrences(b: Block, d: FormData, seen: Map<string, number>): Block {
+  const fix = (rs: Run[]): Run[] =>
+    rs.map((r) => {
+      if (typeof r !== "object" || !("text" in r) || !r.field) return r;
+      const n = seen.get(r.field) ?? 0;
+      seen.set(r.field, n + 1);
+      const occ = `${r.field}#${n}`;
+      const here = (d[overrideKey(occ)] ?? "").trim();
+      return here ? { ...r, text: here, occ, own: "here" as const } : { ...r, occ };
+    });
+  switch (b.kind) {
+    case "p": return { ...b, runs: fix(b.runs) };
+    case "address": return { ...b, lines: b.lines.map(fix) };
+    case "list": return { ...b, items: b.items.map(fix) };
+    case "sign": return { ...b, left: fix(b.left) };
+    default: return b;
+  }
+}
+
 /** Собирает документ и нумерует сноски по порядку появления. */
 export function compose(t: Template, d: FormData): DocModel {
-  const blocks: Block[] = t.build(d);
+  const seen = new Map<string, number>();
+  const blocks: Block[] = t.build(d).map((b) => placeOccurrences(b, d, seen));
   const norms: NormId[] = [];
   const visit = (runs: Run[]) => {
     for (const r of runs) if (typeof r === "object" && "norm" in r && !norms.includes(r.norm)) norms.push(r.norm);

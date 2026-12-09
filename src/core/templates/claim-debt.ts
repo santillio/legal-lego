@@ -95,7 +95,7 @@ export const claimDebt: Template = {
           ["БИН/ИИН ", val(d, "toBin", "БИН")],
           [val(d, "toAddr", "адрес")],
           [""],
-          ["от ", val(d, "fromName", "отправитель")],
+          ["от ", val(d, "fromName", "отправитель", "gen")],
           ["БИН/ИИН ", val(d, "fromBin", "БИН")],
           [val(d, "fromAddr", "адрес")],
         ],
@@ -104,7 +104,7 @@ export const claimDebt: Template = {
       {
         kind: "p",
         runs: [
-          "Между ", val(d, "fromName", "отправитель"), " и ", val(d, "toName", "должник"),
+          "Между ", val(d, "fromName", "отправитель", "ins"), " и ", val(d, "toName", "должник", "ins"),
           " заключён договор № ", val(d, "contract", "номер"), " от ",
           d.contractDate ? { text: formatRu(parseISO(d.contractDate)), field: "contractDate" } : { blank: "дата договора", field: "contractDate" },
           " (далее — Договор), предметом которого является ", val(d, "subject", "предмет"), ".",
