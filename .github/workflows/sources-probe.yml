@@ -1,0 +1,20 @@
+# Временная разведка источников ленты. Удалить.
+name: sources-probe
+on:
+  push:
+    branches: [claude/project-thread-jx3c59]
+    paths: [".github/workflows/sources-probe.yml", "scripts/probe/**"]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/probe/sources.cjs
+      - run: |
+          mkdir -p probe-results && cp -r probe-out/* probe-results/
+          git config user.name probe && git config user.email "actions@users.noreply.github.com"
+          git add probe-results && git commit -qm "probe results" && git push
