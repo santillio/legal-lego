@@ -1,0 +1,15 @@
+0	200	652	https://legalacts.egov.kz/robots.txt -> https://legalacts.egov.kz/robots.txt
+1	200	629468	https://legalacts.egov.kz/ -> https://legalacts.egov.kz/
+2	200	629468	https://legalacts.egov.kz/npalist -> https://legalacts.egov.kz/
+3	ERR	https://www.parlam.kz/robots.txt	fetch failed UNABLE_TO_VERIFY_LEAF_SIGNATURE
+4	ERR	https://www.parlam.kz/ru	fetch failed UNABLE_TO_VERIFY_LEAF_SIGNATURE
+5	ERR	https://www.parlam.kz/ru/mazhilis/lawprojects	fetch failed UNABLE_TO_VERIFY_LEAF_SIGNATURE
+6	200	726	https://www.zakon.kz/robots.txt -> https://www.zakon.kz/robots.txt
+7	404	127160	https://www.zakon.kz/rss/ -> https://www.zakon.kz/rss/
+8	404	127160	https://www.zakon.kz/rss.xml -> https://www.zakon.kz/rss.xml
+9	200	301401	https://www.zakon.kz/ -> https://www.zakon.kz/
+10	ERR	https://senate.parlam.kz/robots.txt	fetch failed UNABLE_TO_VERIFY_LEAF_SIGNATURE
+11	ERR	https://senate.parlam.kz/ru-RU/lawprojects	fetch failed UNABLE_TO_VERIFY_LEAF_SIGNATURE
+12	ERR	https://mazhilis.parlam.kz/robots.txt	fetch failed UNABLE_TO_VERIFY_LEAF_SIGNATURE
+13	ERR	https://mazhilis.parlam.kz/ru/lawprojects	fetch failed UNABLE_TO_VERIFY_LEAF_SIGNATURE
+14	ERR	https://adilet.zan.kz/robots.txt	fetch failed UND_ERR_CONNECT_TIMEOUT

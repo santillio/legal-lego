@@ -1,0 +1,35 @@
+https://legalacts.egov.kz/robots.txt
+https://legalacts.egov.kz/robots.txt
+200 text/plain; charset=utf-8
+
+User-agent: *
+# Административные и управляющие разделы
+Disallow: /arm
+Disallow: /admin/
+
+# Аутентификация
+Disallow: /security/
+
+# Бизнес-операции (заявки, публикации, миграции)
+Disallow: /application
+Disallow: /publishing/
+Disallow: /migration/
+
+# Отчёты и архивы
+Disallow: /report
+Disallow: /npa/view
+
+# Системные и служебные эндпоинты
+Disallow: /healthcheck
+Disallow: /updatecache/
+Disallow: /encryptdata
+Disallow: /captcha/
+Disallow: /counters
+Disallow: /legalact/
+Disallow: /langurl
+Disallow: /subscriptioncontroller/
+Disallow: /filtercomments/
+
+# Статика и загружаемые файлы
+Disallow: /public
+Disallow: /uploadStatic/
