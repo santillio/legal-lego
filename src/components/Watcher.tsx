@@ -15,9 +15,11 @@ import { useLang } from "./lang";
 const STATUS_URL = "https://raw.githubusercontent.com/santillio/legal-lego/adilet-watcher-state/status.json";
 const REPORT_URL = "https://github.com/santillio/legal-lego/blob/adilet-watcher-state/last-report.md";
 const OPEN_KEY = "lc-kz:watcher";
+export const WATCHER_OPEN = "lc-kz:watcher-open";
+export { STATUS_URL };
 
 interface WatchEvent { date: string; ngr?: string; title: string; rev?: string; kind: "revision" | "lost" }
-interface Status { checkedAt: string; acts: number; actsOk: number; quotes: number; quotesOk: number; flagged: number; events: WatchEvent[]; pr?: string | null }
+export interface Status { updatedAt?: string; feed?: boolean; checkedAt: string; acts: number; actsOk: number; quotes: number; quotesOk: number; flagged: number; events: WatchEvent[]; pr?: string | null }
 
 const Parts = ({ parts, mark }: { parts: Part[]; mark: "del" | "ins" }) => (
   <>{parts.map((p, i) => (p.changed ? (mark === "del" ? <del key={i}>{p.text}</del> : <ins key={i}>{p.text}</ins>) : <span key={i}>{p.text}</span>))}</>
@@ -54,6 +56,13 @@ export function Watcher() {
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((j: Status) => setS(j))
       .catch(() => setOffline(true));
+  }, []);
+
+  // Главная открывает список «Ждут проверки юриста» из своей колонки.
+  useEffect(() => {
+    const on = () => { setOpen(true); setShowPending(true); };
+    addEventListener(WATCHER_OPEN, on);
+    return () => removeEventListener(WATCHER_OPEN, on);
   }, []);
 
   const toggle = (v: boolean) => {

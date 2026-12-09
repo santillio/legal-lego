@@ -44,7 +44,7 @@ export function DocView({ id }: { id: string }) {
   return (
     <main className="wrap page doc-page">
       <nav className="crumbs" aria-label={t("Путь")}>
-        <AppLink to="/">{t("Документы")}</AppLink>
+        <AppLink to="/documents">{t("Документы")}</AppLink>
         <span aria-hidden="true">/</span>
         <span>{cat.title}</span>
         <span aria-hidden="true">/</span>

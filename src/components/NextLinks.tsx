@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { LinkProvider } from "./link";
 
 export function NextLinks({ children }: { children: ReactNode }) {
-  return <LinkProvider impl={({ to, ...rest }) => <Link href={to} {...rest} />}>{children}</LinkProvider>;
+  const router = useRouter();
+  return <LinkProvider impl={({ to, ...rest }) => <Link href={to} {...rest} />} go={(to) => router.push(to)}>{children}</LinkProvider>;
 }

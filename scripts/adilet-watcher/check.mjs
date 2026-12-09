@@ -223,6 +223,13 @@ const events = [
   ...lost.map((l) => ({ date: today, ngr: config.acts.find((a) => a.key === l.key)?.ngr, title: l.title, kind: "lost" })),
   ...prevStatus.events,
 ].slice(0, 12);
+// Для ленты на главной: что робот сделал сегодня, по актам.
+const stamp = new Date(Date.now() + 5 * 3600e3).toISOString().slice(11, 16); // по Астане
+const byKey = (list) => list.reduce((m, x) => ((m[x.key] ??= []).push(x), m), {});
+const news = [
+  ...Object.entries(byKey(editorial)).map(([key, l]) => ({ id: `watch:${today}:${key}:fix`, kind: "fix", date: today, time: stamp, act: key, norms: l.map((x) => x.id), notes: [...new Set(l.flatMap((x) => x.notes || []))], url: actUrl(key) })),
+  ...Object.entries(byKey(fixes.filter((f) => f.kind !== "lost"))).map(([key, l]) => ({ id: `watch:${today}:${key}:check`, kind: "check", date: today, time: stamp, act: key, norms: l.map((x) => x.id), url: actUrl(key) })),
+];
 writeJson(`${OUT}/status.json`, {
   updatedAt: new Date().toISOString(),
   checkedAt: today,
@@ -234,6 +241,7 @@ writeJson(`${OUT}/status.json`, {
   problems: problems.length,
   pr: prevStatus.pr || null,
   events,
+  news,
 });
 console.log(report.slice(0, 4000));
 console.log(`\nchanged=${changed ? 1 : 0} acts=${Object.keys(cur.acts).length}/${config.acts.length} fixes=${fixes.length} revisions=${revisions.length} problems=${problems.length}`);

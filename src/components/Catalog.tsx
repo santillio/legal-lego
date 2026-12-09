@@ -35,6 +35,12 @@ function DocRow({ d, showCat }: { d: CatalogDoc; showCat?: boolean }) {
   );
 }
 
+function urlParams() {
+  if (typeof location === "undefined") return new URLSearchParams();
+  const h = location.hash.indexOf("?");
+  return new URLSearchParams(location.search || (h >= 0 ? location.hash.slice(h) : ""));
+}
+
 export function Catalog() {
   const { lang, t } = useLang();
   const { BRANCHES, CATEGORIES, DOCS, ACTS } = catalogFor(lang);
@@ -59,8 +65,6 @@ export function Catalog() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filtered, view]);
 
-  const verified = DOCS.filter(docVerified).length;
-
   // Подсветка раздела в боковой навигации при прокрутке.
   useEffect(() => {
     if (q) return;
@@ -84,6 +88,18 @@ export function Catalog() {
     requestAnimationFrame(() => document.getElementById(`${view}-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
 
+  // Переход с главной: ?q=<поиск> или ?b=<отрасль> (в офлайн-файле — после «?» в адресе #/documents?…).
+  useEffect(() => {
+    const p = urlParams();
+    const q0 = p.get("q"), b0 = p.get("b");
+    if (q0) setQ(q0);
+    else if (b0 && BRANCHES.some((b) => b.id === b0)) {
+      setActive(b0);
+      setTimeout(() => document.getElementById(`branch-${b0}`)?.scrollIntoView({ block: "start" }), 50);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <main className="page">
       <section className="band">
@@ -104,7 +120,7 @@ export function Catalog() {
       <div className="wrap">
       <div className="chips" role="group" aria-label={t("Фильтр")}>
         <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>{t("Все документы")}</button>
-        <button type="button" aria-pressed={filter === "verified"} onClick={() => setFilter("verified")}>{t("Только со сверенными актами")} <span>{verified}</span></button>
+        <button type="button" aria-pressed={filter === "verified"} onClick={() => setFilter("verified")}>{t("Только со сверенными актами")}</button>
       </div>
 
       <div className="catalog-grid">

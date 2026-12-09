@@ -1,25 +1,27 @@
 /**
  * Офлайн-версия: один HTML-файл без сервера и без установки.
  * Открывается двойным кликом; всё (включая выгрузку .docx) работает в браузере.
- * Маршруты: #/legal/<id> — правовые страницы, #/ — каталог, #/d/<id> — документ, #/guides и #/g/<id> — гайды, #/laws — нормативная база.
+ * Маршруты: #/legal/<id> — правовые страницы, #/ — лента новостей, #/documents — каталог, #/d/<id> — документ, #/guides и #/g/<id> — гайды, #/laws — нормативная база.
  */
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Catalog } from "../components/Catalog";
+import { Feed } from "../components/Feed";
 import { DocView } from "../components/DocView";
 import { GuideList, GuideView } from "../components/Guides";
 import { Laws } from "../components/Laws";
 import { LegalView } from "../components/Legal";
 import { getLegal } from "../core/legal";
-import { LinkProvider, hashLink } from "../components/link";
+import { LinkProvider, hashGo, hashLink } from "../components/link";
 import { Shell } from "../components/Shell";
 import { getDoc } from "../core/catalog";
 import { getGuide } from "../core/guides";
 
-type Route = { page: "home" } | { page: "laws" } | { page: "guides" } | { page: "doc"; id: string } | { page: "guide"; id: string } | { page: "legal"; id: string };
+type Route = { page: "home" } | { page: "documents" } | { page: "laws" } | { page: "guides" } | { page: "doc"; id: string } | { page: "guide"; id: string } | { page: "legal"; id: string };
 
 function parse(): Route {
-  const h = location.hash.replace(/^#\/?/, "");
+  const h = location.hash.replace(/^#\/?/, "").split("?")[0];
+  if (h === "documents") return { page: "documents" };
   if (h === "laws") return { page: "laws" };
   if (h === "guides") return { page: "guides" };
   const g = h.match(/^g\/(.+)$/);
@@ -43,14 +45,15 @@ function App() {
   }, []);
 
   return (
-    <LinkProvider impl={hashLink}>
-      <Shell active={route.page === "laws" ? "laws" : route.page === "guides" || route.page === "guide" ? "guides" : route.page === "legal" ? undefined : "docs"}>
+    <LinkProvider impl={hashLink} go={hashGo}>
+      <Shell active={route.page === "laws" ? "laws" : route.page === "guides" || route.page === "guide" ? "guides" : route.page === "legal" ? undefined : route.page === "home" ? "news" : "docs"}>
         {route.page === "laws" ? <Laws />
           : route.page === "guides" ? <GuideList />
           : route.page === "guide" ? <GuideView key={route.id} id={route.id} />
           : route.page === "legal" ? <LegalView key={route.id} id={route.id} />
           : route.page === "doc" ? <DocView key={route.id} id={route.id} />
-          : <Catalog />}
+          : route.page === "documents" ? <Catalog key={location.hash} />
+          : <Feed />}
       </Shell>
     </LinkProvider>
   );
