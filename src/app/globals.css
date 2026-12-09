@@ -451,3 +451,85 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .crash-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .crash-btns button { padding: 8px 12px; border-radius: 8px; border: 1px solid currentColor; background: #fff; color: inherit; cursor: pointer; }
 @media print { .crash { display: none !important; } }
+
+/* ---------- Главная: лента «Что меняется в праве Казахстана» (бюллетень) ---------- */
+.nf-head { border-bottom: 1px solid var(--line); background: var(--bg); }
+.nf-head > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 40px; align-items: end; padding: 26px 0 18px; }
+.nf-date { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--mute); font-size: 13px; letter-spacing: .02em; }
+.nf-date b { color: var(--ink); font-weight: 600; }
+.nf-head h1 { margin: 10px 0 6px; font: 700 34px/1.1 var(--sans); letter-spacing: -.02em; }
+.nf-lead { margin: 0; max-width: 640px; color: var(--ink-2); font-size: 15.5px; }
+.nf-find { padding: 14px 16px 12px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel); }
+.nf-find label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; }
+.nf-find-row { display: flex; gap: 8px; }
+.nf-find input { flex: 1; min-width: 0; min-height: 42px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--field); color: var(--ink); font: 15px var(--sans); }
+.nf-find button { min-height: 42px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--blue); color: var(--blue-ink); font: 600 14px var(--sans); cursor: pointer; }
+.nf-hint { margin: 8px 0 0; color: var(--mute); font-size: 13px; }
+.nf-hint a, .nf-touch a, .nf-meta a, .nf-src a, .nf-branches a:hover, .nf-all { color: var(--blue); }
+
+.nf-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; padding: 8px 0 64px; }
+.nf-tabs { display: flex; margin: 18px 0 0; border-bottom: 2px solid var(--ink); overflow-x: auto; scrollbar-width: none; }
+.nf-tabs button { flex-shrink: 0; margin-bottom: -2px; padding: 10px 14px 9px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--ink-2); font: 600 13.5px var(--sans); white-space: nowrap; cursor: pointer; }
+.nf-tabs button:first-child { padding-left: 0; }
+.nf-tabs button:hover { color: var(--ink); background: none; }
+.nf-tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--blue); }
+.nf-tabs span { margin-left: 4px; color: var(--mute); font-weight: 500; font-variant-numeric: tabular-nums; }
+.nf-day-head { display: flex; align-items: baseline; gap: 12px; margin: 26px 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--line-2); }
+.nf-day-head h2 { margin: 0; font: 700 15px/1.2 var(--sans); text-transform: uppercase; letter-spacing: .06em; }
+.nf-day-head span { color: var(--mute); font-size: 13px; }
+.nf-item { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 4px 20px; padding: 16px 0 17px; border-bottom: 1px solid var(--line); }
+.nf-when { padding-top: 3px; color: var(--mute); font-size: 12.5px; line-height: 1.5; }
+.nf-rub { display: block; color: var(--ink-2); font: 700 11px/1.4 var(--sans); letter-spacing: .09em; text-transform: uppercase; overflow-wrap: anywhere; }
+.nf-r-check { color: var(--pencil); } .nf-r-fix { color: var(--ok); } .nf-r-blue { color: var(--blue); } .nf-r-mute { color: var(--mute); }
+.nf-body h3 { margin: 0; font: 600 18px/1.3 var(--sans); letter-spacing: -.005em; }
+.nf-body h3 a { color: var(--ink); text-decoration: none; }
+.nf-body h3 a:hover { text-decoration: underline; text-decoration-color: var(--blue); text-underline-offset: 3px; }
+.nf-body > p { margin: 5px 0 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
+.nf-meta { display: flex; flex-wrap: wrap; gap: 2px 0; margin-top: 7px; color: var(--mute); font-size: 13px; }
+.nf-meta > * + *::before { content: "·"; display: inline-block; margin: 0 7px; color: var(--mute); text-decoration: none; }
+.nf-due { color: var(--ink-2); } .nf-due b { color: var(--pencil); font-weight: 600; }
+.nf-touch { margin-top: 8px; padding: 1px 0 1px 10px; border-left: 2px solid var(--blue); color: var(--ink-2); font-size: 13.5px; }
+.nf-touch b { color: var(--ink); font-weight: 600; }
+.nf-touch a { text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--blue) 35%, transparent); }
+.nf-diff { max-width: 680px; margin-top: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: #222; font: 15px/1.45 var(--doc); }
+.nf-diff ins { background: #e6f4ec; color: #0f5a36; text-decoration: none; }
+.nf-linkish { padding: 0; border: 0; background: none; color: var(--blue); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; min-height: 0; }
+.nf-linkish:hover { background: none; color: var(--ink); }
+.nf-red { color: var(--pencil); font-weight: 600; }
+.nf-empty { margin: 26px 0; color: var(--ink-2); }
+.nf-more { margin: 20px 0 0; font-size: 14px; }
+
+.nf-rail > section { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.nf-rail > section:first-child { padding-top: 22px; }
+.nf-rail h4 { margin: 0 0 10px; color: var(--ink); font: 700 12px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; }
+.nf-stamp { display: grid; grid-template-columns: 46px 1fr; gap: 12px; align-items: start; color: var(--ink-2); font-size: 13.5px; }
+.nf-stamp p { margin: 0 0 4px; }
+.nf-stamp-eye { display: grid; place-items: center; width: 44px; height: 44px; border: 2.5px solid var(--blue); border-radius: 50%; box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 4px var(--blue); color: var(--blue); font: 800 10px var(--sans); transform: rotate(-10deg); }
+.nf-filter label { display: flex; gap: 8px; align-items: center; margin: 0; padding: 4px 0; color: var(--ink); font-size: 14px; font-weight: 400; cursor: pointer; }
+.nf-filter input { width: 15px; height: 15px; min-height: 0; margin: 0; accent-color: var(--blue); }
+.nf-filter-foot { display: flex; gap: 16px; margin-top: 8px; font-size: 14px; }
+.nf-branches { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.nf-branches li { padding: 4px 0; }
+.nf-branches a { color: var(--ink); text-decoration: none; }
+.nf-branches a:hover { text-decoration: underline; }
+.nf-all { display: inline-block; margin-top: 8px; font-weight: 600; font-size: 14px; }
+.nf-src { margin: 0; color: var(--mute); font-size: 13px; line-height: 1.55; }
+
+@media (max-width: 1000px) {
+  .nf-head > .wrap { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 18px; }
+  .nf-head h1 { font-size: 27px; }
+  .nf-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .nf-item { grid-template-columns: minmax(0, 1fr); }
+  .nf-when { display: flex; gap: 10px; align-items: baseline; }
+}
+@media print { .nf-rail, .nf-head form, .nf-tabs { display: none !important; } }
+.nf-more-day { margin: 0; padding: 12px 0 13px 144px; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+@media (max-width: 1000px) { .nf-more-day { padding-left: 0; } }
+/* Страница «Об Adilet Watcher» */
+.aw-about .nf-lead { margin-bottom: 18px; }
+.aw-now { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; margin: 0 0 8px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line-2); }
+.aw-now div { padding: 12px 14px 12px 0; }
+.aw-now div + div { padding-left: 14px; border-left: 1px solid var(--line); }
+.aw-now dt { color: var(--mute); font: 700 11px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.aw-now dd { margin: 4px 0 0; color: var(--ink); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) { .aw-now { grid-template-columns: 1fr; } .aw-now div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } }

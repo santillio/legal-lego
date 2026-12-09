@@ -44,8 +44,6 @@ export function reasonKk(r: string): string {
   return r;
 }
 
-/** Сколько норм с цитатой в шаблонах. */
-export const quotesTotal = () => (Object.values(NORMS) as Norm[]).filter((n) => n.quote).length;
 
 export function watcherPending(lang: Lang = "ru"): Pending[] {
   return (Object.values(NORMS) as Norm[]).filter(byWatcher).map((n) => {

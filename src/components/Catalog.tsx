@@ -35,6 +35,12 @@ function DocRow({ d, showCat }: { d: CatalogDoc; showCat?: boolean }) {
   );
 }
 
+function urlParams() {
+  if (typeof location === "undefined") return new URLSearchParams();
+  const h = location.hash.indexOf("?");
+  return new URLSearchParams(location.search || (h >= 0 ? location.hash.slice(h) : ""));
+}
+
 export function Catalog() {
   const { lang, t } = useLang();
   const { BRANCHES, CATEGORIES, DOCS, ACTS } = catalogFor(lang);
@@ -59,8 +65,6 @@ export function Catalog() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filtered, view]);
 
-  const verified = DOCS.filter(docVerified).length;
-
   // Подсветка раздела в боковой навигации при прокрутке.
   useEffect(() => {
     if (q) return;
@@ -84,13 +88,25 @@ export function Catalog() {
     requestAnimationFrame(() => document.getElementById(`${view}-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
 
+  // Переход с главной: ?q=<поиск> или ?b=<отрасль> (в офлайн-файле — после «?» в адресе #/documents?…).
+  useEffect(() => {
+    const p = urlParams();
+    const q0 = p.get("q"), b0 = p.get("b");
+    if (q0) setQ(q0);
+    else if (b0 && BRANCHES.some((b) => b.id === b0)) {
+      setActive(b0);
+      setTimeout(() => document.getElementById(`branch-${b0}`)?.scrollIntoView({ block: "start" }), 50);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <main className="page">
       <section className="band">
         <div className="wrap band-row">
           <div className="band-text">
             <h1>{t("Конструктор юридических документов")}</h1>
-            <p className="lead">{t("Претензии, иски, жалобы, договоры, доверенности: {n} шаблонов с анкетой, ссылками на нормы и выгрузкой в Word. Всё работает в браузере, данные никуда не уходят.", { n: DOCS.length })}</p>
+            <p className="lead">{t("Претензии, иски, жалобы, договоры, доверенности: шаблоны с анкетой, ссылками на нормы и выгрузкой в Word. Всё работает в браузере, данные никуда не уходят.")}</p>
             <div className="search-bar" role="search">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m20 20-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
               <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Например: алименты, АППК, судебный исполнитель")} aria-label={t("Поиск по документам")} />
@@ -103,8 +119,8 @@ export function Catalog() {
 
       <div className="wrap">
       <div className="chips" role="group" aria-label={t("Фильтр")}>
-        <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>{t("Все документы")} <span>{DOCS.length}</span></button>
-        <button type="button" aria-pressed={filter === "verified"} onClick={() => setFilter("verified")}>{t("Только со сверенными актами")} <span>{verified}</span></button>
+        <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>{t("Все документы")}</button>
+        <button type="button" aria-pressed={filter === "verified"} onClick={() => setFilter("verified")}>{t("Только со сверенными актами")}</button>
       </div>
 
       <div className="catalog-grid">
@@ -121,7 +137,6 @@ export function Catalog() {
                   <button type="button" onClick={() => go(c.id)} aria-current={!q && active === c.id ? "true" : undefined} disabled={n === 0}>
                     <span className="num">{c.n}</span>
                     <span className="t">{c.title}</span>
-                    <span className="count">{n}</span>
                   </button>
                 </li>
               );
@@ -149,14 +164,14 @@ export function Catalog() {
                   <section key={c.id} id={`${view}-${c.id}`} className="cat-section">
                     <header className="cat-head">
                       <span className="cat-num">{String(c.n).padStart(2, "0")}</span>
-                      <div><h2>{c.title} <span className="count">{docs.length}</span></h2></div>
+                      <div><h2>{c.title}</h2></div>
                     </header>
                     {CATEGORIES.map((t) => {
                       const list = docs.filter((d) => d.cat === t.id);
                       if (!list.length) return null;
                       return (
                         <div key={t.id} className="sub">
-                          <h3>{t.title} <span className="count">{list.length}</span></h3>
+                          <h3>{t.title}</h3>
                           <ul className="doc-list">{list.map((d) => <DocRow key={d.id} d={d} />)}</ul>
                         </div>
                       );
@@ -177,7 +192,7 @@ export function Catalog() {
                     if (!list.length) return null;
                     return (
                       <div key={s} className="sub">
-                        <h3>{s} <span className="count">{list.length}</span></h3>
+                        <h3>{s}</h3>
                         <ul className="doc-list">{list.map((d) => <DocRow key={d.id} d={d} />)}</ul>
                       </div>
                     );

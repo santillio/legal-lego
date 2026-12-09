@@ -44,7 +44,7 @@ export function LegalView({ id }: { id: string }) {
   return (
     <main className="wrap page legal-page">
       <nav className="crumbs" aria-label={t("Путь")}>
-        <AppLink to="/">{t("Документы")}</AppLink>
+        <AppLink to="/documents">{t("Документы")}</AppLink>
         <span aria-hidden="true">/</span>
         <span>{lang === "kk" ? page.titleKk : page.title}</span>
       </nav>

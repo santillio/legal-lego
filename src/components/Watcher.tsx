@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CHECKED_AT, catT, getDoc } from "@/core/catalog";
-import { quotesTotal, watcherPending, wordDiff, type Part } from "@/core/watcher";
+import { watcherPending, wordDiff, type Part } from "@/core/watcher";
 import { AppLink } from "./link";
 import { countWords } from "@/core/numbers";
 import { useLang } from "./lang";
@@ -15,9 +15,11 @@ import { useLang } from "./lang";
 const STATUS_URL = "https://raw.githubusercontent.com/santillio/legal-lego/adilet-watcher-state/status.json";
 const REPORT_URL = "https://github.com/santillio/legal-lego/blob/adilet-watcher-state/last-report.md";
 const OPEN_KEY = "lc-kz:watcher";
+export const WATCHER_OPEN = "lc-kz:watcher-open";
+export { STATUS_URL };
 
 interface WatchEvent { date: string; ngr?: string; title: string; rev?: string; kind: "revision" | "lost" }
-interface Status { checkedAt: string; acts: number; actsOk: number; quotes: number; quotesOk: number; flagged: number; events: WatchEvent[]; pr?: string | null }
+export interface Status { updatedAt?: string; feed?: boolean; checkedAt: string; acts: number; actsOk: number; quotes: number; quotesOk: number; flagged: number; events: WatchEvent[]; pr?: string | null }
 
 const Parts = ({ parts, mark }: { parts: Part[]; mark: "del" | "ins" }) => (
   <>{parts.map((p, i) => (p.changed ? (mark === "del" ? <del key={i}>{p.text}</del> : <ins key={i}>{p.text}</ins>) : <span key={i}>{p.text}</span>))}</>
@@ -56,6 +58,13 @@ export function Watcher() {
       .catch(() => setOffline(true));
   }, []);
 
+  // Главная открывает список «Ждут проверки юриста» из своей колонки.
+  useEffect(() => {
+    const on = () => { setOpen(true); setShowPending(true); };
+    addEventListener(WATCHER_OPEN, on);
+    return () => removeEventListener(WATCHER_OPEN, on);
+  }, []);
+
   const toggle = (v: boolean) => {
     setOpen(v);
     try { localStorage.setItem(OPEN_KEY, v ? "1" : "0"); } catch {}
@@ -65,7 +74,6 @@ export function Watcher() {
   const list = watcherPending(lang);
   // Счётчик робота нужен, только пока его правка лежит в pull request и на сайт не попала.
   const pending = list.length || (s?.flagged ?? 0);
-  const quotes = quotesTotal();
 
   return (
     <aside className={`watcher${open ? " is-open" : ""}`} aria-label="Adilet Watcher">
@@ -79,8 +87,6 @@ export function Watcher() {
           {s ? (
             <dl className="watcher-facts">
               <div><dt>{t("Последняя сверка")}</dt><dd>{ru(s.checkedAt)}</dd></div>
-              <div><dt>{t("Под наблюдением")}</dt><dd>{n(s.acts, ["акт", "акта", "актов"], "акт")}</dd></div>
-              <div><dt>{t("Цитаты совпадают дословно")}</dt><dd>{t("{a} из {b}", { a: Math.max(0, quotes - pending), b: quotes })}</dd></div>
               {pending > 0 && (
                 <div className="watcher-pending">
                   <dt>
@@ -135,6 +141,7 @@ export function Watcher() {
             </>
           )}
           {s && s.events.length === 0 && <p className="watcher-sub muted">{t("Новых поправок к актам шаблонов пока нет.")}</p>}
+          <AppLink to="/watcher" className="watcher-link">{t("Об Adilet Watcher")}</AppLink>
           <a className="watcher-link" href={REPORT_URL} target="_blank" rel="noopener noreferrer">{t("Отчёт последней сверки")}</a>
         </div>
       )}

@@ -2,7 +2,8 @@
 #  - каждый день в 06:00 по Астане сверяет редакции актов и тексты статей, на которые ссылаются шаблоны;
 #    если что-то изменилось, готовит правку и открывает pull request. В main сам НИЧЕГО не вливает;
 #  - каждые 4 часа копит новые акты из ленты adilet;
-#  - по понедельникам открывает issue со списком новых актов за неделю.
+#  - по понедельникам открывает issue со списком новых актов за неделю;
+#  - при каждом запуске собирает ленту новостей для главной страницы (feed.json в ветке состояния).
 # Ручной запуск: вкладка Actions → Adilet Watcher → Run workflow.
 # Память робота (что уже видел, состояние для значка на сайте) — в ветке adilet-watcher-state.
 name: Adilet Watcher
@@ -129,6 +130,14 @@ jobs:
           node scripts/adilet-watcher/weekly.mjs watcher-state
           URL=$(gh issue create --title "$(cat watcher-out/issue-title.txt)" --body-file watcher-out/issue.md)
           echo "### Список за неделю: $URL" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Лента новостей для главной
+        # adilet, legalacts.egov.kz, Курултай, заголовки zakon.kz и события самого робота → watcher-state/feed.json.
+        # Сайт читает ленту прямо из ветки состояния: новости не требуют слияния в main.
+        continue-on-error: true
+        run: |
+          npx playwright install --with-deps chromium >/dev/null
+          node scripts/adilet-watcher/news.mjs watcher-state watcher-out | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Сохранить память робота
         if: always()
