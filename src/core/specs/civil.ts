@@ -1,7 +1,7 @@
 /** Раздел 5. Гражданский и административный процесс. */
 import type { Spec } from "../spec";
 import type { FormData, CalcItem } from "../types";
-import { moneyWords } from "../numbers";
+import { moneyWords, toNumber } from "../numbers";
 import { mrp } from "../mrp";
 
 const DISTRICT = "Алмалинский районный суд г. Алматы";
@@ -11,7 +11,7 @@ const DEFENDANT = { role: "Ответчик", kind: "any" as const, contacts: tr
 
 /** Госпошлина по имущественному иску: НК ст. 665 — 1 % для физлиц, 3 % для юрлиц. */
 function dutyCalc(d: FormData): CalcItem[] {
-  const price = Number(d.price) || 0;
+  const price = toNumber(d.price);
   if (!price) return [];
   const isOrg = (d.fromId ?? "").length === 12 && "456".includes((d.fromId ?? "")[4] ?? "");
   const rate = isOrg ? 0.03 : 0.01;

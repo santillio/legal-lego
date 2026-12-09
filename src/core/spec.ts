@@ -23,7 +23,7 @@
 import { formatRu, parseISO } from "./dates";
 import { catT, getDoc } from "./catalog";
 import { L, tr, type Lang } from "./i18n";
-import { countWords, dateWords, dateWordsKk, decimalWords, moneyWords, plural, words } from "./numbers";
+import { canSpell, countWords, dateWords, dateWordsKk, decimalWords, formatInt, MAX_DIGITS, moneyWords, parseDecimal, plural, words } from "./numbers";
 import { NORMS, needsCheck, normKk, type Norm, type NormId } from "./norms";
 import { checkIinBin } from "./validators";
 import { matchWhen } from "./doc";
@@ -185,34 +185,41 @@ export function runs(spec: Spec, d: FormData, text: string): Run[] {
       out.push({ blank: labelOf(spec, key), field: key });
       continue;
     }
-    const n = Number(raw.replace(",", "."));
+    // «254 000», «254000,50», «-1.5» — разбор без потери точности (огромные суммы тоже).
+    const num = parseDecimal(raw);
+    const int = num && !num.frac ? raw : null;
     const t = (text: string, bold?: boolean) => out.push(bold ? { text, bold, field: key } : { text, field: key });
-    switch (fmt) {
-      case "money":
-        t(isFinite(n) ? moneyWords(n, lang) : raw, isFinite(n));
-        break;
-      case "date":
-        t(formatRu(parseISO(raw)) || raw);
-        break;
-      case "datewords": {
-        const dt = parseISO(raw);
-        t(dt ? `${formatRu(dt)} (${lang === "kk" ? dateWordsKk(dt) : dateWords(dt)})` : raw);
-        break;
+    // Любой ввод показывается хотя бы как есть: ошибка прописи не должна ронять документ.
+    try {
+      switch (fmt) {
+        case "money":
+          t(num ? moneyWords(raw, lang) : raw, !!num);
+          break;
+        case "date":
+          t(formatRu(parseISO(raw)) || raw);
+          break;
+        case "datewords": {
+          const dt = parseISO(raw);
+          t(dt ? `${formatRu(dt)} (${lang === "kk" ? dateWordsKk(dt) : dateWords(dt)})` : raw);
+          break;
+        }
+        case "days":
+        case "wdays":
+        case "months":
+        case "years":
+          t(int ? countWords(int, L[lang].units[fmt], false, lang) : raw);
+          break;
+        case "num":
+          t(int && canSpell(int) ? `${formatInt(int)} (${words(int, { lang })})` : raw);
+          break;
+        case "pct":
+          t(num ? `${decimalWords(raw, lang)} ${lang === "kk" ? "пайыз" : !num.frac.slice(0, 3).replace(/0+$/, "") ? plural(Number(num.int.slice(-3)), ["процент", "процента", "процентов"]) : "процента"}` : raw);
+          break;
+        default:
+          t(raw);
       }
-      case "days":
-      case "wdays":
-      case "months":
-      case "years":
-        t(isFinite(n) && Number.isInteger(n) ? countWords(n, L[lang].units[fmt], false, lang) : raw);
-        break;
-      case "num":
-        t(isFinite(n) && Number.isInteger(n) ? `${n} (${words(n, { lang })})` : raw);
-        break;
-      case "pct":
-        t(isFinite(n) ? `${decimalWords(n, lang)} ${lang === "kk" ? "пайыз" : Number.isInteger(n) ? plural(n, ["процент", "процента", "процентов"]) : "процента"}` : raw);
-        break;
-      default:
-        t(raw);
+    } catch {
+      t(raw);
     }
   }
   if (last < text.length) out.push(text.slice(last));
@@ -583,6 +590,12 @@ export function fromSpec(spec: Spec): Template {
         return false;
       });
       if (bareTerms.length) w.push({ level: "warning", text: `Сроки или проценты в полях «${bareTerms.map((f) => f.label).join("», «")}» без расшифровки прописью: пишите «10 (десять) календарных дней».` });
+      // Числа: не число — подсказка; слишком длинное для прописи — подсказка (в тексте останутся цифры).
+      const nums = shown.flatMap((g) => g.fields).filter((f) => f.type === "number" && filled(d, f.key));
+      const notNum = nums.filter((f) => !parseDecimal(d[f.key]));
+      if (notNum.length) w.push({ level: "warning", text: `В полях «${notNum.map((f) => f.label).join("», «")}» нужно число цифрами, например 254000 или 254 000,50.` });
+      const tooBig = nums.filter((f) => parseDecimal(d[f.key]) && !canSpell(d[f.key]));
+      if (tooBig.length) w.push({ level: "warning", text: `Числа в полях «${tooBig.map((f) => f.label).join("», «")}» слишком большие для прописи (больше ${MAX_DIGITS} цифр): в документе они будут только цифрами.` });
       const all = [...w, ...(spec.check?.(d) ?? [])];
       return lang === "ru" ? all : all.map((x) => ({ ...x, text: tr(x.text, lang) }));
     },

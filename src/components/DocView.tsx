@@ -8,6 +8,7 @@ import { AskLawyer } from "./Contacts";
 import { AppLink } from "./link";
 import { Checked } from "./Shell";
 import { DisclaimerNote } from "./Legal";
+import { ErrorBoundary } from "./ErrorBoundary";
 import { useLang } from "./lang";
 
 function Facts({ d }: { d: CatalogDoc }) {
@@ -78,7 +79,9 @@ export function DocView({ id }: { id: string }) {
             <summary>{t("Требования к документу по реестру")}</summary>
             <Facts d={d} />
           </details>
-          <Builder key={tpl} templateId={tpl} />
+          <ErrorBoundary key={tpl} storageKeys={[`lc-kz:draft2:${tpl}`]}>
+            <Builder templateId={tpl} />
+          </ErrorBoundary>
           <DisclaimerNote />
         </>
       ) : (

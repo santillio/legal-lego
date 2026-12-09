@@ -1,4 +1,5 @@
 /** Раздел 1. Претензии и досудебное урегулирование. */
+import { toNumber } from "../numbers";
 import type { Spec } from "../spec";
 
 const CONTRACT = [
@@ -434,7 +435,7 @@ export const CLAIMS: Spec[] = [
       "На конец периода задолженность Стороны 2 перед Стороной 1 составляет {saldo:money}.",
     ],
     check: (d) => {
-      const [a, b, s] = [Number(d.debit), Number(d.credit), Number(d.saldo)];
+      const [a, b, s] = [toNumber(d.debit), toNumber(d.credit), toNumber(d.saldo)];
       return d.debit && d.credit && d.saldo && Math.abs(a - b - s) > 0.009 ? [{ level: "warning", text: "Сальдо не равно разнице между отгрузкой и оплатой." }] : [];
     },
   },

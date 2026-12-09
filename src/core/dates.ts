@@ -15,7 +15,7 @@ export function toISO(d: Date): string {
 }
 
 export function formatRu(d: Date | null): string {
-  if (!d) return "";
+  if (!d || Number.isNaN(d.getTime())) return "";
   return `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.${d.getFullYear()}`;
 }
 

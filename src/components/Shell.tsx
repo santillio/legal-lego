@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { ErrorBoundary } from "./ErrorBoundary";
 import { CHECKED_AT, DOCS, ACTS, splitChecks } from "@/core/catalog";
 import { LEGAL_PAGES } from "@/core/legal";
 import { useLang } from "./lang";
@@ -44,7 +45,7 @@ export function Shell({ active, children }: { active?: "docs" | "guides" | "laws
           <ThemeToggle />
         </div>
       </header>
-      <div id="main">{children}</div>
+      <div id="main"><ErrorBoundary>{children}</ErrorBoundary></div>
       <FirstVisitNotice />
       <Watcher />
       <footer className="site-foot">

@@ -429,3 +429,11 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .watcher-events span { color: var(--mute); font-size: 13px; }
 .watcher-link { font-size: 13px; }
 @media print { .watcher { display: none !important; } }
+
+/* Ошибка отрисовки блока (ErrorBoundary) */
+.crash { margin: 24px 0; padding: 18px 20px; border: 1px solid #e3b4a8; border-radius: 10px; background: #fdf3f0; color: #5a1e10; }
+.crash h2 { margin: 0 0 8px; font-size: 18px; }
+.crash p { margin: 0 0 12px; }
+.crash-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.crash-btns button { padding: 8px 12px; border-radius: 8px; border: 1px solid currentColor; background: #fff; color: inherit; cursor: pointer; }
+@media print { .crash { display: none !important; } }

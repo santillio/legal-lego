@@ -1,7 +1,7 @@
 import { addDays, daysBetween, formatRu, parseISO } from "../dates";
 import { val } from "../doc";
 import { quoteRuns } from "../spec";
-import { countWords, decimalWords, moneyWords } from "../numbers";
+import { countWords, decimalWords, moneyWords, toNumber } from "../numbers";
 import { kkTemplate } from "./kk";
 import { checkIinBin } from "../validators";
 import type { Block, FormData, Template, Warning } from "../types";
@@ -9,13 +9,14 @@ import type { Block, FormData, Template, Warning } from "../types";
 const DAY = ["день", "дня", "дней"] as const;
 
 function claimCalc(d: FormData) {
-  const debt = Math.max(0, Number(d.debt) || 0);
-  const rate = Math.max(0, Number(d.penalty) || 0);
+  const debt = Math.max(0, toNumber(d.debt));
+  const rate = Math.max(0, toNumber(d.penalty));
   const due = parseISO(d.due);
   const date = parseISO(d.date) ?? new Date();
   const overdue = due ? Math.max(0, daysBetween(due, date)) : 0;
   const penalty = Math.round(debt * (rate / 100) * overdue * 100) / 100;
-  const answerDays = Math.max(1, Math.floor(Number(d.answerDays) || 10));
+  // Срок ответа: от 1 до 3650 дней, иначе дата «оплатить до» не считается.
+  const answerDays = Math.min(3650, Math.max(1, Math.floor(toNumber(d.answerDays) || 10)));
   return { debt, rate, due, date, overdue, penalty, total: debt + penalty, answerDays, payBy: addDays(date, answerDays) };
 }
 

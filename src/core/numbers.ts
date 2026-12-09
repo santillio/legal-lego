@@ -21,6 +21,13 @@ const RU = {
     { forms: ["миллион", "миллиона", "миллионов"] as Forms, fem: false },
     { forms: ["миллиард", "миллиарда", "миллиардов"] as Forms, fem: false },
     { forms: ["триллион", "триллиона", "триллионов"] as Forms, fem: false },
+    { forms: ["квадриллион", "квадриллиона", "квадриллионов"] as Forms, fem: false },
+    { forms: ["квинтиллион", "квинтиллиона", "квинтиллионов"] as Forms, fem: false },
+    { forms: ["секстиллион", "секстиллиона", "секстиллионов"] as Forms, fem: false },
+    { forms: ["септиллион", "септиллиона", "септиллионов"] as Forms, fem: false },
+    { forms: ["октиллион", "октиллиона", "октиллионов"] as Forms, fem: false },
+    { forms: ["нониллион", "нониллиона", "нониллионов"] as Forms, fem: false },
+    { forms: ["дециллион", "дециллиона", "дециллионов"] as Forms, fem: false },
   ],
   zero: "ноль",
 };
@@ -28,7 +35,7 @@ const RU = {
 const KK = {
   units: ["", "бір", "екі", "үш", "төрт", "бес", "алты", "жеті", "сегіз", "тоғыз"],
   tens: ["", "он", "жиырма", "отыз", "қырық", "елу", "алпыс", "жетпіс", "сексен", "тоқсан"],
-  groups: [null, "мың", "миллион", "миллиард", "триллион"],
+  groups: [null, "мың", "миллион", "миллиард", "триллион", "квадриллион", "квинтиллион", "секстиллион", "септиллион", "октиллион", "нониллион", "дециллион"],
   zero: "нөл",
 };
 
@@ -65,60 +72,154 @@ function triadKk(n: number): string {
   return out.join(" ");
 }
 
-/** Целое число прописью. fem — женский род для единиц («одна», «две»). */
-export function words(value: number, opts: { fem?: boolean; lang?: Lang } = {}): string {
-  const { fem = false, lang = "ru" } = opts;
-  let n = Math.floor(Math.abs(value));
-  if (!Number.isSafeInteger(n)) throw new RangeError("Число слишком велико для прописи");
-  if (n === 0) return lang === "kk" ? KK.zero : RU.zero;
-  const parts: string[] = [];
-  let g = 0;
-  while (n > 0) {
-    const t = n % 1000;
-    if (t) {
-      if (lang === "kk") {
-        const name = KK.groups[g];
-        parts.unshift(name ? `${triadKk(t)} ${name}` : triadKk(t));
-      } else {
-        const grp = RU.groups[g];
-        const text = triadRu(t, grp ? grp.fem : fem);
-        parts.unshift(grp ? `${text} ${plural(t, grp.forms)}` : text);
-      }
-    }
-    n = Math.floor(n / 1000);
-    g++;
+/** Сколько цифр в целой части можно написать прописью: до дециллионов включительно (10^36 − 1). */
+export const MAX_DIGITS = 36;
+
+/** Число, разобранное без потери точности: знак, цифры целой части, цифры дробной. */
+export interface Decimal {
+  neg: boolean;
+  int: string;
+  frac: string;
+}
+
+/**
+ * Разбор числа из поля или из кода: «254 000», «254000,50», «-1.5», «1e21», 12.5, 10n.
+ * Строки разбираются как строки (без потери точности на огромных суммах). Не число — null.
+ */
+export function parseDecimal(value: number | bigint | string): Decimal | null {
+  if (typeof value === "bigint") return { neg: value < 0n, int: (value < 0n ? -value : value).toString(), frac: "" };
+  if (typeof value === "number") {
+    if (!Number.isFinite(value)) return null;
+    const abs = Math.abs(value);
+    // Без экспоненты: до 1e21 toFixed точен до заданных знаков, выше — целое через BigInt.
+    const [i, f = ""] = abs < 1e21 ? abs.toFixed(6).split(".") : [BigInt(abs).toString(), ""];
+    return norm({ neg: value < 0, int: i, frac: f });
   }
+  const s = String(value).replace(/[\s\u00a0\u202f]/g, "").replace(",", ".");
+  const m = s.match(/^([-+])?(\d*)(?:\.(\d*))?$/);
+  if (m && (m[2] || m[3])) return norm({ neg: m[1] === "-", int: m[2] || "0", frac: m[3] ?? "" });
+  // Экспонента («1e21», «2.5E-3») — через Number.
+  if (/^[-+]?(\d+\.?\d*|\.\d+)e[-+]?\d+$/i.test(s)) return parseDecimal(Number(s));
+  return null;
+}
+
+/** Число из поля для расчётов: «254 000,50» → 254000.5; не число — 0. */
+export function toNumber(value: string | undefined | null): number {
+  const d = parseDecimal(value ?? "");
+  const n = d ? Number(`${d.neg ? "-" : ""}${d.int}.${d.frac || "0"}`) : 0;
+  return Number.isFinite(n) ? n : 0;
+}
+
+function norm(d: Decimal): Decimal {
+  const int = d.int.replace(/^0+(?=\d)/, "");
+  const frac = d.frac.replace(/0+$/, "");
+  return { neg: d.neg && (int !== "0" || frac !== ""), int, frac };
+}
+
+/** Можно ли написать число прописью: это число и в целой части не больше MAX_DIGITS цифр. */
+export function canSpell(value: number | bigint | string): boolean {
+  const d = parseDecimal(value);
+  return !!d && d.int.length <= MAX_DIGITS;
+}
+
+/** Последние три цифры строки — для выбора формы слова. */
+const tail3 = (digits: string) => Number(digits.slice(-3));
+
+function spellDigits(digits: string, fem: boolean, lang: Lang): string {
+  if (/^0*$/.test(digits)) return lang === "kk" ? KK.zero : RU.zero;
+  const padded = digits.padStart(Math.ceil(digits.length / 3) * 3, "0");
+  const triads: number[] = [];
+  for (let i = 0; i < padded.length; i += 3) triads.push(Number(padded.slice(i, i + 3)));
+  const parts: string[] = [];
+  triads.forEach((t, i) => {
+    const g = triads.length - 1 - i;
+    if (!t) return;
+    if (lang === "kk") {
+      const name = KK.groups[g];
+      parts.push(name ? `${triadKk(t)} ${name}` : triadKk(t));
+    } else {
+      const grp = RU.groups[g];
+      const text = triadRu(t, grp ? grp.fem : fem);
+      parts.push(grp ? `${text} ${plural(t, grp.forms)}` : text);
+    }
+  });
   return parts.join(" ").replace(/\s+/g, " ").trim();
 }
 
-const group = (n: number) => new Intl.NumberFormat("ru-RU").format(n).replace(/ | /g, " ");
+/**
+ * Целое число прописью (дробная часть отбрасывается). fem — женский род для единиц («одна», «две»).
+ * Отрицательное — со словом «минус». Не число или больше MAX_DIGITS цифр — RangeError (проверка: canSpell).
+ */
+export function words(value: number | bigint | string, opts: { fem?: boolean; lang?: Lang } = {}): string {
+  const { fem = false, lang = "ru" } = opts;
+  const d = parseDecimal(value);
+  if (!d || d.int.length > MAX_DIGITS) throw new RangeError("Число нельзя написать прописью");
+  const text = spellDigits(d.int, fem, lang);
+  return d.neg && d.int !== "0" ? `минус ${text}` : text;
+}
+
+/** «4850000» → «4 850 000». */
+const groupDigits = (digits: string) => digits.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
 /** «4 850 000 (четыре миллиона восемьсот пятьдесят тысяч) теңге 00 тиын»; в казахском — «(төрт миллион сегіз жүз елу мың)». */
-export function moneyWords(amount: number, lang: Lang = "ru"): string {
-  const cents = Math.round((Number(amount) || 0) * 100);
-  const whole = Math.floor(cents / 100);
-  const rest = cents % 100;
-  return `${group(whole)} (${words(whole, { lang })}) теңге ${String(rest).padStart(2, "0")} тиын`;
+export function moneyWords(amount: number | bigint | string, lang: Lang = "ru"): string {
+  const d = parseDecimal(amount) ?? { neg: false, int: "0", frac: "" };
+  // Тиыны — до сотых, с округлением по третьему знаку.
+  let all = BigInt(d.int + d.frac.padEnd(2, "0").slice(0, 2));
+  if (Number(d.frac[2] ?? 0) >= 5) all += 1n;
+  const str = all.toString().padStart(3, "0");
+  const int = str.slice(0, -2).replace(/^0+(?=\d)/, "");
+  const cents = str.slice(-2);
+  const minus = d.neg && all > 0n ? "-" : "";
+  // Слишком большие суммы — только цифрами: пропись не помещается в документ (анкета предупреждает).
+  if (int.length > MAX_DIGITS) return `${minus}${groupDigits(int)} теңге ${cents} тиын`;
+  const w = spellDigits(int, false, lang);
+  return `${minus}${groupDigits(int)} (${minus && int !== "0" ? "минус " : ""}${w}) теңге ${cents} тиын`;
+}
+
+/** Целое из поля или кода для счёта («10», «1 000») или null. */
+function integer(value: number | bigint | string): Decimal | null {
+  const d = parseDecimal(value);
+  return d && !d.frac ? d : null;
+}
+
+/** «1000» → «1 000», остальное как есть. */
+export function formatInt(value: number | bigint | string): string {
+  const d = integer(value);
+  return d ? `${d.neg ? "-" : ""}${d.int.length > 4 ? groupDigits(d.int) : d.int}` : String(value);
 }
 
 /**
  * «15 (пятнадцать) рабочих дней» — именительный падеж.
  * В казахском после числа существительное не меняется: forms — одна форма, «15 (он бес) жұмыс күні».
+ * Не целое или слишком длинное — цифрами, без прописи.
  */
-export function countWords(n: number, forms: Forms | string, fem = false, lang: Lang = "ru"): string {
-  if (typeof forms === "string") return `${n} (${words(n, { lang })}) ${forms}`;
-  return `${n} (${words(n, { fem, lang })}) ${plural(n, forms)}`;
+export function countWords(n: number | bigint | string, forms: Forms | string, fem = false, lang: Lang = "ru"): string {
+  const d = integer(n);
+  if (!d || d.int.length > MAX_DIGITS) return `${String(n)} ${typeof forms === "string" ? forms : forms[2]}`;
+  const num = formatInt(n);
+  if (typeof forms === "string") return `${num} (${words(n, { lang })}) ${forms}`;
+  return `${num} (${words(n, { fem, lang })}) ${plural(tail3(d.int), forms)}`;
 }
 
 const FRACTION_KK = ["", "оннан", "жүзден", "мыңнан"];
 
+/** Целая и дробная (до трёх знаков) части для прописи дробей; null — нельзя. */
+function decimalParts(value: number | bigint | string): { intPart: string; frac: string; minus: string; i: string } | null {
+  const d = parseDecimal(value);
+  if (!d || d.int.length > MAX_DIGITS) return null;
+  const frac = d.frac.slice(0, 3).replace(/0+$/, "");
+  const neg = d.neg && (d.int !== "0" || frac !== "");
+  return { intPart: `${neg ? "-" : ""}${d.int}`, frac, minus: neg ? "минус " : "", i: d.int };
+}
+
 /** Десятичная дробь по-казахски: «0,1 (нөл бүтін оннан бір)». */
-function decimalWordsKk(value: number): string {
-  const [intPart, fracRaw = ""] = String(Number(value) || 0).split(".");
-  const i = Number(intPart);
-  const frac = fracRaw.slice(0, 3);
-  if (!frac) return `${intPart} (${words(i, { lang: "kk" })})`;
-  return `${intPart},${frac} (${words(i, { lang: "kk" })} бүтін ${FRACTION_KK[frac.length]} ${words(Number(frac), { lang: "kk" })})`;
+function decimalWordsKk(value: number | bigint | string): string {
+  const p = decimalParts(value);
+  if (!p) return String(value);
+  const { intPart, frac, minus, i } = p;
+  if (!frac) return `${intPart} (${minus}${spellDigits(i, false, "kk")})`;
+  return `${intPart},${frac} (${minus}${spellDigits(i, false, "kk")} бүтін ${FRACTION_KK[frac.length]} ${spellDigits(frac, false, "kk")})`;
 }
 
 /** Порядковое числительное по-казахски: последнее слово получает -ыншы/-інші/-ншы/-нші. */
@@ -147,15 +248,15 @@ const FRACTION: Record<number, Forms> = {
 };
 
 /** «0,1 (ноль целых одна десятая)»; до трёх знаков после запятой. */
-export function decimalWords(value: number, lang: Lang = "ru"): string {
+export function decimalWords(value: number | bigint | string, lang: Lang = "ru"): string {
   if (lang === "kk") return decimalWordsKk(value);
-  const [intPart, fracRaw = ""] = String(Number(value) || 0).split(".");
-  const i = Number(intPart);
-  const frac = fracRaw.slice(0, 3);
-  if (!frac) return `${intPart} (${words(i)})`;
+  const p = decimalParts(value);
+  if (!p) return String(value);
+  const { intPart, frac, minus, i } = p;
+  if (!frac) return `${intPart} (${minus}${spellDigits(i, false, "ru")})`;
   const f = Number(frac);
-  const whole = `${words(i, { fem: true })} ${plural(i, ["целая", "целых", "целых"])}`;
-  return `${intPart},${frac} (${whole} ${words(f, { fem: true })} ${plural(f, FRACTION[frac.length])})`;
+  const whole = `${minus}${spellDigits(i, true, "ru")} ${plural(tail3(i), ["целая", "целых", "целых"])}`;
+  return `${intPart},${frac} (${whole} ${spellDigits(frac, true, "ru")} ${plural(f, FRACTION[frac.length])})`;
 }
 
 const ORD = {
@@ -180,7 +281,8 @@ const MONTHS_GEN = ["января", "февраля", "марта", "апрел�
 export function dateWords(d: Date): string {
   const y = d.getFullYear();
   const r = y % 100;
-  if (y < 2000 || y > 2099) throw new RangeError("dateWords: поддерживаются 2000–2099 годы");
+  // Прописью — годы 2000–2099; иначе год цифрами: «восьмого декабря 2150 года».
+  if (y < 2000 || y > 2099) return `${ordinalGenitive(d.getDate())} ${MONTHS_GEN[d.getMonth()]} ${y} года`;
   const year = r === 0 ? "двухтысячного" : `${words(y - r)} ${ordinalGenitive(r)}`;
   return `${ordinalGenitive(d.getDate())} ${MONTHS_GEN[d.getMonth()]} ${year} года`;
 }
