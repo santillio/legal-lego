@@ -8,5 +8,6 @@
  "flagged": 4,
  "problems": 0,
  "pr": "https://github.com/santillio/legal-lego/pull/9",
- "events": []
+ "events": [],
+ "feed": true
 }
