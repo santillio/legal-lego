@@ -95,3 +95,14 @@ describe("фазз: числовые и датовые поля всех шаб�
     }
   });
 });
+
+describe("выгрузка .docx: все документы и виды", () => {
+  const all = [...TEMPLATES, ...TEMPLATES_KK].flatMap((t) => {
+    const sel = t.groups.flatMap((g) => g.fields).find((f) => f.type === "select" && f.key === "variant");
+    return (sel?.options ?? [{ value: "" }]).map((o) => [`${t.lang ?? "ru"} ${t.id}${o.value ? ` ${o.value}` : ""}`, t, o.value] as const);
+  });
+  it.each(all)("%s: файл собирается", async (_, t, variant) => {
+    const buf = await docxBuffer(compose(t, { ...defaults(t), date: "2026-12-09", ...(variant ? { variant } : {}) }));
+    expect(buf.subarray(0, 2).toString()).toBe("PK");
+  });
+});

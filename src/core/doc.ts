@@ -90,6 +90,16 @@ export function hasBlanks(doc: DocModel): boolean {
   return someRun(doc, (r) => typeof r === "object" && "blank" in r);
 }
 
+/** Подписи незаполненных мест документа, без повторов, в порядке появления. */
+export function blankLabels(doc: DocModel): string[] {
+  const out = new Set<string>();
+  someRun(doc, (r) => {
+    if (typeof r === "object" && "blank" in r) out.add(r.blank);
+    return false;
+  });
+  return [...out];
+}
+
 /** Документ без служебных пометок «проверить» (для чистовой выгрузки). */
 export function withoutFlags(doc: DocModel): DocModel {
   const f = (rs: Run[]) => rs.filter((r) => !(typeof r === "object" && "flag" in r));

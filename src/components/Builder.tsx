@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { compose, defaults, hasBlanks, hasFlags, matchWhen, startData, toPlainText, withoutFlags } from "@/core/doc";
+import { blankLabels, compose, defaults, hasBlanks, hasFlags, matchWhen, startData, toPlainText, withoutFlags } from "@/core/doc";
 import { NORMS, needsCheck, normLabel, normQuote, normSummary, type Norm } from "@/core/norms";
 import type { Lang } from "@/core/i18n";
 import { getTemplate } from "@/core/templates";
@@ -72,18 +72,32 @@ export function Builder({ templateId }: { templateId: string }) {
   const isUnverified = (n: Norm) => needsCheck(n, doc.lang);
   const unverified = doc.norms.filter((n) => isUnverified(NORMS[n])).length;
 
+  // Во встроенном просмотре (iframe мессенджера, почты, чата) браузер обычно запрещает скачивание.
+  const [framed, setFramed] = useState(false);
+  useEffect(() => {
+    try { setFramed(window.self !== window.top); } catch { setFramed(true); }
+  }, []);
+  const blanks = useMemo(() => blankLabels(doc), [doc]);
+
   async function download() {
-    const { docxBlob } = await import("@/core/render/docx");
-    const blob = await docxBlob(doc);
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = fileName(t.title, data.date);
-    a.rel = "noopener";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    const name = fileName(t.title, data.date);
+    try {
+      const { docxBlob } = await import("@/core/render/docx");
+      const blob = await docxBlob(doc);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      setMsg(ui("Файл {f} сохранён в папку загрузок браузера.", { f: name }));
+    } catch (e) {
+      console.error("Legal Lego: не удалось собрать .docx", e);
+      setMsg(ui("Не получилось собрать .docx. Скопируйте текст кнопкой «Копировать» и вставьте в Word."));
+    }
   }
 
   async function copy() {
@@ -170,6 +184,13 @@ export function Builder({ templateId }: { templateId: string }) {
           <button type="button" onClick={() => window.print()}>{ui("Печать")}</button>
           <button type="button" onClick={removeDraft}>{ui("Удалить черновик")}</button>
         </div>
+        {blocked && blanks.length > 0 && (
+          <p className="muted dl-why">
+            {ui("Скачать можно, когда заполнены все места, подсвеченные в документе. Осталось: {n}.", { n: blanks.length })}{" "}
+            {blanks.slice(0, 4).join("; ")}{blanks.length > 4 ? "…" : ""}
+          </p>
+        )}
+        {framed && <p className="warn">{ui("Файл открыт во встроенном просмотре, а там браузер может не дать скачать документ. Сохраните legal-lego.html на компьютер и откройте двойным кликом в Chrome, Edge или Firefox.")}</p>}
         <p role="status" className="muted">{msg}</p>
       </form>
 
