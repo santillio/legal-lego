@@ -1,0 +1,11 @@
+f0 200 1229083 https://legalacts.egov.kz/list
+f1 200 77216 https://www.zakon.kz/google-news-sitemap.xml
+p0 200 https://quryltai.kz/robots.txt -> https://quryltai.kz/robots.txt text=166 links=0 api=0
+p1 200 https://quryltai.kz/ -> https://quryltai.kz/kk/home text=3595 links=82 api=20
+p2 200 https://quryltai.kz/ru -> https://quryltai.kz/ru/home text=3403 links=82 api=19
+p3 200 https://www.parlam.kz/robots.txt -> https://www.parlam.kz/robots.txt text=4073 links=69 api=0
+p4 200 https://www.parlam.kz/ru -> https://www.parlam.kz/ru text=3943 links=69 api=0
+p5 ERR https://mazhilis.parlam.kz/ru page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://mazhilis.parlam.kz/ru", waiting until "networkidle"
+

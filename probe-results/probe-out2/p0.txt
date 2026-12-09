@@ -1,0 +1,22 @@
+https://quryltai.kz/robots.txt
+https://quryltai.kz/robots.txt
+200
+
+User-agent: *
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*?*
+Allow: /
+Allow: /ru/
+Allow: /kk/
+Allow: /en/
+Crawl-delay: 10
+
+Sitemap: https://quryltai.kz/sitemap.xml
+
+
+=== LINKS
+
+
+=== API
+[]

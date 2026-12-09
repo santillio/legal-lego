@@ -1,0 +1,1503 @@
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.zakon.kz/sobytiia/6541588-kazakhstanets-ne-sterpel-dolgogo-obsluzhivaniya-i-razgromil-kafe.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T08:21:44.3161500Z</news:publication_date>
+      <news:title>Казахстанец не стерпел долгого обслуживания и разгромил кафе</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-04-01/file-9b132c02-0657-404b-8370-83121f50b4f0/800x450.webp</image:loc>
+      <image:title>Кулак</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541587-chto-budet-s-tsenami-na-uslugi-sotsobektov-v-kazakhstane-posle-izmeneniya-pravil-arendy-gosimushchestva.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T08:21:25.9580650Z</news:publication_date>
+      <news:title>Что будет с ценами на услуги соцобъектов в Казахстане после изменения правил аренды госимущества</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-12-26/file-aef0b5ab-77c4-4514-b232-9cff011c06d0/800x450.webp</image:loc>
+      <image:title>Каток</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541586-kosnutsya-li-novye-pravila-upravleniya-gosimushchestvom-samrukazyna.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T08:15:30.8219980Z</news:publication_date>
+      <news:title>Коснутся ли новые правила управления госимуществом "Самрук-Қазына"</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-06-10/file-15a9a8cb-df34-48c2-b278-b5da2a00e06e/800x450.webp</image:loc>
+      <image:title>Самрук-Казына</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/finansy/6541582-vremya-pokupat-zhile-tseny-na-novostroyki-ostanovilis.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T08:08:15.5945470Z</news:publication_date>
+      <news:title>Время покупать жилье: цены на новостройки остановились</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-03-27/file-dc65e983-f87f-47a7-9e38-054d7ee44f1e/800x450.webp</image:loc>
+      <image:title>Строительные работы </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541585-52-psikhologomedikopedagogicheskikh-konsultatsii-dlya-osobykh-detey-otkroyut-v-kazakhstane.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T08:04:08.5505610Z</news:publication_date>
+      <news:title>52 психолого-медико-педагогических консультации для особых детей откроют в Казахстане</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-03-25/file-426bc842-5adb-4773-8337-6569abf36e3d/800x450.webp</image:loc>
+      <image:title>Буллинг</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541583-trevelbloger-iz-frantsii-vystupila-s-poslednim-slovom-v-sude-astany.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T08:01:26.0000000Z</news:publication_date>
+      <news:title>Тревел-блогер из Франции выступила с последним словом в суде Астаны</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2024-12-20/file-b19bc1bd-06fd-4407-9d49-d7c78d6c1f77/800x428.webp</image:loc>
+      <image:title>Молоток судьи</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541584-v-kazakhstane-khotyat-izmenit-sistemu-podderzhki-detey-s-osobymi-potrebnostyami.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T07:56:41.4477730Z</news:publication_date>
+      <news:title>В Казахстане хотят изменить систему поддержки детей с особыми потребностями</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-03-25/file-36eb1837-fd4f-4610-a51a-f3f00b939ddf/800x450.webp</image:loc>
+      <image:title>Детский сад</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541580-za-chto-mogut-zabrat-privatizirovannye-gosobekty-v-kazakhstane.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T07:49:22.0000000Z</news:publication_date>
+      <news:title>За что могут забрать приватизированные гособъекты в Казахстане</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-03-28/file-1bf74839-7c29-42de-ad1a-467d33fc1a9d/800x450.webp</image:loc>
+      <image:title>Астана, Байтерек</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/kultura-shoubiz/6541581-nash-russkiy-ache-sergey-bezrukov-pokhvalil-yunogo-aktera-iz-kyrgyzstana-i-sam-narvalsya-na-komplimenty.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T07:48:29.0000000Z</news:publication_date>
+      <news:title>"Наш русский Аче": Сергей Безруков похвалил юного актера из Кыргызстана и сам нарвался на комплименты</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-93a84ea8-b5d7-4064-9f56-be4fff7d14f9/800x450.webp</image:loc>
+      <image:title>Нургазы Барпиев, Сергей Безруков</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541579-skolko-osobennykh-detey-poluchayut-posobiya-v-kazakhstane.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T07:46:37.0000000Z</news:publication_date>
+      <news:title>Сколько "особенных" детей получают пособия в Казахстане</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-05-22/file-63b0b650-9b80-4db4-ab87-e11870f5cf8a/800x450.webp</image:loc>
+      <image:title>Инвалидная коляска</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/ekonomika-biznes/6541578-v-kazakhstane-nashli-sposob-sokratit-raskhody-na-soderzhanie-gosobektov.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T07:43:49.0000000Z</news:publication_date>
+      <news:title>В Казахстане нашли способ сократить расходы на содержание гособъектов</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-03-28/file-6108c6cc-85f6-4d87-a976-955155630361/800x450.webp</image:loc>
+      <image:title>Астана, Байтерек</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sobytiia/6541560-21letniy-kazakhstanets-popal-v-top10-samykh-vysokooplachivaemykh-kibersportsmenov-v-mire.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T07:37:53.0000000Z</news:publication_date>
+      <news:title>21-летний казахстанец попал в топ-10 самых высокооплачиваемых киберспортсменов в мире</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-66ca808b-d546-47cc-b47d-c26806f99de9/800x450.webp</image:loc>
+      <image:title>Даниил Голубенко (molodoy)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sport/6541569-alkhamdi-zabral-989y-gol-ronaldu-i-zatem-izvinilsya-pered-kapitanom.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T07:34:21.0000000Z</news:publication_date>
+      <news:title>Аль-Хамди забрал 989-й гол Роналду и затем извинился перед капитаном</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-21dcbd5f-438a-4378-aa13-1e5cd2ad4624/800x450.webp</image:loc>
+      <image:title>Игроки Аль-Насра</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541574-delo-trevelblogera-iz-frantsii-anais-enima-gotova-k-primireniyu.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T07:32:29.0000000Z</news:publication_date>
+      <news:title>Дело тревел-блогера из Франции: Анаис Енима готова к примирению</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2024-12-13/file-6580d302-e95e-4a99-bc83-31de0dda952b/800x450.webp</image:loc>
+      <image:title>Молоток судьи </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/ekonomika-biznes/6541576-50-investitsionnykh-proektov-i-361-tysyachi-rabochikh-mest-chto-stroitsya-v-kazakhstane-pri-podderzhke-brk.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T07:30:27.0000000Z</news:publication_date>
+      <news:title>50 инвестиционных проектов и 36,1 тысячи рабочих мест: что строится в Казахстане при поддержке БРК</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-d079848b-8a26-4c95-96f6-a6a0971484c2/800x450.webp</image:loc>
+      <image:title>Банк развития Казахстана, строительство, проекты</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541573-dopolnitelno-vkladyvatsya-v-nelikvidnye-obekty-budut-v-kazakhstane.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T07:08:12.0000000Z</news:publication_date>
+      <news:title>Дополнительно вкладываться в неликвидные объекты будут в Казахстане</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-08-20/file-0b17c379-7087-4331-900c-86384fc08603/800x450.webp</image:loc>
+      <image:title>Акимат города Алматы</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541572-kazakhstan-s-10-po-12-dekabrya-zhdut-meteli-i-dozhdi-so-snegom-na-fone-potepleniya-do-7c.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T06:56:29.0000000Z</news:publication_date>
+      <news:title>Казахстан с 10 по 12 декабря ждут метели и дожди со снегом на фоне потепления до +7°C</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-11-26/file-bf0e1ab6-80ff-4ddf-a58b-6ce543a2974d/800x450.webp</image:loc>
+      <image:title>Метель</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/stati/6541452-devochka-kotoroy-voskhishchalsya-mayk-tayson-kak-segodnya-zhivet-evnika-sadvakasova.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T06:54:19.0000000Z</news:publication_date>
+      <news:title>Девочка, которой восхищался Майк Тайсон: как сегодня живет Эвника Садвакасова</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-13eb3ca5-2554-4e8a-8c89-fd041b82adee/800x450.webp</image:loc>
+      <image:title>Боксерша из Павлодара Эвника Садвакасова</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541571-v-aeroportu-almaty-zaderzhany-dva-inostrantsa-pribyvshie-iz-pkhuketa-v-knb-nazvali-prichinu.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T06:46:33.0000000Z</news:publication_date>
+      <news:title>В аэропорту Алматы задержаны два иностранца, прибывшие из Пхукета: в КНБ назвали причину</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-4cb60090-0f0e-4564-90ab-648087bc3543/800x450.webp</image:loc>
+      <image:title>Алматы, аэропорт, иностранцы, задержание, КНБ, наркотики</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541568-bolshe-zarabatyvat-na-arende-gosudarstvennykh-ploshchadey-planiruyut-v-kazakhstane.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T06:36:17.0000000Z</news:publication_date>
+      <news:title>Больше зарабатывать на аренде государственных площадей планируют в Казахстане</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-03-27/file-67735eff-601a-40d5-84e8-049630115bdd/800x450.webp</image:loc>
+      <image:title>Покупка жилья, ипотека</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/pravo/6541570-podgotovka-medikov-i-farmatsevtov-utverzhdeny-pravila.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T06:35:59.0000000Z</news:publication_date>
+      <news:title>Подготовка медиков и фармацевтов: утверждены правила</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-02-20/file-73c5f65c-4ea9-48ef-9145-e46692212af2/800x450.webp</image:loc>
+      <image:title>Студенты медицинского вуза </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/kultura-shoubiz/6541567-postuchali-sverkhu-ivan-okhlobystin-opravdalsya-za-grubye-slova-v-adres-5letney-devochki-no-emu-ne-poverili.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T06:33:09.0000000Z</news:publication_date>
+      <news:title>"Постучали сверху": Иван Охлобыстин оправдался за грубые слова в адрес 5-летней девочки, но ему не поверили</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-bfb31170-d950-4435-9ebd-0417c35cece2/800x450.webp</image:loc>
+      <image:title>Иван Охлобыстин</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/finansy/6541558-dvizhenie-vverkh-kazakhstan-vkhodit-v-tsikl-ekonomicheskogo-rosta.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T06:28:00.0000000Z</news:publication_date>
+      <news:title>Движение вверх: Казахстан входит в цикл экономического роста</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-02-27/file-5a356880-3bc4-4fec-8978-2fe269678c2d/800x450.webp</image:loc>
+      <image:title>Экономика Казахстана</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541566-novyy-park-otkryli-v-almaty-k-35letiyu-nezavisimosti-kazakhstana.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T06:24:19.0000000Z</news:publication_date>
+      <news:title>Новый парк открыли в Алматы к 35-летию Независимости Казахстана</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-42b3b1bf-4267-4862-bff4-82e04a6e0ea1/800x450.webp</image:loc>
+      <image:title>Алматы, парк, открытие</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541565-otvetstvennost-rukovoditeley-spk-uzhestochayut-v-kazakhstane.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T06:21:30.4831250Z</news:publication_date>
+      <news:title>Ответственность руководителей СПК ужесточают в Казахстане</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-02-27/file-84b448dd-9af2-474d-9a03-9b8c4f09928b/800x450.webp</image:loc>
+      <image:title>Накопления</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/finansy/6541564-kursy-valyut-v-obmennikakh-astany-i-almaty-na-9-dekabrya.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T06:14:15.0448870Z</news:publication_date>
+      <news:title>Курсы валют в обменниках Астаны и Алматы на 9 декабря</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-02-25/file-d3c78579-7bcd-4a34-83dc-161b06c18da8/800x450.webp</image:loc>
+      <image:title>Обмен валют</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541563-zhumangarin-rasskazal-kak-budut-otsenivat-rabotu-spk-i-za-chto-nakazyvat-ikh-rukovodstvo.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T06:06:50.0000000Z</news:publication_date>
+      <news:title>Жумангарин рассказал, как будут оценивать работу СПК и за что наказывать их руководство</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-11-13/file-bf4dead7-dc56-42c9-8acc-c1f49148bb48/800x450.webp</image:loc>
+      <image:title>Графики</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sobytiia/6541562-aes-balash-planiruyut-nachat-stroit-v-2027-godu-i-zapustit-k-seredine-2030kh.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T06:03:46.3637170Z</news:publication_date>
+      <news:title>АЭС "Балқаш" планируют начать строить в 2027 году и запустить к середине 2030-х</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-152537f8-f63f-4e02-a12e-c3e0467c6f52/800x450.webp</image:loc>
+      <image:title>Алексей Лихачёв, Олжас Бектенов</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/stati/6541489-byl-shokirovan-uvidev-video-bolshoe-intervyu-s-proslavivshimsya-pozharnym-iz-astany.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T05:55:13.0000000Z</news:publication_date>
+      <news:title>"Был шокирован, увидев видео": большое интервью с прославившимся пожарным из Астаны</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-72875b4d-1e78-43f4-8841-9b9afa9ed639/800x450.webp</image:loc>
+      <image:title>Даурен Тунгатов</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sport/6541552-trener-slavii-zaplakal-posle-gromkoy-pobedy-nad-bavariey-v-lige-chempionov.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T05:51:12.0000000Z</news:publication_date>
+      <news:title>Тренер "Славии" заплакал после громкой победы над "Баварией" в Лиге чемпионов</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-95485194-97bb-4976-8e71-122adc814cd3/800x450.webp</image:loc>
+      <image:title>ФК Славия</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541555-deyatelnost-spk-stanut-zhestche-regulirovat-v-kazakhstane.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T05:50:04.0000000Z</news:publication_date>
+      <news:title>Деятельность СПК станут жестче регулировать в Казахстане</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-06-25/file-25985a61-a7c1-4b96-97a2-09d262686c9b/800x450.webp</image:loc>
+      <image:title>Чеки, выдача чека, выдача чеков</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sobytiia/6541561-izza-prostogo-postupka-shkolnika-iz-atyrau-priglasili-k-akimu-oblasti-chto-proizoshlo.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T05:43:50.0000000Z</news:publication_date>
+      <news:title>Из-за простого поступка школьника из Атырау пригласили к акиму области: что произошло</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-693dc174-e5d7-4e5e-97ec-60d0dd3f13b1/800x533.webp</image:loc>
+      <image:title>Болат Акчулаков, школьник, мама</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/pravo/6541559-vzaimodeystvie-mezhdu-operatorami-svyazi-i-potrebitelyami-vneseny-izmeneniya.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T05:39:05.0000000Z</news:publication_date>
+      <news:title>Взаимодействие между операторами связи и потребителями: внесены изменения</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-04-16/file-c2fa0f27-f313-4b84-b655-136cfa52b315/800x450.webp</image:loc>
+      <image:title>Интернет вышка </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/kultura-shoubiz/6541557-legendarnaya-zhenshchina-zvezda-sluzhebnogo-romana-alisa-freyndlikh-poluchila-tysyachi-priznaniy-v-den-92letiya.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T05:23:19.0000000Z</news:publication_date>
+      <news:title>"Легендарная женщина": звезда "Служебного романа" Алиса Фрейндлих получила тысячи признаний в день 92-летия</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-fdcb7615-9408-4156-b538-e716786537ff/800x450.webp</image:loc>
+      <image:title>Алиса Фрейндлих</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sobytiia/6541556-lexus-mercedes-i-eshche-chetyre-avto-afm-raskrylo-onlaynkazino-kotoroe-sobralo-pochti-19-mlrd-tege.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T05:17:48.0000000Z</news:publication_date>
+      <news:title>Lexus, Mercedes и еще четыре авто: АФМ раскрыло онлайн-казино, которое собрало почти 1,9 млрд теңге</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-c78da05a-2459-4029-bfb7-34967acd429c/800x450.webp</image:loc>
+      <image:title>Шымкент, прямые трансляции, азартные игры, аресты</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/pravo/6541554-natsionalnyy-klassifikator-budut-ispolzovat-pri-vedenii-reestra-tsifrovykh-obektov.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T05:04:16.0000000Z</news:publication_date>
+      <news:title>Национальный классификатор будут использовать при ведении реестра цифровых объектов</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-12-10/file-b6b6835e-eb16-4218-ab5f-be6f6dd44c28/800x450.webp</image:loc>
+      <image:title>Цифровизация </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541553-ekonomika-turkestanskoy-oblasti-vyrosla-pochti-v-tri-raza-na-konferentsii-partii-dlet-podveli-itogi.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T05:03:00.0000000Z</news:publication_date>
+      <news:title>Экономика Туркестанской области выросла почти в три раза: на конференции партии "Әділет" подвели итоги</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-1cfa9e78-385e-4158-9b25-1a9ea90943e1/800x450.webp</image:loc>
+      <image:title>конференция</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541551-trevozhnyy-signal-prozvuchit-v-almaty-dchs-obyasnil-prichinu.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T04:56:06.0000000Z</news:publication_date>
+      <news:title>Тревожный сигнал прозвучит в Алматы: ДЧС объяснил причину</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-54739425-bcec-4907-8026-3e31518a24db/800x450.webp</image:loc>
+      <image:title>сирена, Алматы</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541550-novye-migratsionnye-pravila-kak-inostrantsam-poluchit-pmzh-v-kazakhstane.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T04:51:59.7857720Z</news:publication_date>
+      <news:title>Новые миграционные правила: как иностранцам получить ПМЖ в Казахстане</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-05-27/file-e8a7ed56-5c18-4704-9b7f-9a3d2af2bb8c/800x450.webp</image:loc>
+      <image:title>Люди в аэропорту </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541465-v-epokhu-tsifrovogo-razvitiya-kakie-umnye-itresheniya-dlya-zhizni-primenyayut-v-almaty.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T04:50:52.0000000Z</news:publication_date>
+      <news:title>В эпоху цифрового развития: какие умные IT-решения для жизни применяют в Алматы</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-999ff143-837a-4df8-9846-8cc2ab2be79c/800x450.webp</image:loc>
+      <image:title>Алматы</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sport/6541546-sindarov-otmetil-den-rozhdeniya-i-vyigral-ochen-vazhnuyu-partiyu-u-gukesha.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T04:45:15.0000000Z</news:publication_date>
+      <news:title>Синдаров отметил день рождения и выиграл очень важную партию у Гукеша</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-92fca109-11ec-43ad-9f3e-be1f69480e0a/800x450.webp</image:loc>
+      <image:title>Жавохир Синдаров</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/pravo/6541549-v-kazakhstane-rasshirili-perechen-tovarov-podlezhashchikh-obyazatelnoy-markirovke.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T04:42:40.8664260Z</news:publication_date>
+      <news:title>В Казахстане расширили перечень товаров, подлежащих обязательной маркировке</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-06-10/file-9036ff5a-8d6b-4afe-863d-f2701c17df87/800x450.webp</image:loc>
+      <image:title>Маркировка товаров</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/kultura-shoubiz/6541548-dazhe-dvukhkomnatnyy-pukhovik-ne-spasaet-tatyana-turlay-i-chingiz-kapin-snyali-novyy-khit-pro-almatintsev-v-astane.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T04:38:33.0000000Z</news:publication_date>
+      <news:title>Даже "двухкомнатный пуховик" не спасает: Татьяна Турлай и Чингиз Капин сняли новый хит про алматинцев в Астане</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-11-07/file-890d7270-dc98-4e96-a33e-f1a8a4432bed/800x450.webp</image:loc>
+      <image:title>Метель</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/pravo/6541547-kakuyu-kvotu-na-privlechenie-inostrannoy-rabochey-sily-ustanovyat-v-2027-godu.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T04:31:14.0000000Z</news:publication_date>
+      <news:title>Какую квоту на привлечение иностранной рабочей силы установят в 2027 году</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-03-27/file-ccb0c841-bdaf-471d-aec7-1a8d992642e7/800x450.webp</image:loc>
+      <image:title>Строительные работы </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541545-s-kazakhstanki-cherez-sud-potrebovali-vernut-bolee-2-mln-tege-dekretnykh-chto-proizoshlo.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T04:21:15.0000000Z</news:publication_date>
+      <news:title>С казахстанки через суд потребовали вернуть более 2 млн теңге декретных: что произошло</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-03-06/file-b853311b-2a66-493e-87a7-f226adce075f/800x450.webp</image:loc>
+      <image:title>Тенге, деньги</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/pravo/6541543-optovaya-i-roznichnaya-prodazha-lekarstv-chto-izmenilos.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T04:04:57.0000000Z</news:publication_date>
+      <news:title>Оптовая и розничная продажа лекарств: что изменилось</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-06-03/file-6bb0cfe9-e3c8-4b8b-b15e-d685be2bc534/800x450.webp</image:loc>
+      <image:title>Аптека</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sobytiia/6541544-rastenie-s-neobychnym-nazvaniem-pokazali-v-botsadu-almaty.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T04:03:16.0000000Z</news:publication_date>
+      <news:title>Растение с необычным названием показали в ботсаду Алматы</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-8d790a20-4b81-4ed8-a9f3-e622d881f939/800x449.webp</image:loc>
+      <image:title>Алматы, ботсад, цветы</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sport/6541539-syn-ronaldu-otkazalsya-vystupat-pod-nomerom-ottsa.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T03:55:52.9659400Z</news:publication_date>
+      <news:title>Сын Роналду отказался выступать под номером отца</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-61928994-ad9b-4519-a366-cb3fc751e26d/800x450.webp</image:loc>
+      <image:title>Спортсмены</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541542-snegopady-nakroyut-srazu-devyat-regionov-kazakhstana-9-dekabrya--dorozhnyy-prognoz.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T03:46:39.0000000Z</news:publication_date>
+      <news:title>Снегопады накроют сразу девять регионов Казахстана 9 декабря – дорожный прогноз</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-03-18/file-692a6d1a-923a-495c-95ab-ba0a04b9f36e/800x450.webp</image:loc>
+      <image:title>Закрытая дорога </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/mir/6541538-vybory-vo-frantsii-opros-pokazal-pobedu-novogo-kandidata-vo-vtorom-ture.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T03:28:47.0000000Z</news:publication_date>
+      <news:title>Выборы во Франции: опрос показал победу нового кандидата во втором туре</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-062298ee-bf0f-46b0-9a8f-aeff8c2e11e4/800x450.webp</image:loc>
+      <image:title>Город</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541541-do-15-let-lisheniya-svobody-mvd-raskrylo-opasnuyu-skhemu-v-trekh-gorodakh-kazakhstana.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T03:23:42.0000000Z</news:publication_date>
+      <news:title>"До 15 лет лишения свободы": МВД раскрыло опасную схему в трех городах Казахстана</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-02-25/file-3a5c71ed-e0bf-4506-8f2d-abe8954c23bd/800x450.webp</image:loc>
+      <image:title>МВД РК</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/finansy/6541537-tseny-na-zoloto-chto-budet-s-dragmetallom-posle-9-dekabrya.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T02:57:44.0000000Z</news:publication_date>
+      <news:title>Цены на золото: что будет с драгметаллом после 9 декабря</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-02-27/file-5958d97e-372d-4251-8d16-36e17e7e3553/800x450.webp</image:loc>
+      <image:title>Золотые слитки</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sovety/6541540-chto-posmotret-sem-fantasticheskikh-filmov-v-kotorykh-geroi-pytayutsya-izmenit-budushchee.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T02:38:35.0000000Z</news:publication_date>
+      <news:title>Что посмотреть: семь фантастических фильмов, в которых герои пытаются изменить будущее</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-b12ca706-3084-466d-b7c8-3a6da2aad38c/800x450.webp</image:loc>
+      <image:title>Кино</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/nauka/6541536-vysotoy-12-metrov-v-rumynii-nashli-vkhod-v-2200letnyuyu-grobnitsu.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T02:20:27.0000000Z</news:publication_date>
+      <news:title>Высотой 12 метров: в Румынии нашли вход в 2200-летнюю гробницу</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-72389d7f-5cc8-4124-87fe-fb91d6c96b0a/800x450.webp</image:loc>
+      <image:title>Археологическая находка</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sovety/6541535-napitok-k-novomu-godu-neobychnyy-retsept-goryachego-shokolada-kotoryy-mozhno-est-lozhkoy.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T01:56:52.0000000Z</news:publication_date>
+      <news:title>Напиток к Новому году: необычный рецепт горячего шоколада, который можно есть ложкой</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-9e615930-d2c4-4d7c-be2c-92f14654dd3a/800x450.webp</image:loc>
+      <image:title>Еда</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sport/6541534-australian-open2027-prinyal-ofitsialnoe-reshenie-po-rybakinoy-i-andreevoy.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T01:31:47.0000000Z</news:publication_date>
+      <news:title>Australian Open-2027 принял официальное решение по Рыбакиной и Андреевой</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-09/file-5bdba1c6-4cf2-486b-8b48-4a7d299299ee/800x450.webp</image:loc>
+      <image:title>Спортсмены</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/turizm/6541533-drevnee-egipetskikh-piramid-gde-raspolozhen-samyy-staryy-gorod-evropy.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T00:59:00.0000000Z</news:publication_date>
+      <news:title>Древнее египетских пирамид: где расположен самый старый город Европы</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-aec88bdb-ced8-4214-bff5-6ba3c5039202/800x450.webp</image:loc>
+      <image:title>Город</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sovety/6541532-izvestny-tri-znaka-zodiaka-kotorye-uznayut-vkus-uspekha-sovsem-skoro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T00:29:14.8654310Z</news:publication_date>
+      <news:title>Известны три знака зодиака, которые узнают вкус успеха совсем скоро</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-54a2ed83-f69d-4023-9a8b-48a442dc7cbf/800x450.webp</image:loc>
+      <image:title>Человек</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541531-v-odnoy-iz-oblastey-kazakhstana-srochno-proveryayut-natsenki-v-magazinakh.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T23:56:37.0000000Z</news:publication_date>
+      <news:title>В одной из областей Казахстана срочно проверяют наценки в магазинах</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-01-27/file-0ca160f5-0957-4b17-9c81-24c6b95498f6/800x450.webp</image:loc>
+      <image:title>Цены на продукты </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/turizm/6541530-lednik-v-alpakh-otdal-telo-alpinista-spustya-70-let-kem-on-byl.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T23:30:00.0000000Z</news:publication_date>
+      <news:title>Ледник в Альпах отдал тело альпиниста спустя 70 лет: кем он был</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-b30fa776-f0fa-4dc2-a626-650f40d317e9/800x450.webp</image:loc>
+      <image:title>Альпинисты</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/nauka/6541529-arkheologi-raskryli-taynyy-smysl-4500letnego-shlema-iz-chistogo-zolota.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T22:56:33.7729350Z</news:publication_date>
+      <news:title>Археологи раскрыли тайный смысл 4500-летнего шлема из чистого золота</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-d58b2c27-5f86-417a-9073-62afda169c0e/800x450.webp</image:loc>
+      <image:title>Археологическая находка</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/mir/6541528-vozle-chernobylskoy-zony-otchuzhdeniya-vstretili-pochti-nevidimogo-zverya.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T22:28:51.2755300Z</news:publication_date>
+      <news:title>Возле Чернобыльской зоны отчуждения встретили почти "невидимого" зверя</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-6d416ce0-6984-4be4-827b-c8c12ac2720d/800x450.webp</image:loc>
+      <image:title>Природа</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/kultura-shoubiz/6541527-semya-sergeya-sosedova-podaet-v-sud-na-andreya-malakhova.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T21:59:00.0000000Z</news:publication_date>
+      <news:title>Семья Сергея Соседова подает в суд на Андрея Малахова</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-2a900fb3-bbd0-4901-9f61-f8744da3288f/800x450.webp</image:loc>
+      <image:title>Знаменитости</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sport/6541526-asaubaevu-obvinili-v-neudache-sindarova-v-bitve-za-shakhmatnuyu-koronu.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T21:30:00.0000000Z</news:publication_date>
+      <news:title>Асаубаеву обвинили в неудаче Синдарова в битве за шахматную корону</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-564e043d-4ece-42f5-8a60-c58be9b71328/800x450.webp</image:loc>
+      <image:title>Спортсмены</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/mir/6541521-uvyazli-po-sheyu-v-polshe-vyzvolili-iz-bolota-devyat-zubrov.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T20:44:05.1327380Z</news:publication_date>
+      <news:title>Увязли по шею: в Польше вызволили из болота девять зубров</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-dab04384-a99a-43f0-a4aa-43b239aef293/800x450.webp</image:loc>
+      <image:title>спасение зубров</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/mir/6541525-volk-zabezhal-v-kebabnuyu-v-turtsii-i-popal-na-video.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T20:35:20.2682420Z</news:publication_date>
+      <news:title>Волк забежал в кебабную в Турции и попал на видео</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-9dccf5b5-8915-4573-a5a9-77971c960f66/800x450.webp</image:loc>
+      <image:title>волк</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sobytiia/6541524-spryatalas-pod-matrasom-spasateli-obnaruzhili-devochku-v-goryashchey-kvartire-v-karagande.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T20:30:37.5671380Z</news:publication_date>
+      <news:title>Спряталась под матрасом: спасатели обнаружили девочку в горящей квартире в Караганде</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-6f1ae78e-936f-4d54-bb52-09ffe5cc43e1/800x450.webp</image:loc>
+      <image:title>пожарный</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sobytiia/6541523-do-16-tys-mashin-v-sutki-politsiya-usilila-kontrol-na-trasse-aktobe--kyzylorda.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T20:28:35.6641260Z</news:publication_date>
+      <news:title>До 16 тыс. машин в сутки: полиция усилила контроль на трассе Актобе – Кызылорда</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-46bc41cb-cc7b-4e0b-8638-3f20c9eef771/800x450.webp</image:loc>
+      <image:title>полиция</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/mir/6541522-tayny-kolizeya-turistam-otkryli-drevnyuyu-shkolu-gladiatorov.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T20:19:24.1029650Z</news:publication_date>
+      <news:title>Тайны Колизея: туристам открыли древнюю школу гладиаторов</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-9db67dd9-5228-4b0d-aa46-88727eaed25b/800x450.webp</image:loc>
+      <image:title>Рим</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sobytiia/6541520-spasateli-prishli-na-pomoshch-popavshey-v-bedu-koshke-v-aktobe.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T19:56:11.0633720Z</news:publication_date>
+      <news:title>Спасатели пришли на помощь попавшей в беду кошке в Актобе</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-02-25/file-371c64f2-6283-4b19-86a9-218105b66597/800x450.webp</image:loc>
+      <image:title>Спасатели</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sovety/6541519-dengi-lyubov-i-ispolnenie-mechty-trem-znakam-zodiaka-povezet-do-kontsa-nedeli.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T19:50:08.0662780Z</news:publication_date>
+      <news:title>Деньги, любовь и исполнение мечты: трем знакам зодиака повезет до конца недели</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-2da58531-1ac5-40b7-8599-a7ff1ab34644/800x450.webp</image:loc>
+      <image:title>игровая кость</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541518-izbivali-i-obzhigali-ruki-gorelkoy-dvoikh-vymogateley-osudili-v-oblasti-abay.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T19:44:03.0000000Z</news:publication_date>
+      <news:title>Избивали и обжигали руки горелкой: двоих вымогателей осудили в области Абай</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-02-09/file-a0bfa54b-8987-4383-8023-dae6038a025d/800x450.webp</image:loc>
+      <image:title>Тюрьма</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/mir/6541517-velikobritaniya-nazvala-datu-vvedeniya-zapreta-na-sotsseti-dlya-detey.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T19:37:27.0000000Z</news:publication_date>
+      <news:title>Великобритания назвала дату введения запрета на соцсети для детей</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-03-31/file-c1d33d46-6ce1-415e-90ee-d92c59d77466/800x450.webp</image:loc>
+      <image:title>Социальные сети</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/mir/6541516-v-okeanariume-osaki-vpervye-za-devyat-let-poyavilis-kalany.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T19:31:00.0000000Z</news:publication_date>
+      <news:title>В океанариуме Осаки впервые за девять лет появились каланы</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-e59f5e5b-31bf-4d04-869c-80e2254dbb3c/800x450.webp</image:loc>
+      <image:title>выдры</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/mir/6541515-bespilotnye-taksi-ustroili-nochnoy-perepolokh-v-amerikanskom-rayone.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T19:25:08.0000000Z</news:publication_date>
+      <news:title>Беспилотные такси устроили ночной переполох в американском районе</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-04-08/file-d9be8b16-3916-4cc9-a0e1-354c4703fb65/800x450.webp</image:loc>
+      <image:title>Такси</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/kultura-shoubiz/6541514-net-nikogo-pokhozhego-na-nee-medeu-arynbaev-podelilsya-arkhivnymi-video-so-svadby.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T19:07:45.0000000Z</news:publication_date>
+      <news:title>"Нет никого, похожего на нее": Медеу Арынбаев поделился архивными видео со свадьбы</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-c2179b39-0cef-4b7d-add7-7b905066cacf/800x449.webp</image:loc>
+      <image:title>люди</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/nauka/6541513-krupneyshiy-podvodnyy-les-obnaruzhili-u-beregov-brazilii.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T18:46:07.0000000Z</news:publication_date>
+      <news:title>Крупнейший подводный лес обнаружили у берегов Бразилии</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-e006ae10-fa9d-4c47-92f8-9d3c7835bb0f/800x450.webp</image:loc>
+      <image:title>подводный лес</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/nauka/6541512-ot-tumannosti-oriona-do-dalekikh-galaktik-chto-snyal-novyy-teleskop-nasa.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T18:39:38.0000000Z</news:publication_date>
+      <news:title>От туманности Ориона до далеких галактик: что снял новый телескоп NASA</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-e61cd36d-6234-4bf2-9671-a3ee15a9ca14/800x450.webp</image:loc>
+      <image:title>космос</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541511-mobilnye-gruppy-budut-sledit-za-bezopasnostyu-detey-v-almaty.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T18:20:28.0000000Z</news:publication_date>
+      <news:title>Мобильные группы будут следить за безопасностью детей в Алматы</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-03-25/file-5d084027-886d-4fff-a38c-b87d1a14f33f/800x450.webp</image:loc>
+      <image:title>Буллинг</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541510-gde-v-kazakhstane-vernuli-bolshe-vsego-neispolzuemykh-zemel.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T17:43:16.0000000Z</news:publication_date>
+      <news:title>Где в Казахстане вернули больше всего неиспользуемых земель</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-03-27/file-810c33dd-c851-4b24-a347-3544ed16d63d/800x450.webp</image:loc>
+      <image:title>Земельный участок</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/mir/6541509-tysyachi-lyudey-po-vsemu-miru-mogli-sostoyat-v-onlaynsetyakh-nasilnikov.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T17:15:10.0000000Z</news:publication_date>
+      <news:title>Тысячи людей по всему миру могли состоять в онлайн-сетях насильников</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-6d730374-a39d-4976-a3e2-dd684a88544c/800x450.webp</image:loc>
+      <image:title>человек</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sovety/6541508-yumor-pofrantsuzski-top5-komediy-dlya-khoroshego-vechera.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T16:40:59.0000000Z</news:publication_date>
+      <news:title>Юмор по-французски: топ-5 комедий для хорошего вечера</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-ea3b70c4-0cd7-495a-8055-aff8104ca4dd/800x450.webp</image:loc>
+      <image:title>французское кино</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/mir/6541507-umer-legendarnyy-avtor-komiksov-o-betmene-frenk-miller.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T16:25:00.0000000Z</news:publication_date>
+      <news:title>Умер легендарный автор комиксов о Бэтмене Фрэнк Миллер</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-e9cd84a7-9a42-4d05-9fd3-8e14b3111935/800x450.webp</image:loc>
+      <image:title>комиксы</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sobytiia/6541506-ustroivshie-gonki-na-bakad-voditeli-poluchili-po-10-sutok-aresta.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T15:58:27.0000000Z</news:publication_date>
+      <news:title>Устроившие гонки на БАКАД водители получили по 10 суток ареста</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-03-18/file-602a98e2-800f-4a02-97dd-eb05f345f4f7/800x450.webp</image:loc>
+      <image:title>БАКАД</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541505-kak-zakryt-dolg-za-kholodnuyu-vodu-v-almaty-i-ne-platit-peni-rasskazali-v-almaty-su.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T15:53:31.0000000Z</news:publication_date>
+      <news:title>Как закрыть долг за холодную воду в Алматы и не платить пени, рассказали в "Алматы Су"</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-03-27/file-7dfb18dc-d23b-4b3e-97b1-ade627d74617/800x450.webp</image:loc>
+      <image:title>Кран с водой</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541503-udarila-moim-zhe-telefonom-poterpevshaya-rasskazala-izza-chego-voznik-konflikt-v-aeroportu-astany.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T15:36:43.0000000Z</news:publication_date>
+      <news:title>Ударила моим же телефоном: потерпевшая рассказала, из-за чего возник конфликт в аэропорту Астаны</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2024-12-13/file-6580d302-e95e-4a99-bc83-31de0dda952b/800x450.webp</image:loc>
+      <image:title>Молоток судьи </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sobytiia/6541504-v-almaty-astane-i-eshche-neskolkikh-gorodakh-ozhidaetsya-smog--kazgidromet.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T15:11:50.0000000Z</news:publication_date>
+      <news:title>В Алматы, Астане и еще нескольких городах ожидается смог – "Казгидромет"</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-02-23/file-51ab3695-51f0-42ff-9a46-fc79269bb732/800x450.webp</image:loc>
+      <image:title>Смог в Алматы</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541502-novuyu-skhemu-krazhi-biometricheskikh-dannykh-kazakhstantsev-ispolzuyut-moshenniki.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T14:59:02.0000000Z</news:publication_date>
+      <news:title>Новую схему кражи биометрических данных казахстанцев используют мошенники</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-09ea0879-4183-4f0d-b368-91fb94775b16/800x450.webp</image:loc>
+      <image:title>Хакер</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/ekonomika-biznes/6541501-v-kazakhstane-vyros-spros-na-arendu-avtomobiley.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T14:46:09.0000000Z</news:publication_date>
+      <news:title>В Казахстане вырос спрос на аренду автомобилей</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-0f416893-8dfe-4054-b1e5-52aa1a34a2a0/800x450.webp</image:loc>
+      <image:title>Автомобиль </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541500-khochu-chtoby-ona-izvinilas-pered-vsem-narodom-kazakhstana-postradavshaya-sotrudnitsa-aeroporta-astany.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T14:40:12.0000000Z</news:publication_date>
+      <news:title>Хочу, чтобы она извинилась перед всем народом Казахстана: пострадавшая сотрудница аэропорта Астаны</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2024-12-20/file-b19bc1bd-06fd-4407-9d49-d7c78d6c1f77/800x428.webp</image:loc>
+      <image:title>Молоток судьи</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541499-neozhidannuyu-prichinu-chastykh-dtp-nazvali-kazakhstanskie-politseyskie.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T14:37:56.0000000Z</news:publication_date>
+      <news:title>Неожиданную причину частых ДТП назвали казахстанские полицейские</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-88a852b8-d054-44ae-b7d9-de7839244629/800x450.webp</image:loc>
+      <image:title>Водитель</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sobytiia/6541498-inzhener-kazakhstanskogo-vuza-obmanul-abiturientov-na-24-milliona-tege.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T14:23:45.0000000Z</news:publication_date>
+      <news:title>Инженер казахстанского вуза обманул абитуриентов на 24 миллиона теңге</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-2e1e9314-4f04-476e-967b-3f879cc5d1dc/800x450.webp</image:loc>
+      <image:title>Студент</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/ekonomika-biznes/6541475-petr-trushin-za-tri-goda-qarmet-proshel-put-ot-stabilizatsii-proizvodstva-k-masshtabnomu-razvitiyu.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T14:13:11.0000000Z</news:publication_date>
+      <news:title>Петр Трушин: За три года Qarmet прошел путь от стабилизации производства к масштабному развитию</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-9d4b49b0-bf87-41d0-844e-ed5a081b562f/800x450.webp</image:loc>
+      <image:title>комплекс</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sobytiia/6541497-desyatki-volkov-razgulivayut-v-atyrauskoy-oblasti-chto-govoryat-spetsialisty.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T14:04:04.0000000Z</news:publication_date>
+      <news:title>Десятки волков разгуливают в Атырауской области: что говорят специалисты</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-669f2eb0-cb05-4af7-bf90-0ec02aaaa0a2/800x450.webp</image:loc>
+      <image:title>Волки</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/kultura-shoubiz/6541496-dimash-privez-v-kazakhstan-pochetnyy-poyas-vruchennyy-emu-v-mekhiko.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T13:57:49.0000000Z</news:publication_date>
+      <news:title>Димаш привез в Казахстан почетный пояс, врученный ему в Мехико</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-335bc2f0-fe41-493f-8c4d-4f6190803d76/800x450.webp</image:loc>
+      <image:title>люди</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sovety/6541494-slepyat-fary-vstrechnykh-mashin-kakie-zabolevaniya-glaz-mogut-byt-prichinoy.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T13:38:48.0000000Z</news:publication_date>
+      <news:title>Слепят фары встречных машин: какие заболевания глаз могут быть причиной</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-0aa936df-c81b-4feb-beac-87bcdfb0cb05/800x450.webp</image:loc>
+      <image:title>вождение</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/stati/6541495-voda-kak-prostranstvo-sotrudnichestva-ekspert-o-strategicheskom-izmerenii-initsiativ-tokaeva.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T13:36:00.0000000Z</news:publication_date>
+      <news:title>Вода как пространство сотрудничества: эксперт о стратегическом измерении инициатив Токаева</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2025-05-23/file-c5cda639-8e14-4814-9d15-10352b710373/800x450.webp</image:loc>
+      <image:title>Касым-Жомарт Токаев</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/sobytiia/6541493-polnyy-chemodan-narkotikov-v-aeroportu-shymkenta-zaderzhan-inostranets-iz-bangkoka.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T13:33:34.0000000Z</news:publication_date>
+      <news:title>Полный чемодан наркотиков в аэропорту Шымкента: задержан иностранец из Бангкока</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-6263ab54-29a1-45b0-b865-bcc6ec0f20bb/800x450.webp</image:loc>
+      <image:title>Наркотики </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/press-relizy/6541490-novogodniy-byutishoping-kak-kupit-podarki-i-sekonomit.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T13:21:40.0000000Z</news:publication_date>
+      <news:title>Новогодний бьюти-шопинг: как купить подарки и сэкономить</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-2bb272b8-6d61-4d0f-a114-75617ede35e0/800x450.webp</image:loc>
+      <image:title>коробки</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.zakon.kz/obshestvo/6541492-spas-detey-do-pribytiya-pozharnykh-23letnego-pavlodartsa-nagradili-za-khrabrost.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Новости Казахстана и мира на сегодня: последние новости ᐈ zakon.kz</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T13:18:09.0000000Z</news:publication_date>
+      <news:title>Спас детей до прибытия пожарных: 23-летнего павлодарца наградили за храбрость</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.zakon.kz/pbi/webp/2026-12-08/file-6a931121-c751-4b32-bf9e-bcaf0ad24863/800x450.webp</image:loc>
+      <image:title>люди</image:title>
+    </image:image>
+  </url>
+</urlset>
