@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { ErrorBoundary } from "./ErrorBoundary";
-import { CHECKED_AT, DOCS, ACTS, splitChecks } from "@/core/catalog";
+import { CHECKED_AT, ACTS, splitChecks } from "@/core/catalog";
 import { LEGAL_PAGES } from "@/core/legal";
 import { useLang } from "./lang";
 import { FirstVisitNotice } from "./Legal";
@@ -37,7 +37,7 @@ export function Shell({ active, children }: { active?: "docs" | "guides" | "laws
             </span>
           </AppLink>
           <nav className="main-nav" aria-label={t("Разделы")}>
-            <AppLink to="/" current={active === "docs"}>{t("Документы")} <span className="count">{DOCS.length}</span></AppLink>
+            <AppLink to="/" current={active === "docs"}>{t("Документы")}</AppLink>
             <AppLink to="/guides" current={active === "guides"}>{t("Гайды")} <span className="count">{GUIDES.length}</span></AppLink>
             <AppLink to="/laws" current={active === "laws"}>{t("Нормативная база")} <span className="count">{ACTS.length}</span></AppLink>
           </nav>
