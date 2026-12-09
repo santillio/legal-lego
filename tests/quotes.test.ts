@@ -202,3 +202,27 @@ describe("составные документы", () => {
     expect([...missing]).toEqual([]);
   });
 });
+
+describe("Adilet Watcher: нормы на проверке", () => {
+  it("у каждой правки робота есть «было», причина, ссылка на adilet и перевод причины", async () => {
+    const { watcherPending, reasonKk } = await import("../src/core/watcher");
+    for (const lang of ["ru", "kk"] as const) {
+      for (const p of watcherPending(lang)) {
+        expect(p.was, p.id).toBeTruthy();
+        expect(p.url, p.id).toMatch(/^https:\/\/adilet\.zan\.kz\/(rus|kaz)\/docs\//);
+        if (lang === "kk") expect(p.reason, p.id).not.toMatch(/изменился|перенесена|нет в редакции|не действует/);
+      }
+    }
+    expect(reasonKk("норма перенесена: ст. 8 → ст. 9 (редакция 01.01.2027)")).toBe("норма ауыстырылды: 8-бап → 9-бап (01.01.2027 редакциясы)");
+  });
+});
+
+describe("Adilet Watcher: пословное «было/стало»", () => {
+  it("подсвечивает только изменённые слова", async () => {
+    const { wordDiff } = await import("../src/core/watcher");
+    const d = wordDiff("одна сторона (заимодатель) передает", "одна сторона (займодатель) передает");
+    expect(d.was.filter((p) => p.changed).map((p) => p.text)).toEqual(["(заимодатель)"]);
+    expect(d.now.filter((p) => p.changed).map((p) => p.text)).toEqual(["(займодатель)"]);
+    expect(d.now.map((p) => p.text).join("")).toBe("одна сторона (займодатель) передает");
+  });
+});

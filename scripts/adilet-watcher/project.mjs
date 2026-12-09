@@ -28,7 +28,7 @@ export async function loadProject() {
 const NORMS_TS = () => P("src/core/norms.ts");
 
 /** Правка строки нормы в norms.ts: новая цитата, новый номер статьи, пометка «проверить». */
-export function editNorm(id, { quote, oldQuote, oldArticle, newArticle, reason }) {
+export function editNorm(id, { quote, oldQuote, oldArticle, newArticle, reason, was }) {
   const file = NORMS_TS();
   const lines = fs.readFileSync(file, "utf8").split("\n");
   const i = lines.findIndex((l) => l.startsWith(`  ${id}: `));
@@ -42,12 +42,14 @@ export function editNorm(id, { quote, oldQuote, oldArticle, newArticle, reason }
   if (newArticle && oldArticle && newArticle !== oldArticle) l = l.split(`ст. ${oldArticle}`).join(`ст. ${newArticle}`);
   const src = JSON.stringify(`Adilet Watcher: ${reason}`);
   if (/^ {2}\w+: gk\(/.test(l)) {
-    if (/, \{ quoteChecked: false, source: "[^"]*" \}\),$/.test(l)) l = l.replace(/source: "[^"]*"/, () => `source: ${src}`);
+    if (l.includes(", { quoteChecked: false")) l = l.replace(/source: "[^"]*"/, () => `source: ${src}`);
     else l = l.replace(/\),$/, `, { quoteChecked: false, source: ${src} }),`);
   } else if (/^ {2}\w+: a\("\w+", \{ /.test(l)) {
-    if (l.includes("quoteChecked: false, source: ")) l = l.replace(/quoteChecked: false, source: "[^"]*"/, () => `quoteChecked: false, source: ${src}`);
+    if (l.includes("quoteChecked: false")) l = l.replace(/source: "[^"]*"/, () => `source: ${src}`);
     else l = l.replace(/a\("(\w+)", \{ /, (m) => `${m}quoteChecked: false, source: ${src}, `);
   } else throw new Error(`norms.ts: неизвестный формат строки ${id}`);
+  // «Было» — текст до первой правки робота: если юрист ещё не сверил, прежнее «было» не затирается.
+  if (was && !/[{,] was: "/.test(l)) l = l.replace("quoteChecked: false, ", () => `quoteChecked: false, was: ${JSON.stringify(was)}, `);
   lines[i] = l;
   fs.writeFileSync(file, lines.join("\n"));
 }
