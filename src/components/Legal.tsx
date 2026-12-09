@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { getLegal, legalDoc, LEGAL_PAGES } from "@/core/legal";
+import { getLegal, isLegalDraft, legalDoc, LEGAL_PAGES } from "@/core/legal";
 import { AppLink } from "./link";
 import { useLang } from "./lang";
 
@@ -49,6 +49,16 @@ export function LegalView({ id }: { id: string }) {
         <span>{lang === "kk" ? page.titleKk : page.title}</span>
       </nav>
       <article className="legal">
+        {isLegalDraft(id) && (
+          <div className="legal-draft" role="note">
+            <p><strong>{t("Проект документа, пока не действует.")}</strong> {t("Реквизиты владельца сервиса ещё не указаны: места в квадратных скобках заполняются до запуска. Как сервис работает сейчас:")}</p>
+            <ul>
+              <li>{t("пользоваться можно бесплатно, платных услуг и ИИ-функций нет;")}</li>
+              <li>{t("то, что вы вводите в анкету, остаётся в вашем браузере и нам не передаётся;")}</li>
+              <li>{t("канала для обращений пока нет: о нём будет сказано здесь, когда он заработает.")}</li>
+            </ul>
+          </div>
+        )}
         <h1>{doc.title}</h1>
         <p className="muted"><Rich text={doc.edition} /></p>
         {doc.blocks.map((b, i) =>
@@ -67,7 +77,7 @@ export function LegalView({ id }: { id: string }) {
         {id === "storage" && <WipeAll />}
       </article>
       <nav className="legal-nav" aria-label={t("Правовая информация")}>
-        {LEGAL_PAGES.filter((p) => p.id !== id).map((p) => <AppLink key={p.id} to={`/legal/${p.id}`}>{lang === "kk" ? p.titleKk : p.title}</AppLink>)}
+        {LEGAL_PAGES.filter((p) => p.id !== id).map((p) => <AppLink key={p.id} to={`/legal/${p.id}`}>{lang === "kk" ? p.titleKk : p.title}{isLegalDraft(p.id) ? ` (${t("проект")})` : ""}</AppLink>)}
       </nav>
     </main>
   );
@@ -92,7 +102,10 @@ export function FirstVisitNotice() {
       <p>
         {t("Черновики сохраняются только в вашем браузере, на этом устройстве. Мы их не видим и не получаем. Рекламных и аналитических cookie нет.")}{" "}
         <AppLink to="/legal/storage">{t("Подробнее")}</AppLink>.{" "}
-        {t("Пользуясь сервисом, вы принимаете")} <AppLink to="/legal/terms">{t("Пользовательское соглашение")}</AppLink>. {t("Документы требуют проверки юристом.")}
+        {isLegalDraft("terms")
+          ? <><AppLink to="/legal/terms">{t("Пользовательское соглашение")}</AppLink> {t("пока в стадии проекта.")}</>
+          : <>{t("Пользуясь сервисом, вы принимаете")} <AppLink to="/legal/terms">{t("Пользовательское соглашение")}</AppLink>.</>}{" "}
+        {t("Документы требуют проверки юристом.")}
       </p>
       <button type="button" onClick={close}>{t("Понятно")}</button>
     </div>

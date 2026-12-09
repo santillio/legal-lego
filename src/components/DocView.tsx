@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { catalogFor, docVerified, type CatalogDoc } from "@/core/catalog";
 import { guidesForDoc } from "@/core/guides";
 import { templateFor } from "@/core/templates";
@@ -36,6 +37,8 @@ export function DocView({ id }: { id: string }) {
   const ok = docVerified(d);
   const tpl = templateFor(d);
   const guides = guidesForDoc(d.id, lang);
+  // Сколько норм собранного документа не сверено (статья или цитата). null — конструктор ещё не посчитал.
+  const [toCheck, setToCheck] = useState<number | null>(null);
   const siblings = DOCS.filter((x) => x.cat === d.cat && x.sub === d.sub && x.id !== d.id);
   const i = DOCS.indexOf(d);
   const prev = DOCS[i - 1];
@@ -58,8 +61,10 @@ export function DocView({ id }: { id: string }) {
           <span className={`badge ${ok ? "badge-ok" : "badge-check"}`} title={t("Статус актов по реестру НПА")}>{ok ? t("Акты сверены") : t("Есть акты для сверки")}</span>
           {tpl && (lang === "kk" ? (
             <span className="badge badge-check" title={t("Цитаты на казахском — перевод, не официальный текст")}>{t("Цитаты: сверить")}</span>
-          ) : (
+          ) : toCheck === null ? null : toCheck === 0 ? (
             <span className="badge badge-ok" title={t("Номера статей и цитаты сверены с действующими редакциями 08.12.2026")}>{t("Цитаты сверены")}</span>
+          ) : (
+            <span className="badge badge-check" title={t("Номер статьи или цитата не сверены с официальным текстом: в документе они помечены «проверить»")}>{t("Есть нормы для проверки ({n})", { n: String(toCheck) })}</span>
           ))}
         </div>
       </header>
@@ -80,7 +85,7 @@ export function DocView({ id }: { id: string }) {
             <Facts d={d} />
           </details>
           <ErrorBoundary key={tpl} storageKeys={[`lc-kz:draft2:${tpl}`]}>
-            <Builder templateId={tpl} />
+            <Builder templateId={tpl} onCheck={setToCheck} />
           </ErrorBoundary>
           <DisclaimerNote />
         </>
