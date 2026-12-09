@@ -9,6 +9,7 @@ import { FooterContacts } from "./Contacts";
 import { GUIDES } from "@/core/guides";
 import { AppLink } from "./link";
 import { ThemeToggle } from "./ThemeToggle";
+import { Watcher } from "./Watcher";
 
 function LangSwitch() {
   const { lang, setLang, t } = useLang();
@@ -45,6 +46,7 @@ export function Shell({ active, children }: { active?: "docs" | "guides" | "laws
       </header>
       <div id="main">{children}</div>
       <FirstVisitNotice />
+      <Watcher />
       <footer className="site-foot">
         <div className="wrap foot-row">
           <p>{t("Актуальность норм и статусов актов проверена {d}.", { d: CHECKED_AT })} {t("Пометка")} <span className="chk-tag">{t("проверить")}</span> {t("значит, что номер статьи или срок ещё не сверены с официальной базой adilet.zan.kz: юрист сверяет их до отправки документа.")}</p>

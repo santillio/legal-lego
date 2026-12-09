@@ -2,12 +2,12 @@
 import type { Spec } from "../spec";
 import type { FormData, CalcItem } from "../types";
 import { moneyWords } from "../numbers";
+import { mrp } from "../mrp";
 
 const DISTRICT = "Алмалинский районный суд г. Алматы";
 const SMES = "Специализированный межрайонный экономический суд г. Алматы";
 const PLAINTIFF = { role: "Истец", kind: "any" as const, contacts: true };
 const DEFENDANT = { role: "Ответчик", kind: "any" as const, contacts: true };
-const MRP = 4325;
 
 /** Госпошлина по имущественному иску: НК ст. 665 — 1 % для физлиц, 3 % для юрлиц. */
 function dutyCalc(d: FormData): CalcItem[] {
@@ -15,7 +15,7 @@ function dutyCalc(d: FormData): CalcItem[] {
   if (!price) return [];
   const isOrg = (d.fromId ?? "").length === 12 && "456".includes((d.fromId ?? "")[4] ?? "");
   const rate = isOrg ? 0.03 : 0.01;
-  const cap = (isOrg ? 20000 : 10000) * MRP;
+  const cap = (isOrg ? 20000 : 10000) * mrp();
   return [
     { label: "Цена иска", value: moneyWords(price).replace(/ \(.*\)/, "") },
     { label: `Госпошлина (${isOrg ? "3 %" : "1 %"}, НК ст. 665)`, value: moneyWords(Math.min(price * rate, cap)).replace(/ \(.*\)/, "") },

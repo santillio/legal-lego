@@ -19,6 +19,18 @@ const file = "file://" + path.join(root, "dist", "legal-lego.html");
 const outDir = path.join(root, "e2e-report");
 const registry = JSON.parse(fs.readFileSync(path.join(root, "src/core/registry.json"), "utf8"));
 const IDS = registry.docs.map((d) => d.id);
+/** Документы с нормами, которые поправил Adilet Watcher: там «проверить» у цитаты стоит законно, до проверки юристом. */
+function watcherDocs() {
+  const os = require("node:os");
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "e2e-"));
+  const entry = path.join(tmp, "entry.ts");
+  fs.writeFileSync(entry, `export { NORMS } from ${JSON.stringify(path.join(root, "src/core/norms"))};\nexport { SPECS } from ${JSON.stringify(path.join(root, "src/core/specs"))};\n`);
+  require("esbuild").buildSync({ entryPoints: [entry], bundle: true, platform: "node", format: "cjs", outfile: path.join(tmp, "b.cjs"), logLevel: "warning" });
+  const { NORMS, SPECS } = require(path.join(tmp, "b.cjs"));
+  const flagged = (id) => String(NORMS[id]?.source ?? "").startsWith("Adilet Watcher");
+  return new Set(SPECS.filter((s) => (s.basis || []).some(flagged)).map((s) => s.doc));
+}
+const WATCHER_DOCS = watcherDocs();
 const SHOTS = new Set(["claims-02", "complaints-07", "applications-11", "contracts-01", "poa-01"]);
 
 (async () => {
@@ -60,7 +72,7 @@ const SHOTS = new Set(["claims-02", "complaints-07", "applications-11", "contrac
         if (/(^|\n)@[\w|]+ /.test(text) || /\{\w+(:\w+)?\}|\[\[/.test(text)) problems.push(`${name}: сырая разметка шаблона`);
         if (/undefined|NaN/.test(text)) problems.push(`${name}: undefined/NaN в тексте`);
         const quoteFlags = (text.match(/»\s*\d*\s*проверить/g) || []).length;
-        if (lang === "ru" && quoteFlags) problems.push(`${name}: у цитаты осталась пометка «проверить»`);
+        if (lang === "ru" && quoteFlags && !WATCHER_DOCS.has(id)) problems.push(`${name}: у цитаты осталась пометка «проверить»`);
         const fields = page.locator("article.sheet .fld");
         const n = await fields.count();
         let opened = 0;

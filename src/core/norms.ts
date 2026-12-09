@@ -79,11 +79,12 @@ const APPK = "Административного процедурно-проце
 const TK = "Трудового кодекса Республики Казахстан";
 const UPK = "Уголовно-процессуального кодекса Республики Казахстан";
 const KBS = "Кодекса Республики Казахстан «О браке (супружестве) и семье»";
-type A = { act: string; article: string; cite: string; summary: string; quote: string } & Partial<Pick<Norm, "status" | "verifiedAt" | "source">>;
+type A = { act: string; article: string; cite: string; summary: string; quote: string } & Partial<Pick<Norm, "status" | "verifiedAt" | "source" | "quoteChecked">>;
 /** Сверено 08.12.2026 с копией базы adilet на pavlodar.com (тексты в редакциях 2026 года). */
 const CHECKED = { status: "verified", verifiedAt: "2026-12-08", source: "Текст сверен с базой НПА (pavlodar.com, копия adilet, ред. 2026)", quoteChecked: true } as const;
 const a = (id: string, x: A): Norm => ({ id, ...CHECKED, ...x });
-const gk = (id: string, article: string, summary: string, quote: string) => a(id, { act: "Гражданский кодекс РК", article, cite: `${article} ${GK}`, summary, quote });
+/** extra — правки Adilet Watcher: quoteChecked: false и источник, пока юрист не сверит новую редакцию. */
+const gk = (id: string, article: string, summary: string, quote: string, extra: Partial<A> = {}) => a(id, { act: "Гражданский кодекс РК", article, cite: `${article} ${GK}`, summary, quote, ...extra });
 
 /**
  * Нормы со статьёй и цитатой. Номера статей и тексты сверены 08.12.2026 с действующими редакциями
