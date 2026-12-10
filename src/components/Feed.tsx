@@ -218,7 +218,7 @@ export function Feed() {
               <button type="submit">{t("Найти")}</button>
             </div>
           </form>
-          <h2 className="home-pop-h">{t("Часто нужны")}</h2>
+          <h2 className="home-pop-h">{t("Популярное")}</h2>
           <ul className="home-pop">
             {POPULAR.map((id) => cat.DOCS.find((d) => d.id === id)).filter((d): d is NonNullable<typeof d> => !!d).map((d) => (
               <li key={d.id}><AppLink to={`/d/${d.id}`}>{d.title}</AppLink></li>
