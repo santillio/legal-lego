@@ -209,7 +209,7 @@ export function Feed() {
       {/* Первый экран — документы (ревью v2, PROD-1); сводка Adilet Watcher — вторым экраном. */}
       <section className="home-docs" aria-labelledby="home-docs-h">
         <div className="wrap">
-          <h1 id="home-docs-h">{t("Документы по праву Казахстана")}</h1>
+          <h1 id="home-docs-h">{t("Собери. Проверь. Подпиши")}</h1>
           <p className="nf-lead">{t("Претензии, иски, жалобы, договоры и доверенности по шаблонам: заполните анкету, проверьте места с пометкой «проверить» и скачайте документ.")}</p>
           <form className="nf-find home-find" role="search" onSubmit={search}>
             <label htmlFor="nf-q">{t("Найти документ")}</label>
