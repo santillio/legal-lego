@@ -1,7 +1,6 @@
 /** Раздел 4. Жалобы. */
 import type { Spec } from "../spec";
-
-const GOV = (name: string, addr: string, head: string) => ({ role: "Адресат", kind: "org" as const, head: true, noId: true, ex: { name, addr, head } });
+import { GOV } from "./parties";
 
 export const COMPLAINTS: Spec[] = [
   {

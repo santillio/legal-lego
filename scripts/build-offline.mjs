@@ -1,5 +1,5 @@
 // Собирает офлайн-версию в один файл dist/legal-lego.html (без сервера, без установки).
-import { build } from "esbuild";
+import { build, transform } from "esbuild";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -22,7 +22,9 @@ const result = await build({
 });
 
 const js = result.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
-const themeBoot = `try{var t=localStorage.getItem("lc-kz:theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("lc-kz:lang")==="kk")document.documentElement.lang="kk"}catch(e){}`;
+// Тот же скрипт темы и языка, что у сайта: один источник — src/app/boot.ts.
+const bootTs = await transform(await readFile(path.join(root, "src/app/boot.ts"), "utf8"), { loader: "ts", format: "esm" });
+const { bootScript: themeBoot } = await import(`data:text/javascript,${encodeURIComponent(bootTs.code)}`);
 const css = (await readFile(path.join(root, "src/app/fonts.css"), "utf8")) + (await readFile(path.join(root, "src/app/globals.css"), "utf8"));
 
 const html = `<!DOCTYPE html>
