@@ -1,0 +1,108 @@
+# Сверка норм юристом: страница /review (на сайте, без ссылки в меню) открывает issue с решениями
+# «Сверено» / «Исправить». Этот workflow превращает такой issue в pull request с правкой
+# src/core/norms.ts и src/core/kk/norms.ts. В main сам НИЧЕГО не вливает: Merge жмёт юрист.
+# Issue берутся только от владельца и соавторов репозитория и только с меткой <!-- norm-review --> в тексте.
+# После слияния такого PR запускается сверка Adilet Watcher, чтобы значок на сайте сразу обновил счётчик.
+name: Сверка норм юристом
+
+on:
+  issues:
+    types: [opened, edited]
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: norm-review-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr:
+    if: >-
+      github.event_name == 'issues' &&
+      contains(github.event.issue.body, '<!-- norm-review -->') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      N: ${{ github.event.issue.number }}
+      BRANCH: norm-review/issue-${{ github.event.issue.number }}
+      BASE: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Решения юриста → правка норм
+        id: apply
+        env:
+          # Текст issue только через переменную окружения: в команду он не подставляется.
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          printf '%s' "$BODY" > "$RUNNER_TEMP/issue.md"
+          node scripts/norm-review/apply.mjs "$RUNNER_TEMP/issue.md" "$N" review-out
+          echo "changed=$(cat review-out/changed)" >> "$GITHUB_OUTPUT"
+          cat review-out/summary.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Автотесты и проверка типов
+        id: tests
+        if: steps.apply.outputs.changed == '1'
+        continue-on-error: true
+        run: |
+          npx tsc --noEmit
+          npx vitest run 2>&1 | tail -20
+
+      - name: Pull request
+        if: steps.apply.outputs.changed == '1'
+        run: |
+          node scripts/norm-review/body.mjs review-out "$N" "$([ '${{ steps.tests.outcome }}' = success ] && echo 1 || echo 0)"
+          printf '\nЗапуск: %s\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> review-out/pr-body.md
+          git config user.name "Сверка норм"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -B "$BRANCH"
+          git add src/core/norms.ts src/core/kk/norms.ts
+          git commit -q -m "Сверка норм юристом (issue #$N)" -m "$(cat review-out/summary.txt)"
+          git push -q -f origin "$BRANCH"
+          TITLE="Сверка норм юристом (issue #$N)"
+          PR=$(gh pr list --head "$BRANCH" --base "$BASE" --state open --json url -q '.[0].url')
+          if [ -n "$PR" ]; then
+            gh pr edit "$PR" --title "$TITLE" --body-file review-out/pr-body.md
+          else
+            PR=$(gh pr create --base "$BASE" --head "$BRANCH" --title "$TITLE" --body-file review-out/pr-body.md)
+          fi
+          gh pr edit "$PR" --add-assignee "${{ github.repository_owner }}" || true
+          printf 'Собрал правку: %s\n\n%s\n\nПосле Merge пометки «проверить» у этих норм исчезнут с сайта, этот issue закроется сам.\n' "$PR" "$(cat review-out/summary.txt)" > review-out/comment.md
+          gh issue comment "$N" --body-file review-out/comment.md
+          echo "### PR: $PR" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Нечего применять
+        if: steps.apply.outputs.changed != '1'
+        run: |
+          printf 'Правок нет: %s\n' "$(cat review-out/summary.txt)" > review-out/comment.md
+          gh issue comment "$N" --body-file review-out/comment.md
+
+  recheck:
+    # Правка юриста влита: робот пересчитывает, что ещё ждёт проверки (значок на сайте).
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.merged == true &&
+      startsWith(github.event.pull_request.head.ref, 'norm-review/')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: gh workflow run adilet-watcher.yml --repo "$GITHUB_REPOSITORY" --ref "${{ github.event.pull_request.base.ref }}" -f task=check

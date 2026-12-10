@@ -550,3 +550,34 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .aw-now dt { color: var(--mute); font: 700 11px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
 .aw-now dd { margin: 4px 0 0; color: var(--ink); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
 @media (max-width: 700px) { .aw-now { grid-template-columns: 1fr; } .aw-now div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } }
+
+/* Сверка норм юристом (/review): внутренняя страница */
+.rv { padding: 32px 0 120px; background: var(--desk); min-height: 100vh; }
+.rv h1 { margin: 0 0 8px; font-size: 30px; }
+.rv-lead { max-width: 80ch; color: var(--ink-2); margin: 0 0 20px; }
+.rv-tabs { margin-bottom: 12px; }
+.rv-note { margin: 0 0 12px; font-size: 14px; }
+.rv-empty { padding: 24px; background: var(--panel); border-radius: var(--radius); }
+.rv-list { display: grid; gap: 12px; }
+.rv-item { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--pencil); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 8px; }
+.rv-item.rv-ok { border-left-color: var(--ok); }
+.rv-item.rv-fix { border-left-color: var(--blue); }
+.rv-item header { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; justify-content: space-between; }
+.rv-kind { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); }
+.rv-sum, .rv-links { margin: 0; font-size: 14px; color: var(--ink-2); }
+.rv-why { color: var(--pencil); }
+.rv-text, .rv-pair p { margin: 0; padding: 8px 10px; border-radius: 4px; background: var(--desk); font: 14.5px/1.5 var(--doc); }
+.rv-text small, .rv-pair small, .rv-edit label { display: block; font: 600 11px/1.4 var(--sans); text-transform: uppercase; letter-spacing: .04em; color: var(--mute); }
+.rv-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px; }
+.rv-diff { font-size: 14.5px; }
+.rv-edit { display: grid; gap: 8px; }
+.rv-edit textarea, .rv-edit input { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--field); color: var(--ink); font: 14.5px/1.5 var(--doc); text-transform: none; letter-spacing: 0; resize: vertical; }
+.rv-edit input { font-family: var(--sans); min-height: 40px; }
+.rv-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rv-actions button[aria-pressed="true"]:not(.pri) { border-color: var(--blue); color: var(--blue); }
+.rv-bar { position: fixed; inset: auto 0 0 0; background: var(--panel); border-top: 1px solid var(--line-2); padding: 10px 0; z-index: 20; }
+.rv-bar .wrap { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.rv-sent { color: var(--ok); font-size: 14px; }
+.rv-bar-btns { display: flex; gap: 12px; align-items: center; margin-left: auto; }
+@media print { .rv-bar { display: none; } }
+.rv-diff p { margin: 0; }
