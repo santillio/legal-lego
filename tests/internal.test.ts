@@ -82,4 +82,18 @@ describe("внутренние документы ТОО", () => {
     expect(t).toContain("не менее 5 (пяти) лет");
     expect(t).toContain("более 25 (двадцати пяти) процентов");
   });
+
+  it("дивиденды: выплата позже месяца — ошибка, резерв по флажку поля", () => {
+    const { t, d } = render("corporate-24", "", "ru", { divPayDays: "45" });
+    expect(t.validate(d).some((w) => w.level === "error" && w.text.includes("одного месяца"))).toBe(true);
+    expect(render("corporate-24", "", "ru", { divReserve: "" }).text).not.toContain("резервный капитал, размер");
+    expect(render("corporate-24", "", "ru").text).toContain("до полной оплаты всего уставного капитала");
+  });
+
+  it("сделки: порог 51 % и уставной лимит только если задан; аффилиированные — 10 календарных дней", () => {
+    const large = render("corporate-25", "large", "ru").text;
+    expect(large).toContain("51 (пятьдесят один) и более процентов");
+    expect(render("corporate-25", "large", "ru", { largeLimit: "" }).text).not.toContain("В соответствии с уставом согласие");
+    expect(render("corporate-25", "interest", "ru").text).toContain("в течение 10 (десяти) календарных дней");
+  });
 });
