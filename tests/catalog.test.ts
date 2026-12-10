@@ -3,10 +3,10 @@ import { ACTS, BRANCHES, CATEGORIES, DOCS, docVerified, searchDocs, searchActs, 
 import { TEMPLATES, templateFor } from "../src/core/templates";
 
 describe("каталог", () => {
-  it("содержит все 144 документа из реестра в 10 разделах", () => {
-    expect(DOCS).toHaveLength(144);
+  it("содержит все 148 документов из реестра в 10 разделах", () => {
+    expect(DOCS).toHaveLength(148);
     expect(CATEGORIES).toHaveLength(10);
-    expect(new Set(DOCS.map((d) => d.id)).size).toBe(144);
+    expect(new Set(DOCS.map((d) => d.id)).size).toBe(148);
   });
   it("у каждого документа есть раздел и подраздел из списка", () => {
     for (const d of DOCS) {

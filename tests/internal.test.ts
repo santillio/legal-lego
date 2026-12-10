@@ -52,4 +52,34 @@ describe("внутренние документы ТОО", () => {
     const { text } = render("corporate-16", "", "ru", { approvalNo: "" });
     expect(text).toContain("Утверждено: приказ директора от 08.12.2026.");
   });
+
+  it("правила трудового распорядка: шестидневка по флажку, сверхурочные и сроки взыскания по ТК", () => {
+    const five = render("corporate-20", "", "ru").text;
+    expect(five).toContain("пятидневная рабочая неделя");
+    expect(five).toContain("12 (двенадцати) часов в месяц");
+    expect(five).toContain("не позднее 1 (одного) месяца со дня обнаружения проступка");
+    expect(render("corporate-20", "", "ru", { sixDay: "1" }).text).toContain("шестидневная рабочая неделя");
+    expect(render("corporate-20", "", "ru", { extraLeave: "" }).text).not.toContain("дополнительный оплачиваемый");
+  });
+
+  it("учётная политика: текст выручки зависит от стандарта", () => {
+    expect(render("corporate-21", "sme", "ru").text).toContain("значительные риски и выгоды");
+    expect(render("corporate-21", "ifrs", "ru").text).toContain("контроля над товарами");
+    expect(render("corporate-21", "ifrs", "ru").text).not.toContain("МСП");
+  });
+
+  it("охрана труда: сроки расследования и сообщения по ст. 187–189 ТК", () => {
+    const t = render("corporate-22", "accident", "ru").text;
+    expect(t).toContain("10 (десять) рабочих дней со дня создания комиссии");
+    expect(t).toContain("в течение 24 (двадцати четырёх) часов");
+    expect(t).toContain("не позднее 3 (трёх) рабочих дней");
+    expect(t).not.toContain("инструктаж проводится с периодичностью");
+  });
+
+  it("ПОД/ФТ: подозрительная операция — до проведения, хранение не менее 5 лет", () => {
+    const t = render("corporate-23", "", "ru").text;
+    expect(t).toContain("до её проведения");
+    expect(t).toContain("не менее 5 (пяти) лет");
+    expect(t).toContain("более 25 (двадцати пяти) процентов");
+  });
 });
