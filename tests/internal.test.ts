@@ -96,4 +96,14 @@ describe("внутренние документы ТОО", () => {
     expect(render("corporate-25", "large", "ru", { largeLimit: "" }).text).not.toContain("В соответствии с уставом согласие");
     expect(render("corporate-25", "interest", "ru").text).toContain("в течение 10 (десяти) календарных дней");
   });
+
+  it("трудовые: дистанционка с компенсацией по полю, комиссия предупреждает о месячном сроке, инструкция со списком обязанностей", () => {
+    expect(render("corporate-28", "", "ru", { rmComp: "" }).text).not.toContain("компенсация, размер");
+    const { t, d } = render("corporate-30", "", "ru", { dcDays: "25" });
+    expect(t.validate(d).some((w) => w.level === "warning" && w.text.includes("месячный срок"))).toBe(true);
+    const jd = render("corporate-32", "", "ru").text;
+    expect(jd).toMatch(/^1\. Поиск и привлечение клиентов/m);
+    expect(render("corporate-32", "", "ru", { jdRights: "" }).text).not.toContain("также вправе");
+    expect(render("corporate-33", "", "ru").text).toContain("подпунктом 4) пункта 1 статьи 52 Кодекса");
+  });
 });
