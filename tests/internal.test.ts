@@ -113,4 +113,18 @@ describe("внутренние документы ТОО", () => {
     expect(render("corporate-37", "", "ru").text).toMatch(/не превышает 30 000 \(тридцать тысяч\) теңге/);
     expect(render("corporate-39", "kk", "kk").text).toContain("13-бабының 1-1-тармағына");
   });
+
+  it("финансы и структура: порог закупки меньше конкурса, филиал и представительство по виду, ст. 43 ГК", () => {
+    const { t, d } = render("corporate-40", "", "ru", { prSmall: "5 000 000", prTender: "1 000 000" });
+    expect(t.validate(d).some((w) => w.level === "error" && w.text.includes("меньше порога конкурса"))).toBe(true);
+    const ok = render("corporate-40", "", "ru");
+    expect(ok.t.validate(ok.d).some((w) => w.text.includes("меньше порога конкурса"))).toBe(false);
+    const br = render("corporate-44", "branch", "ru").text;
+    const rep = render("corporate-44", "rep", "ru").text;
+    expect(br).toContain("Филиалы и представительства не являются юридическими лицами");
+    expect(br).toMatch(/филиал/i);
+    expect(rep).toMatch(/представительств/i);
+    expect(rep).not.toBe(br);
+    expect(render("corporate-41", "", "ru").text).toMatch(/\(\S/);
+  });
 });
