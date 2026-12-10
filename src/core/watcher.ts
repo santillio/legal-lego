@@ -20,7 +20,7 @@ export interface Pending {
 const byWatcher = (n: Norm) => String(n.source ?? "").startsWith("Adilet Watcher");
 
 /** Номер акта на adilet по названию акта в norms.ts (ГК делится на части по номеру статьи). */
-function ngrOf(n: Norm): string | undefined {
+export function ngrOf(n: Norm): string | undefined {
   const list = (acts as { acts: { key: string; ngr: string; normActs: string[] }[] }).acts;
   if (n.act === "Гражданский кодекс РК") {
     const no = Number((/ст\.\s*(\d+)/.exec(n.article ?? "") ?? [])[1]);

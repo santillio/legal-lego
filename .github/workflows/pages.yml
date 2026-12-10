@@ -32,6 +32,8 @@ jobs:
       # Проверка в настоящем браузере всех документов на двух языках. Упала — сайт не обновится.
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
+      # Внутренняя страница сверки норм (/review): кнопки, issue, нет ссылок на неё и нет её в офлайн-файле.
+      - run: npm run e2e:review
       # Отчёт и скриншоты: вкладка Actions → запуск → Artifacts → e2e-report.
       - uses: actions/upload-artifact@v4
         if: always()
