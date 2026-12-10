@@ -344,8 +344,8 @@
   }
  },
  "lastIssue": "2026-12-09T04:28:24.368Z",
- "collectedAt": "2026-12-09T18:17:18.866Z",
- "misses": 1,
+ "collectedAt": "2026-12-10T10:13:02.244Z",
+ "misses": 0,
  "lastMiss": {
   "at": "2026-12-10T10:07:53.964Z",
   "error": "https://adilet.zan.kz/api/documents/latest-by-category?language=rus: fetch failed · UNABLE_TO_VERIFY_LEAF_SIGNATURE · unable to verify the first certificate"
