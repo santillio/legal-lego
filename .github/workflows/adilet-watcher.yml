@@ -43,12 +43,34 @@ jobs:
       run:
         shell: bash  # с pipefail: упавшая команда в конвейере роняет шаг
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+
+      # adilet.zan.kz бывает отдаёт свой сертификат без промежуточного звена цепочки.
+      # Браузер достраивает цепочку сам (скачивает звено по адресу из сертификата), Node так не умеет
+      # и падает с «unable to verify the first certificate». Делаем то же, что браузер: скачиваем звено,
+      # проверяем, что цепочка сходится к доверенному корню системы, и отдаём его Node.
+      # Проверка TLS НЕ отключается: поддельное звено не пройдёт openssl verify и не сойдётся к корню в Node.
+      - name: Цепочка сертификата adilet
+        run: |
+          H=adilet.zan.kz; D="$RUNNER_TEMP/adilet-ca"; mkdir -p "$D"
+          echo | timeout 30 openssl s_client -connect $H:443 -servername $H 2>/dev/null | openssl x509 > "$D/leaf.pem" || { echo "::warning::$H: не удалось получить сертификат"; exit 0; }
+          if openssl verify "$D/leaf.pem" >/dev/null 2>&1; then echo "цепочка полная, ничего не нужно"; exit 0; fi
+          if echo | timeout 30 openssl s_client -connect $H:443 -servername $H -verify_return_error 2>/dev/null | grep -q "Verify return code: 0"; then echo "сервер отдаёт полную цепочку"; exit 0; fi
+          AIA=$(openssl x509 -in "$D/leaf.pem" -noout -ext authorityInfoAccess 2>/dev/null | grep -oE 'CA Issuers - URI:[^ ]+' | head -1 | sed 's/.*URI://')
+          [ -n "$AIA" ] || { echo "::warning::$H: в сертификате нет адреса промежуточного звена"; exit 0; }
+          curl -fsSL --max-time 30 "$AIA" -o "$D/inter.raw" || { echo "::warning::$H: не скачалось звено $AIA"; exit 0; }
+          openssl x509 -inform DER -in "$D/inter.raw" -out "$D/inter.pem" 2>/dev/null || openssl x509 -in "$D/inter.raw" -out "$D/inter.pem"
+          if openssl verify -untrusted "$D/inter.pem" "$D/leaf.pem"; then
+            echo "NODE_EXTRA_CA_CERTS=$D/inter.pem" >> "$GITHUB_ENV"
+            echo "::notice::$H отдаёт неполную цепочку сертификата; звено взято из $AIA и проверено"
+          else
+            echo "::warning::$H: скачанное звено не сходится к доверенному корню, не используем"
+          fi
 
       - name: Что делать в этот запуск
         id: plan
