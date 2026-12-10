@@ -1,6 +1,17 @@
 {
  "items": [
   {
+   "id": "press:zakon:6541736",
+   "kind": "press",
+   "date": "2026-12-10",
+   "time": "15:14",
+   "src": "zakon",
+   "title": "Два казахстанских театра получили статус \"Академический\"",
+   "url": "https://www.zakon.kz/pravo/6541736-dva-kazakhstanskikh-teatra-poluchili-status-akademicheskiy.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "press:zakon:6541730",
    "kind": "press",
    "date": "2026-12-10",
@@ -1071,32 +1082,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-10T10:13:24.050Z",
+ "updatedAt": "2026-12-10T10:17:12.294Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 0,
-   "at": "2026-12-10T10:13:24.050Z"
+   "at": "2026-12-10T10:17:12.294Z"
   },
   "adilet": {
    "ok": true,
    "count": 35,
-   "at": "2026-12-10T10:13:24.050Z"
+   "at": "2026-12-10T10:17:12.294Z"
   },
   "legalacts": {
    "ok": true,
    "count": 6,
-   "at": "2026-12-10T10:13:24.050Z"
+   "at": "2026-12-10T10:17:12.294Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-10T10:13:24.050Z"
+   "at": "2026-12-10T10:17:12.294Z"
   },
   "zakon": {
    "ok": true,
-   "count": 10,
-   "at": "2026-12-10T10:13:24.050Z"
+   "count": 11,
+   "at": "2026-12-10T10:17:12.294Z"
   }
  }
 }
