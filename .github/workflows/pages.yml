@@ -19,8 +19,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
@@ -35,7 +35,7 @@ jobs:
       # Внутренняя страница сверки норм (/review): кнопки, issue, нет ссылок на неё и нет её в офлайн-файле.
       - run: npm run e2e:review
       # Отчёт и скриншоты: вкладка Actions → запуск → Artifacts → e2e-report.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: e2e-report
@@ -43,12 +43,12 @@ jobs:
       # офлайн-версия доступна с сайта: …/legal-lego/legal-lego.html
       - run: cp dist/legal-lego.html out/legal-lego.html && touch out/.nojekyll
       # Тот же файл — для релиза «offline» (ссылка «Скачать» в README).
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: offline
           path: dist/legal-lego.html
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: out
 
@@ -60,7 +60,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   # Офлайн-файл в релиз «offline»: README ссылается на …/releases/download/offline/legal-lego.html.
   # Файл заменяется при каждом деплое, адрес ссылки не меняется.
@@ -70,7 +70,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: offline
       - name: Обновить релиз offline

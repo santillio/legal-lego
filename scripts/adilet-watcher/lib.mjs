@@ -25,14 +25,28 @@ export async function closeBrowser() {
   browserCtx = null;
 }
 
-/** GET JSON с повторами. Пауза между запросами — чтобы не нагружать adilet. */
-export async function getJson(path, { tries = 4 } = {}) {
+/** Сетевая ошибка: adilet не ответил вовсе (DNS, обрыв, таймаут), а не вернул ошибку HTTP. */
+export class NetworkError extends Error {}
+
+/** Текст сетевой ошибки с настоящей причиной: fetch пишет только «fetch failed», код (ECONNRESET, ETIMEDOUT…) лежит в cause. */
+export function netReason(e) {
+  const c = e?.cause;
+  const code = c?.code || c?.name || e?.name;
+  const msg = c?.message && c.message !== e.message ? c.message : "";
+  return [e?.message, code && code !== "Error" ? code : "", msg].filter(Boolean).join(" · ");
+}
+
+/** GET JSON с повторами. Пауза между запросами — чтобы не нагружать adilet.
+ *  Если adilet не отвечает по сети ни разу — бросает NetworkError (сайт лежит или недоступен с GitHub). */
+export async function getJson(path, { tries = 5, timeout = 60000 } = {}) {
   const url = path.startsWith("http") ? path : BASE + path;
   let last = "";
+  let network = true; // все попытки упали на сети, ответа не было ни разу
   for (let i = 0; i < tries; i++) {
-    if (i) await sleep(2000 * 2 ** i);
+    if (i) await sleep(Math.min(3000 * 2 ** i, 60000));
     try {
-      const r = await fetch(url, { headers: { accept: "application/json", "user-agent": UA } });
+      const r = await fetch(url, { headers: { accept: "application/json", "user-agent": UA }, signal: AbortSignal.timeout(timeout) });
+      network = false;
       const t = await r.text();
       if (r.status === 404) return null;
       if (r.ok && t.trim().startsWith("{")) { await sleep(700); return JSON.parse(t); }
@@ -44,10 +58,10 @@ export async function getJson(path, { tries = 4 } = {}) {
         last = `browser HTTP ${b.status}`;
       }
     } catch (e) {
-      last = e.message;
+      last = netReason(e);
     }
   }
-  throw new Error(`${url}: ${last}`);
+  throw new (network ? NetworkError : Error)(`${url}: ${last}`);
 }
 
 /** Действующая редакция акта: метаданные, текст (HTML) и дата редакции. null — акта с таким номером нет. */

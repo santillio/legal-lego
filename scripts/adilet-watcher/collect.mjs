@@ -1,7 +1,7 @@
 // Adilet Watcher: копит новые акты из открытой ленты adilet «последние акты по видам».
 // Лента отдаёт по 5 (пять) свежих актов каждого вида, поэтому робот читает её каждые 4 (четыре) часа.
 // Запуск: node scripts/adilet-watcher/collect.mjs <папка-состояния>
-import { getJson, kzDate } from "./lib.mjs";
+import { getJson, kzDate, NetworkError } from "./lib.mjs";
 import { readJson, writeJson } from "./project.mjs";
 
 const STATE = process.argv[2] || "watcher-state";
@@ -9,8 +9,25 @@ const file = `${STATE}/seen.json`;
 const seen = readJson(file, { acts: {}, lastIssue: null });
 const now = new Date().toISOString();
 let added = 0;
-for (const lang of ["rus"]) {
-  const d = await getJson(`/api/documents/latest-by-category?language=${lang}`);
+// adilet иногда не отвечает по сети. Один пропущенный сбор не страшен: лента держит по 5 актов каждого вида,
+// следующий запуск через 4 часа их подберёт. Поэтому сбой сети — предупреждение, а не красный запуск.
+// Если adilet молчит 6 (шесть) сборов подряд (сутки) — запуск падает, чтобы это заметили.
+const MAX_MISSES = 6;
+let d;
+try {
+  d = await getJson(`/api/documents/latest-by-category?language=rus`);
+} catch (e) {
+  if (!(e instanceof NetworkError)) throw e;
+  seen.misses = (seen.misses || 0) + 1;
+  seen.lastMiss = { at: now, error: e.message.slice(0, 300) };
+  writeJson(file, seen);
+  const msg = `adilet не ответил (${seen.misses} из ${MAX_MISSES} сборов подряд): ${e.message}`;
+  if (seen.misses >= MAX_MISSES) { console.log(`::error::${msg}`); process.exit(1); }
+  console.log(`::warning::${msg}. Сбор пропущен, следующий запуск подберёт новые акты.`);
+  process.exit(0);
+}
+seen.misses = 0;
+{
   for (const g of d?.groups || []) {
     for (const x of g.documents || []) {
       if (!x.ngr || seen.acts[x.ngr]) continue;
