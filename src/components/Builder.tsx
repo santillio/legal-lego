@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { blankLabels, compose, defaults, hasBlanks, hasFlags, matchWhen, startData, toPlainText, withoutFlags } from "@/core/doc";
 import { NORMS, needsCheck, normLabel, normQuote, normSummary, type Norm } from "@/core/norms";
 import type { Lang } from "@/core/i18n";
@@ -80,6 +80,48 @@ export function Builder({ templateId, onCheck }: { templateId: string; onCheck?:
     try { setFramed(window.self !== window.top); } catch { setFramed(true); }
   }, []);
   const blanks = useMemo(() => blankLabels(doc), [doc]);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Анкета на десктопе прокручивается сама (sticky под шапкой): высоту шапки отдаём в CSS как --head-h,
+  // шапка бывает в одну и в две строки.
+  // Пока анкета не доехала до шапки (верх страницы), её высота — до низа экрана, чтобы кнопки были видны сразу.
+  useEffect(() => {
+    const head = document.querySelector<HTMLElement>(".site-head");
+    const form = formRef.current;
+    let raf = 0;
+    const set = () => {
+      raf = 0;
+      const h = head ? Math.round(head.getBoundingClientRect().height) : 61;
+      document.documentElement.style.setProperty("--head-h", `${h}px`);
+      if (!form) return;
+      // Верх анкеты без учёта sticky: верх колонки сетки.
+      const top = form.parentElement?.getBoundingClientRect().top ?? 0;
+      // Кнопка Adilet Watcher висит в левом нижнем углу: если она над колонкой анкеты, кнопки анкеты встают выше неё.
+      const w = document.querySelector(".watcher-btn")?.getBoundingClientRect();
+      const below = w && w.width && w.right > form.getBoundingClientRect().left ? window.innerHeight - w.top + 8 : 12;
+      form.style.setProperty("--form-max", `${Math.round(window.innerHeight - Math.max(top, h + 12) - below)}px`);
+    };
+    const tick = () => { if (!raf) raf = requestAnimationFrame(set); };
+    set();
+    const ro = typeof ResizeObserver === "undefined" || !head ? null : new ResizeObserver(tick);
+    ro?.observe(head!);
+    window.addEventListener("resize", tick);
+    window.addEventListener("scroll", tick, { passive: true });
+    return () => { ro?.disconnect(); cancelAnimationFrame(raf); window.removeEventListener("resize", tick); window.removeEventListener("scroll", tick); };
+  }, []);
+  // Клик по полю в документе подкручивает анкету к этому полю — только внутри анкеты, страница не прыгает.
+  const showField = (key: string) => {
+    const form = formRef.current;
+    const el = document.getElementById(`${t.id}-${key}`);
+    if (!form || !el || form.scrollHeight <= form.clientHeight) return;
+    const fr = form.getBoundingClientRect();
+    const er = (el.closest("div, label") ?? el).getBoundingClientRect();
+    const bar = form.querySelector<HTMLElement>(".actions")?.offsetHeight ?? 0;
+    if (er.top >= fr.top && er.bottom <= fr.bottom - bar) return;
+    const top = form.scrollTop + er.top - fr.top - 16;
+    const smooth = !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    form.scrollTo({ top, behavior: smooth ? "smooth" : "auto" });
+  };
 
   async function download() {
     const name = fileName(t.title, data.date);
@@ -120,7 +162,7 @@ export function Builder({ templateId, onCheck }: { templateId: string; onCheck?:
 
   return (
     <div className="builder">
-      <form className="form" onSubmit={(e) => e.preventDefault()}>
+      <form ref={formRef} className="form" onSubmit={(e) => e.preventDefault()}>
         <div className="form-top">
           <h2 className="form-title">{ui("Анкета")}</h2>
           <div className="lang-switch small" role="group" aria-label={ui("Язык документа")} title={ui("Язык документа")}>
@@ -197,7 +239,7 @@ export function Builder({ templateId, onCheck }: { templateId: string; onCheck?:
       </form>
 
       <div className="side">
-        <DocPreview doc={doc} edit={{ data, fields, update }} />
+        <DocPreview doc={doc} edit={{ data, fields, update, onOpen: showField }} />
         <section className="notes">
           <h3>{ui("Проверки и нормы")}</h3>
           {warnings.map((w, i) => <p key={i} className={w.level === "error" ? "err" : "warn"}>{w.text}</p>)}

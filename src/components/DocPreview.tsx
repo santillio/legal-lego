@@ -15,6 +15,8 @@ interface Edit {
   setActive: (occurrence: string | null) => void;
   /** Поля, которые стоят в документе больше одного раза: для них есть правка «только здесь». */
   multi: Set<string>;
+  /** Открыли правку поля в документе: анкета подкручивается к этому полю. */
+  onOpen?: (field: string) => void;
 }
 
 type TextRun = Extract<Run, { text: string }>;
@@ -101,8 +103,8 @@ function R({ r, doc, at }: { r: Run; doc: DocModel; at: string }) {
       role="button"
       tabIndex={0}
       title={`${t("Изменить")}: ${e.fields[field].label}${own}`}
-      onClick={() => e.setActive(at)}
-      onKeyDown={(ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); e.setActive(at); } }}
+      onClick={() => { e.setActive(at); e.onOpen?.(field); }}
+      onKeyDown={(ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); e.setActive(at); e.onOpen?.(field); } }}
     >{content}</span>
   );
 }
