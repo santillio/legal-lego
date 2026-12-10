@@ -1,13 +1,69 @@
 {
- "updatedAt": "2026-12-09T04:28:16.901Z",
- "checkedAt": "2026-12-09",
- "acts": 60,
- "actsOk": 60,
- "quotes": 73,
- "quotesOk": 69,
- "flagged": 4,
- "problems": 0,
+ "updatedAt": "2026-12-10T14:56:52.372Z",
+ "checkedAt": "2026-12-10",
+ "acts": 63,
+ "actsOk": 62,
+ "quotes": 126,
+ "quotesOk": 121,
+ "flagged": 9,
+ "problems": 1,
  "pr": "https://github.com/santillio/legal-lego/pull/9",
  "events": [],
- "feed": true
+ "news": [
+  {
+   "id": "watch:2026-12-10:tk:check",
+   "kind": "check",
+   "date": "2026-12-10",
+   "time": "19:56",
+   "act": "tk",
+   "norms": [
+    "tk113p4"
+   ],
+   "url": "https://adilet.zan.kz/rus/docs/K1500000414"
+  },
+  {
+   "id": "watch:2026-12-10:gkS:check",
+   "kind": "check",
+   "date": "2026-12-10",
+   "time": "19:56",
+   "act": "gkS",
+   "norms": [
+    "gk722"
+   ],
+   "url": "https://adilet.zan.kz/rus/docs/K990000409_"
+  },
+  {
+   "id": "watch:2026-12-10:anticor:check",
+   "kind": "check",
+   "date": "2026-12-10",
+   "time": "19:56",
+   "act": "anticor",
+   "norms": [
+    "anticor24"
+   ],
+   "url": "https://adilet.zan.kz/rus/docs/Z1500000410"
+  },
+  {
+   "id": "watch:2026-12-10:too:check",
+   "kind": "check",
+   "date": "2026-12-10",
+   "time": "19:56",
+   "act": "too",
+   "norms": [
+    "too122"
+   ],
+   "url": "https://adilet.zan.kz/rus/docs/Z980000220_"
+  },
+  {
+   "id": "watch:2026-12-10:pod:check",
+   "kind": "check",
+   "date": "2026-12-10",
+   "time": "19:56",
+   "act": "pod",
+   "norms": [
+    "pod11"
+   ],
+   "url": "https://adilet.zan.kz/rus/docs/Z090000191_"
+  }
+ ]
 }
