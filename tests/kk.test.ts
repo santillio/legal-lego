@@ -94,3 +94,24 @@ describe("интерфейс и справочники на казахском",
     }
   });
 });
+
+import { DICT } from "../src/core/kk/dict";
+import { ACTS_KK, TEXT_KK } from "../src/core/kk/norms";
+describe("в казахских текстах нет русских остатков", () => {
+  // Пометка по-казахски «тексеру»; «гайд» и «лента» — русские слова, по-казахски «нұсқаулық» и «таспа».
+  const bad = /проверить|уточнить|[Гг]айд|(^|[^а-яё])[Лл]ент[аеуы]/;
+  test("интерфейс, анкеты, каталог, гайды и правовые страницы", () => {
+    const vals = [
+      ...Object.values(UI_KK), ...Object.values(DICT),
+      ...Object.values(catJson as Record<string, string>), ...Object.values(guidesJson as Record<string, string>),
+      ...LEGAL_PAGES.map((p) => JSON.stringify(legalDoc(p.id, "kk").blocks)),
+      JSON.stringify(Object.values(ACTS_KK)), JSON.stringify(Object.values(TEXT_KK)), JSON.stringify(KK_SPECS),
+    ];
+    expect(vals.filter((v) => bad.test(v))).toEqual([]);
+  });
+  test("казахский README без русской пометки и внутреннего списка задач", () => {
+    const md = readFileSync("README.md", "utf8");
+    expect(md).not.toMatch(/проверить|- \[ \]/);
+    expect(readFileSync("README.ru.md", "utf8")).not.toMatch(/- \[ \]/);
+  });
+});
