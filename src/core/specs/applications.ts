@@ -1,9 +1,9 @@
 /** Раздел 3. Заявления и обращения. */
 import { addWorkingDays, formatRu, parseISO } from "../dates";
 import type { Spec } from "../spec";
+import { GOV } from "./parties";
 import type { CalcItem, FormData } from "../types";
 
-const GOV = (name: string, addr: string, head: string) => ({ role: "Адресат", kind: "org" as const, head: true, noId: true, ex: { name, addr, head } });
 const APPK_TERM = (d: FormData): CalcItem[] => {
   const date = parseISO(d.date) ?? new Date();
   return [

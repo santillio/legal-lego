@@ -57,7 +57,6 @@ export interface Branch {
 /** Отрасли права — второй разрез каталога. */
 export const BRANCHES = data.branches as Branch[];
 export const ACTS = data.acts as Act[];
-export const ACT_GROUPS = [...new Set(ACTS.map((a) => a.group))];
 
 export const getDoc = (id: string) => DOCS.find((d) => d.id === id);
 export const docByTemplate = (templateId: string) => DOCS.find((d) => d.template === templateId);
