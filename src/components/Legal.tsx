@@ -87,7 +87,7 @@ const NOTICE_KEY = "lc-kz:notice";
 
 /** Плашка при первом открытии: хранение данных в браузере и акцепт соглашения. */
 export function FirstVisitNotice() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const [show, setShow] = useState(false);
   useEffect(() => {
     try { setShow(localStorage.getItem(NOTICE_KEY) !== "1"); } catch {}
@@ -104,7 +104,10 @@ export function FirstVisitNotice() {
         <AppLink to="/legal/storage">{t("Подробнее")}</AppLink>.{" "}
         {isLegalDraft("terms")
           ? <><AppLink to="/legal/terms">{t("Пользовательское соглашение")}</AppLink> {t("пока в стадии проекта.")}</>
-          : <>{t("Пользуясь сервисом, вы принимаете")} <AppLink to="/legal/terms">{t("Пользовательское соглашение")}</AppLink>.</>}{" "}
+          // По-казахски глагол в конце, а «келісімін» — в винительном падеже.
+          : lang === "kk"
+            ? <>{t("Пользуясь сервисом, вы принимаете")} <AppLink to="/legal/terms">Пайдаланушы келісімін</AppLink> қабылдайсыз.</>
+            : <>{t("Пользуясь сервисом, вы принимаете")} <AppLink to="/legal/terms">{t("Пользовательское соглашение")}</AppLink>.</>}{" "}
         {t("Документы требуют проверки юристом.")}
       </p>
       <button type="button" onClick={close}>{t("Понятно")}</button>

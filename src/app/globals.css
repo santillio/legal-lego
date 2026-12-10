@@ -367,6 +367,8 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 @media (max-width: 560px) {
   .main-nav { flex-wrap: nowrap; gap: 16px; overflow-x: auto; }
   .main-nav .count { display: none; }
+  /* Пункты не сжимаются: длинные «Нұсқаулықтар», «Нормативная база» прокручиваются, а не налезают друг на друга. */
+  .main-nav a { flex-shrink: 0; }
   .g-step { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; }
   .g-num { width: 32px; height: 32px; font-size: 14px; }
   .g-step:not(:last-child)::before { left: 15px; top: 36px; }
