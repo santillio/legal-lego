@@ -1,6 +1,197 @@
 {
  "items": [
   {
+   "id": "press:zakon:6541730",
+   "kind": "press",
+   "date": "2026-12-10",
+   "time": "14:27",
+   "src": "zakon",
+   "title": "Обменные пункты могут перейти на новый график работы",
+   "url": "https://www.zakon.kz/pravo/6541730-obmennye-punkty-mogut-pereyti-na-novyy-grafik-raboty.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6541727",
+   "kind": "press",
+   "date": "2026-12-10",
+   "time": "14:07",
+   "src": "zakon",
+   "title": "\"И такое бывает?\": в Атырау пенсионеру вернули потерянные 170 тысяч теңге",
+   "url": "https://www.zakon.kz/obshestvo/6541727-i-takoe-byvaet-v-atyrau-pensioneru-vernuli-poteryannye-170-tysyach-tege.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6541721",
+   "kind": "press",
+   "date": "2026-12-10",
+   "time": "12:43",
+   "src": "zakon",
+   "title": "Работа через приложение: как предлагается изменить работу таксистов и курьеров",
+   "url": "https://www.zakon.kz/pravo/6541721-rabota-cherez-prilozhenie-kak-predlagaetsya-izmenit-rabotu-taksistov-i-kurerov.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6541720",
+   "kind": "press",
+   "date": "2026-12-10",
+   "time": "12:25",
+   "src": "zakon",
+   "title": "Монополисты смогут пересматривать тарифы в виде чрезвычайной регулирующей меры",
+   "url": "https://www.zakon.kz/pravo/6541720-monopolisty-smogut-peresmatrivat-tarify-v-vide-chrezvychaynoy-reguliruyushchey-mery.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6541711",
+   "kind": "press",
+   "date": "2026-12-10",
+   "time": "11:21",
+   "src": "zakon",
+   "title": "В Казахстане продлили запрет на вывоз сжиженного нефтяного газа",
+   "url": "https://www.zakon.kz/pravo/6541711-v-kazakhstane-prodlili-zapret-na-vyvoz-szhizhennogo-neftyanogo-gaza.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6541703",
+   "kind": "press",
+   "date": "2026-12-10",
+   "time": "10:58",
+   "src": "zakon",
+   "title": "Предоставление лекарств пациентам в поликлиниках: обновлены правила",
+   "url": "https://www.zakon.kz/pravo/6541703-predostavlenie-lekarstv-patsientam-v-poliklinikakh-obnovleny-pravila.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6541695",
+   "kind": "press",
+   "date": "2026-12-10",
+   "time": "10:16",
+   "src": "zakon",
+   "title": "Назначение специальной соцвыплаты работникам за вредные условия труда рассмотрели в КС",
+   "url": "https://www.zakon.kz/pravo/6541695-naznachenie-spetsialnoy-sotsvyplaty-rabotnikam-za-vrednye-usloviya-truda-rassmotreli-v-ks.html",
+   "docs": [
+    "claims-17",
+    "corporate-07",
+    "civil-04",
+    "applications-12",
+    "corporate-08",
+    "notices-08",
+    "notices-09",
+    "applications-13"
+   ],
+   "branches": [
+    "labor"
+   ]
+  },
+  {
+   "id": "press:zakon:6541691",
+   "kind": "press",
+   "date": "2026-12-10",
+   "time": "09:42",
+   "src": "zakon",
+   "title": "Госуслуги КНБ: внесены изменения в правила",
+   "url": "https://www.zakon.kz/pravo/6541691-gosuslugi-knb-vneseny-izmeneniya-v-pravila.html",
+   "docs": [
+    "applications-01",
+    "applications-16",
+    "complaints-01",
+    "complaints-06"
+   ],
+   "branches": [
+    "admin"
+   ]
+  },
+  {
+   "id": "press:zakon:6541685",
+   "kind": "press",
+   "date": "2026-12-10",
+   "time": "09:12",
+   "src": "zakon",
+   "title": "Профстандарт \"Услуги в сфере игорного бизнеса\" приняли в Казахстане",
+   "url": "https://www.zakon.kz/pravo/6541685-profstandart-uslugi-v-sfere-igornogo-biznesa-prinyali-v-kazakhstane.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "bill:2026-10-13:О ратификации Соглашения о трансграничном допуске к размещен:Принято",
+   "kind": "bill",
+   "date": "2026-12-10",
+   "src": "quryltai",
+   "title": "О ратификации Соглашения о трансграничном допуске к размещению и обращению ценных бумаг на организованных торгах в государствах – членах Евразийского экономического союза",
+   "titleKk": "Еуразиялық экономикалық одаққа мүше мемлекеттерде ұйымдастырылған сауда-саттықта бағалы қағаздарды орналастыруға және айналысқа жіберуге трансшекаралық рұқсат туралы келісімді ратификациялау туралы",
+   "status": "Принято",
+   "statusKk": "Қабылданды",
+   "url": "https://quryltai.kz/ru/all-bill",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "bill:2026-10-20:О ратификации Соглашения о займе (Обычные операции) (Програм:Подписано Президентом",
+   "kind": "bill",
+   "date": "2026-12-10",
+   "src": "quryltai",
+   "title": "О ратификации Соглашения о займе (Обычные операции) (Программа фискального управления и реформ финансового сектора – Подпрограмма 2) между Республикой Казахстан и Азиатским Банком Развития",
+   "titleKk": "Қазақстан Республикасы мен Азия Даму Банкі арасындағы Қарыз туралы келісімді (Жай операциялар) (Фискалдық басқару және қаржы секторы реформаларының бағдарламасы – 2-кіші бағдарлама) ратификациялау туралы",
+   "status": "Подписано Президентом",
+   "statusKk": "Президент қол қойды",
+   "url": "https://quryltai.kz/ru/all-bill",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "draft:15959929",
+   "kind": "draft",
+   "date": "2026-12-10",
+   "src": "legalacts",
+   "titleKk": "«Хабарламалар нысандарын және Мемлекеттік органдардың хабарламаларды қабылдау қағидаларын бекіту туралы, сондай-ақ хабарламаларды қабылдауды жүзеге асыратын мемлекеттік органдарды айқындау туралы» Қазақстан Республикасы Ұлттық экономика министрінің 2015 жылғы 6 қаңтардағы № 4 бұйрығына өзгерістер мен толықтырулар енгізу туралы» Қазақстан Республикасы Премьер-Министрінің орынбасары – Ұлттық экономика министрінің бұйрық жобасы",
+   "tlang": "kk",
+   "org": "ҚР Ұлттық экономика министрлігі",
+   "type": "Бұйрық",
+   "until": "2026-12-28",
+   "url": "https://legalacts.egov.kz/npa/view?id=15959929",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "draft:15960424",
+   "kind": "draft",
+   "date": "2026-12-10",
+   "src": "legalacts",
+   "titleKk": "«e-Residency Invest» бағдарламасының жұмыс ережелері» Қазақстан Республикасы Үкіметінің қаулысы",
+   "tlang": "kk",
+   "org": "ҚР Ұлттық экономика министрлігі",
+   "type": "Қаулы",
+   "until": "2026-12-28",
+   "url": "https://legalacts.egov.kz/npa/view?id=15960424",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "draft:15960717",
+   "kind": "draft",
+   "date": "2026-12-10",
+   "src": "legalacts",
+   "titleKk": "«Қазақстан Республикасында қолма-қол шетел валютасымен айырбастау операцияларын жүзеге асыру қағидаларын бекіту туралы» Қазақстан Республикасы Ұлттық Банкі Басқармасының 2019 жылғы 4 сәуірдегі № 49 қаулысына өзгерістер мен толықтырулар енгізу туралы» Қазақстан Республикасының Ұлттық Банкінің Басқармасы қаулысының жобасы",
+   "tlang": "kk",
+   "org": "ҚР Ұлттық банкі",
+   "type": "Қаулы",
+   "until": "2026-12-28",
+   "url": "https://legalacts.egov.kz/npa/view?id=15960717",
+   "docs": [
+    "claims-09",
+    "complaints-10",
+    "claims-10"
+   ],
+   "branches": [
+    "finance"
+   ]
+  },
+  {
    "id": "press:zakon:6541647",
    "kind": "press",
    "date": "2026-12-09",
@@ -880,32 +1071,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-09T18:19:24.829Z",
+ "updatedAt": "2026-12-10T10:09:46.840Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 0,
-   "at": "2026-12-09T18:19:24.829Z"
+   "at": "2026-12-10T10:09:46.840Z"
   },
   "adilet": {
    "ok": true,
    "count": 35,
-   "at": "2026-12-09T18:19:24.829Z"
+   "at": "2026-12-10T10:09:46.840Z"
   },
   "legalacts": {
    "ok": true,
-   "count": 5,
-   "at": "2026-12-09T18:19:24.829Z"
+   "count": 6,
+   "at": "2026-12-10T10:09:46.840Z"
   },
   "quryltai": {
    "ok": true,
-   "count": 8,
-   "at": "2026-12-09T18:19:24.829Z"
+   "count": 10,
+   "at": "2026-12-10T10:09:46.840Z"
   },
   "zakon": {
    "ok": true,
-   "count": 14,
-   "at": "2026-12-09T18:19:24.829Z"
+   "count": 10,
+   "at": "2026-12-10T10:09:46.840Z"
   }
  }
 }
