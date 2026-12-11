@@ -11,8 +11,7 @@ import { issueBody, issueTitle, issueUrl, parseIssue, reviewItems, type Decision
 
 const root = path.resolve(__dirname, "..");
 const read = (f: string) => fs.readFileSync(path.join(root, f), "utf8");
-const FILES = { norms: read("src/core/norms.ts"), kk: read("src/core/kk/norms.ts") };
-const fresh = () => structuredClone(NORMS) as Record<string, Norm>;
+const CURRENT = { norms: read("src/core/norms.ts"), kk: read("src/core/kk/norms.ts") };
 
 /** Собирает исправленные тексты norms.ts и kk/norms.ts и возвращает их NORMS — как увидит сайт после Merge. */
 async function load(files: { norms: string; kk: string }): Promise<{ NORMS: Record<string, Norm>; normKk: typeof normKk; needsCheck: typeof needsCheck }> {
@@ -29,20 +28,48 @@ async function load(files: { norms: string; kk: string }): Promise<{ NORMS: Reco
   return { NORMS: m.NORMS, normKk: m.normKk, needsCheck: m.needsCheck };
 }
 
-const ITEMS = reviewItems();
+/**
+ * Реестр «до приёмки»: юрист принял все нормы 11.12.2026, поэтому сверку гоняем на копии norms.ts,
+ * где часть норм снова ждёт юриста: правки робота, несверенная цитата, акт целиком и казахские цитаты.
+ */
+function pending(files: { norms: string; kk: string }) {
+  const lines = files.norms.split("\n");
+  const edit = (id: string, fn: (l: string) => string) => {
+    const i = lines.findIndex((l) => l.startsWith(`  ${id}: `));
+    const before = lines[i];
+    lines[i] = fn(before ?? "");
+    if (!before || lines[i] === before) throw new Error(`фикстура: строка ${id} не поменялась`);
+  };
+  const byRobot = (art: string) => (l: string) =>
+    l.replace(/verifiedAt: "[^"]*", source: "[^"]*"/, () => `quoteChecked: false, was: "Прежняя редакция ст. ${art}", source: "Adilet Watcher: текст ст. ${art} изменился, цитата заменена — сверьте"`);
+  edit("gk299", byRobot("299"));
+  edit("ao14", byRobot("14"));
+  edit("gk380", (l) => l.replace("{ quoteCheckedKk: true }", "{ quoteChecked: false, quoteCheckedKk: true }"));
+  edit("ksLaw", (l) => l.replace(/status: "verified", verifiedAt: "[^"]*", source: "[^"]*"/, 'status: "unverified"'));
+  edit("gk406", (l) => l.replace(", { quoteCheckedKk: true }),", "),"));
+  edit("gk49", (l) => l.replace(", { quoteCheckedKk: true }),", "),"));
+  return { ...files, norms: lines.join("\n") };
+}
+
+const FILES = pending(CURRENT);
+const FIX = await load(FILES);
+const fresh = () => structuredClone(FIX.NORMS) as Record<string, Norm>;
+const ITEMS = reviewItems(FIX.NORMS);
 const OPT = { today: "2026-12-10", ref: "issue #99" };
 
 describe("Сверка норм юристом: список", () => {
   it("в списке всё, что в документах стоит с пометкой «проверить»", () => {
     const ru = (Object.values(NORMS) as Norm[]).filter((n) => needsCheck(n, "ru")).map((n) => `${n.id}:ru`);
-    expect(ITEMS.filter((i) => i.lang === "ru").map((i) => i.key).sort()).toEqual(ru.sort());
-    expect(ITEMS.some((i) => i.kind === "watcher")).toBe(true);
+    expect(reviewItems().filter((i) => i.lang === "ru").map((i) => i.key).sort()).toEqual(ru.sort());
+    // На копии «до приёмки»: все виды пунктов, правки робота первыми.
+    expect(ITEMS.map((i) => i.key)).toEqual(["gk299:ru", "ao14:ru", "gk380:ru", "ksLaw:ru", "gk49:kk", "gk406:kk"]);
+    expect(ITEMS.map((i) => i.kind)).toEqual(["watcher", "watcher", "quote", "act", "kk", "kk"]);
     for (const i of ITEMS) expect(i.text, i.key).toBeTruthy();
   });
   it("ҚАЗ-цитата в списке только при сверенной русской", () => {
     for (const i of ITEMS.filter((x) => x.lang === "kk")) {
-      expect(needsCheck(NORMS[i.id as NormId], "ru")).toBe(false);
-      expect(i.ru).toBe((NORMS[i.id as NormId] as Norm).quote);
+      expect(needsCheck(FIX.NORMS[i.id], "ru")).toBe(false);
+      expect(i.ru).toBe(FIX.NORMS[i.id].quote);
     }
   });
 });
@@ -50,7 +77,7 @@ describe("Сверка норм юристом: список", () => {
 describe("Сверка норм юристом: issue", () => {
   const ds: Decision[] = [
     { id: "gk299", lang: "ru", action: "ok" },
-    { id: "gk715", lang: "ru", action: "fix", text: "Новый «текст» \"с кавычками\"\nи переносом", note: "по ред. 20.08.2026" },
+    { id: "ao14", lang: "ru", action: "fix", text: "Новый «текст» \"с кавычками\"\nи переносом", note: "по ред. 20.08.2026" },
   ];
   it("страница и робот читают один формат", () => {
     const body = issueBody(ds, ITEMS);
@@ -72,7 +99,7 @@ describe("Сверка норм юристом: правка файлов", () =
     for (const i of ITEMS) {
       const n = m.NORMS[i.id];
       expect(m.needsCheck(n, i.lang), i.key).toBe(false);
-      expect(n.quote).toBe((NORMS[i.id as NormId] as Norm).quote);
+      expect(n.quote).toBe(FIX.NORMS[i.id].quote);
       if (i.lang === "ru") {
         expect(n.was).toBeUndefined();
         expect(n.verifiedAt).toBe("2026-12-10");
@@ -80,7 +107,7 @@ describe("Сверка норм юристом: правка файлов", () =
       }
     }
     // Чужие нормы не тронуты.
-    for (const [id, n] of Object.entries(NORMS) as [string, Norm][]) {
+    for (const [id, n] of Object.entries(FIX.NORMS) as [string, Norm][]) {
       if (ITEMS.some((i) => i.id === id)) continue;
       expect(m.NORMS[id], id).toEqual(n);
     }
@@ -122,7 +149,7 @@ describe("Сверка норм юристом: правка файлов", () =
       { id: "nope", lang: "ru", action: "ok" },
       { id: first.id, lang: first.lang, action: "delete" },
       { id: first.id, lang: first.lang, action: "fix", text: "   " },
-      { id: "gk9", lang: "ru", action: "ok" },
+      { id: "gk9", lang: "ru", action: "ok" }, // gk9 сверена и в копии
       { id: first.id, lang: first.lang, action: "ok" },
       { id: first.id, lang: first.lang, action: "ok" },
     ], fresh(), OPT);

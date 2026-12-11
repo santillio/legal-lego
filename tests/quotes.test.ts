@@ -49,9 +49,11 @@ describe("цитаты норм в тексте", () => {
     }
   });
   it("пометки убираются для чистовика, сноски остаются", async () => {
-    // Казахская цитата — перевод, поэтому в казахском документе пометка «тексеру» остаётся.
+    // Пометку ставим руками: после приёмки всех норм юристом (11.12.2026) в шаблонах может не остаться ни одной.
     const t = TEMPLATES_KK.find((x) => x.id === "contracts-01")!;
-    const doc = compose(t, { ...defaults(t), date: "2026-12-08" });
+    const base = compose(t, { ...defaults(t), date: "2026-12-08" });
+    const at = base.blocks.findIndex((b) => b.kind === "p");
+    const doc = { ...base, blocks: base.blocks.map((b, i) => (i === at && b.kind === "p" ? { ...b, runs: [...b.runs, { flag: "тексеру" }] } : b)) };
     expect(hasFlags(doc)).toBe(true);
     const clean = withoutFlags(doc);
     expect(hasFlags(clean)).toBe(false);
