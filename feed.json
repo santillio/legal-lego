@@ -1,6 +1,150 @@
 {
  "items": [
   {
+   "id": "press:zakon:6541817",
+   "kind": "press",
+   "date": "2026-12-11",
+   "time": "10:42",
+   "src": "zakon",
+   "title": "Обеспечение промышленной безопасности грузоподъемных механизмов: что изменилось",
+   "url": "https://www.zakon.kz/pravo/6541817-obespechenie-promyshlennoy-bezopasnosti-gruzopodemnykh-mekhanizmov-chto-izmenilos.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6541812",
+   "kind": "press",
+   "date": "2026-12-11",
+   "time": "10:17",
+   "src": "zakon",
+   "title": "Касым-Жомарт Токаев направил телеграмму президенту России Владимиру Путину",
+   "url": "https://www.zakon.kz/politika/6541812-kasymzhomart-tokaev-napravil-telegrammu-prezidentu-rossii-vladimiru-putinu.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6541806",
+   "kind": "press",
+   "date": "2026-12-11",
+   "time": "09:55",
+   "src": "zakon",
+   "title": "Как будет развиваться Казахстан: утверждены основные положения генеральной схемы организации РК",
+   "url": "https://www.zakon.kz/pravo/6541806-kak-budet-razvivatsya-kazakhstan-utverzhdeny-osnovnye-polozheniya-generalnoy-skhemy-organizatsii-rk.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6541801",
+   "kind": "press",
+   "date": "2026-12-11",
+   "time": "09:03",
+   "src": "zakon",
+   "title": "В Казахстане повысят социальные выплаты по утрате трудоспособности и потере кормильца с 2027 года",
+   "url": "https://www.zakon.kz/pravo/6541801-v-kazakhstane-povysyat-sotsialnye-vyplaty-po-utrate-trudosposobnosti-i-potere-kormiltsa-s-2027-goda.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "watch:2026-12-10:anticor:check",
+   "kind": "check",
+   "date": "2026-12-10",
+   "time": "19:56",
+   "act": "anticor",
+   "norms": [
+    "anticor24"
+   ],
+   "url": "https://adilet.zan.kz/rus/docs/Z1500000410",
+   "src": "watcher",
+   "docs": [
+    "corporate-19",
+    "corporate-38"
+   ],
+   "branches": [
+    "corp",
+    "labor"
+   ]
+  },
+  {
+   "id": "watch:2026-12-10:gkS:check",
+   "kind": "check",
+   "date": "2026-12-10",
+   "time": "19:56",
+   "act": "gkS",
+   "norms": [
+    "gk722"
+   ],
+   "url": "https://adilet.zan.kz/rus/docs/K990000409_",
+   "src": "watcher",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "watch:2026-12-10:pod:check",
+   "kind": "check",
+   "date": "2026-12-10",
+   "time": "19:56",
+   "act": "pod",
+   "norms": [
+    "pod11"
+   ],
+   "url": "https://adilet.zan.kz/rus/docs/Z090000191_",
+   "src": "watcher",
+   "docs": [
+    "corporate-23"
+   ],
+   "branches": [
+    "corp",
+    "finance"
+   ]
+  },
+  {
+   "id": "watch:2026-12-10:tk:check",
+   "kind": "check",
+   "date": "2026-12-10",
+   "time": "19:56",
+   "act": "tk",
+   "norms": [
+    "tk113p4"
+   ],
+   "url": "https://adilet.zan.kz/rus/docs/K1500000414",
+   "src": "watcher",
+   "docs": [
+    "claims-17"
+   ],
+   "branches": [
+    "labor"
+   ]
+  },
+  {
+   "id": "watch:2026-12-10:too:check",
+   "kind": "check",
+   "date": "2026-12-10",
+   "time": "19:56",
+   "act": "too",
+   "norms": [
+    "too122"
+   ],
+   "url": "https://adilet.zan.kz/rus/docs/Z980000220_",
+   "src": "watcher",
+   "docs": [
+    "corporate-25"
+   ],
+   "branches": [
+    "corp"
+   ]
+  },
+  {
+   "id": "press:zakon:6541748",
+   "kind": "press",
+   "date": "2026-12-10",
+   "time": "16:41",
+   "src": "zakon",
+   "title": "Утверждены критерии приемлемости радиоактивных отходов для их захоронения",
+   "url": "https://www.zakon.kz/pravo/6541748-utverzhdeny-kriterii-priemlemosti-radioaktivnykh-otkhodov-dlya-ikh-zakhoroneniya.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "press:zakon:6541736",
    "kind": "press",
    "date": "2026-12-10",
@@ -1082,32 +1226,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-10T10:17:12.294Z",
+ "updatedAt": "2026-12-11T06:05:25.556Z",
  "sources": {
   "watcher": {
    "ok": true,
-   "count": 0,
-   "at": "2026-12-10T10:17:12.294Z"
+   "count": 5,
+   "at": "2026-12-11T06:05:25.556Z"
   },
   "adilet": {
    "ok": true,
    "count": 35,
-   "at": "2026-12-10T10:17:12.294Z"
+   "at": "2026-12-11T06:05:25.556Z"
   },
   "legalacts": {
    "ok": true,
-   "count": 6,
-   "at": "2026-12-10T10:17:12.294Z"
+   "count": 0,
+   "at": "2026-12-11T06:05:25.556Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-10T10:17:12.294Z"
+   "at": "2026-12-11T06:05:25.556Z"
   },
   "zakon": {
    "ok": true,
-   "count": 11,
-   "at": "2026-12-10T10:17:12.294Z"
+   "count": 10,
+   "at": "2026-12-11T06:05:25.556Z"
   }
  }
 }
