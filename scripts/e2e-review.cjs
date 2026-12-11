@@ -52,61 +52,71 @@ function serve() {
   page.on("console", (m) => m.type() === "error" && !/Failed to load resource/.test(m.text()) && errors.push(m.text()));
   await page.addInitScript(() => { window.__opened = []; window.open = (u) => { window.__opened.push(u); return null; }; });
   await page.goto(base);
-  await page.waitForSelector(".rv-item");
+  await page.waitForSelector(".rv-item, .rv-empty");
 
   const robots = await page.getAttribute('meta[name="robots"]', "content");
   check(/noindex/.test(robots || ""), "нет noindex");
   const ru = await page.locator(".rv-item").count();
-  check(ru > 0, "в списке норм пусто");
-  const watcher = page.locator(".rv-item", { hasText: "Adilet Watcher нашёл новую редакцию" });
-  check((await watcher.count()) > 0, "нет норм от Adilet Watcher");
-  check((await page.locator(".rv-diff del, .rv-diff ins").count()) > 0, "нет подсветки было/стало");
-  await page.screenshot({ path: path.join(report, "review-ru.png"), fullPage: false });
+  let kk = 0;
+  if (ru === 0) {
+    // Всё принято юристом (так было после 11.12.2026): страница честно пустая на обеих вкладках, кнопка отправки неактивна.
+    check((await page.locator(".rv-empty").count()) === 1, "пустой список без надписи «Здесь всё сверено»");
+    check(await page.getByRole("button", { name: "Отправить на сборку" }).isDisabled(), "«Отправить на сборку» активна при пустом списке");
+    await page.getByRole("button", { name: /Казахские цитаты/ }).click();
+    kk = await page.locator(".rv-item").count();
+    check(kk > 0 || (await page.locator(".rv-empty").count()) === 1, "казахская вкладка пустая без надписи");
+    await page.screenshot({ path: path.join(report, "review-empty.png") });
+  } else {
+    const watcher = page.locator(".rv-item", { hasText: "Adilet Watcher нашёл новую редакцию" });
+    check((await watcher.count()) > 0, "нет норм от Adilet Watcher");
+    check((await page.locator(".rv-diff del, .rv-diff ins").count()) > 0, "нет подсветки было/стало");
+    await page.screenshot({ path: path.join(report, "review-ru.png"), fullPage: false });
 
-  // «Сверено» у первой, «Исправить» у второй.
-  const first = page.locator(".rv-item").nth(0), second = page.locator(".rv-item").nth(1);
-  const k1 = await first.getAttribute("data-key"), k2 = await second.getAttribute("data-key");
-  await first.getByRole("button", { name: "Сверено" }).click();
-  check(await first.evaluate((e) => e.classList.contains("rv-ok")), "«Сверено» не отметилось");
-  await second.getByRole("button", { name: "Исправить" }).click();
-  await second.locator("textarea").fill("Исправленный текст для проверки");
-  await second.locator('input[type="text"]').fill("комментарий");
-  await second.getByRole("button", { name: "Сохранить исправление" }).click();
-  check(await second.evaluate((e) => e.classList.contains("rv-fix")), "«Исправить» не сохранилось");
+    // «Сверено» у первой, «Исправить» у второй.
+    const first = page.locator(".rv-item").nth(0), second = page.locator(".rv-item").nth(1);
+    const k1 = await first.getAttribute("data-key"), k2 = await second.getAttribute("data-key");
+    await first.getByRole("button", { name: "Сверено" }).click();
+    check(await first.evaluate((e) => e.classList.contains("rv-ok")), "«Сверено» не отметилось");
+    await second.getByRole("button", { name: "Исправить" }).click();
+    await second.locator("textarea").fill("Исправленный текст для проверки");
+    await second.locator('input[type="text"]').fill("комментарий");
+    await second.getByRole("button", { name: "Сохранить исправление" }).click();
+    check(await second.evaluate((e) => e.classList.contains("rv-fix")), "«Исправить» не сохранилось");
 
-  // Казахская вкладка.
-  await page.getByRole("button", { name: /Казахские цитаты/ }).click();
-  const kk = await page.locator(".rv-item").count();
-  check(kk > 0, "казахских цитат нет");
-  const k3 = await page.locator(".rv-item").nth(0).getAttribute("data-key");
-  await page.locator(".rv-item").nth(0).getByRole("button", { name: "Сверено" }).click();
-  await page.screenshot({ path: path.join(report, "review-kk.png") });
+    // Казахская вкладка.
+    await page.getByRole("button", { name: /Казахские цитаты/ }).click();
+    kk = await page.locator(".rv-item").count();
+    check(kk > 0, "казахских цитат нет");
+    const k3 = await page.locator(".rv-item").nth(0).getAttribute("data-key");
+    await page.locator(".rv-item").nth(0).getByRole("button", { name: "Сверено" }).click();
+    await page.screenshot({ path: path.join(report, "review-kk.png") });
 
-  await page.reload();
-  await page.waitForSelector(".rv-item");
-  check((await page.locator(".rv-bar b").textContent()) === "3", "решения не пережили перезагрузку");
+    await page.reload();
+    await page.waitForSelector(".rv-item");
+    check((await page.locator(".rv-bar b").textContent()) === "3", "решения не пережили перезагрузку");
 
-  await page.getByRole("button", { name: "Отправить на сборку" }).click();
-  const opened = await page.evaluate(() => window.__opened);
-  check(opened.length === 1, "issue не открылся");
-  if (opened[0]) {
-    const u = new URL(opened[0]);
-    check(u.origin + u.pathname === "https://github.com/santillio/legal-lego/issues/new", `не тот адрес issue: ${u.pathname}`);
-    const body = u.searchParams.get("body") || "";
-    check(body.includes("<!-- norm-review -->"), "в issue нет метки для робота");
-    const j = JSON.parse((/```json\s*([\s\S]*?)```/.exec(body) || [])[1] || "{}");
-    const keys = (j.decisions || []).map((d) => `${d.id}:${d.lang}`).sort();
-    check(JSON.stringify(keys) === JSON.stringify([k1, k2, k3].sort()), `решения в issue: ${keys.join(", ")}`);
-    const fix = (j.decisions || []).find((d) => `${d.id}:${d.lang}` === k2);
-    check(fix?.action === "fix" && fix.text === "Исправленный текст для проверки" && fix.note === "комментарий", "исправление в issue не то");
+    await page.getByRole("button", { name: "Отправить на сборку" }).click();
+    const opened = await page.evaluate(() => window.__opened);
+    check(opened.length === 1, "issue не открылся");
+    if (opened[0]) {
+      const u = new URL(opened[0]);
+      check(u.origin + u.pathname === "https://github.com/santillio/legal-lego/issues/new", `не тот адрес issue: ${u.pathname}`);
+      const body = u.searchParams.get("body") || "";
+      check(body.includes("<!-- norm-review -->"), "в issue нет метки для робота");
+      const j = JSON.parse((/```json\s*([\s\S]*?)```/.exec(body) || [])[1] || "{}");
+      const keys = (j.decisions || []).map((d) => `${d.id}:${d.lang}`).sort();
+      check(JSON.stringify(keys) === JSON.stringify([k1, k2, k3].sort()), `решения в issue: ${keys.join(", ")}`);
+      const fix = (j.decisions || []).find((d) => `${d.id}:${d.lang}` === k2);
+      check(fix?.action === "fix" && fix.text === "Исправленный текст для проверки" && fix.note === "комментарий", "исправление в issue не то");
   }
   await page.screenshot({ path: path.join(report, "review-sent.png") });
+  }
 
   // Тёмная тема и телефон: страница не разваливается.
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: "dark" });
   const pp = await phone.newPage();
   await pp.goto(base);
-  await pp.waitForSelector(".rv-item");
+  await pp.waitForSelector(".rv-item, .rv-empty");
   const overflow = await pp.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
   check(!overflow, "горизонтальная прокрутка на телефоне");
   await pp.screenshot({ path: path.join(report, "review-mobile-dark.png") });

@@ -50,8 +50,9 @@ const docsOf = (id: string) =>
 
 const byWatcher = (n: Norm) => String(n.source ?? "").startsWith("Adilet Watcher");
 
-export function reviewItems(): ReviewItem[] {
-  const all = Object.values(NORMS) as Norm[];
+/** norms — для тестов: реестр, собранный из правленого norms.ts. */
+export function reviewItems(norms: Record<string, Norm> = NORMS): ReviewItem[] {
+  const all = Object.values(norms) as Norm[];
   const out: ReviewItem[] = [];
   for (const n of all) {
     if (!needsCheck(n, "ru")) continue;
