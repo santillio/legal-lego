@@ -1,6 +1,39 @@
 {
  "items": [
   {
+   "id": "press:zakon:6541867",
+   "kind": "press",
+   "date": "2026-12-11",
+   "time": "16:02",
+   "src": "zakon",
+   "title": "Участие в конкурсе на занятие должности в правоохранительных органах: изменились правила",
+   "url": "https://www.zakon.kz/pravo/6541867-uchastie-v-konkurse-na-zanyatie-dolzhnosti-v-pravookhranitelnykh-organakh-izmenilis-pravila.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6541848",
+   "kind": "press",
+   "date": "2026-12-11",
+   "time": "14:17",
+   "src": "zakon",
+   "title": "Высококвалифицированных иностранных специалистов хотят привлекать на работу вне квоты",
+   "url": "https://www.zakon.kz/pravo/6541848-vysokokvalifitsirovannykh-inostrannykh-spetsialistov-khotyat-privlekat-na-rabotu-vne-kvoty.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6541838",
+   "kind": "press",
+   "date": "2026-12-11",
+   "time": "12:44",
+   "src": "zakon",
+   "title": "Изменились правила проведения экспертизы качества медуслуг",
+   "url": "https://www.zakon.kz/pravo/6541838-izmenilis-pravila-provedeniya-ekspertizy-kachestva-meduslug.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "press:zakon:6541817",
    "kind": "press",
    "date": "2026-12-11",
@@ -43,6 +76,47 @@
    "url": "https://www.zakon.kz/pravo/6541801-v-kazakhstane-povysyat-sotsialnye-vyplaty-po-utrate-trudosposobnosti-i-potere-kormiltsa-s-2027-goda.html",
    "docs": [],
    "branches": []
+  },
+  {
+   "id": "draft:15962715",
+   "kind": "draft",
+   "date": "2026-12-11",
+   "src": "legalacts",
+   "titleKk": "«Азаматтық қызметшілерге, мемлекеттік бюджет қаражаты есебінен ұсталатын ұйымдар қызметкерлеріне, қазыналық кәсіпорындар қызметкерлеріне еңбекақы төлеу жүйесі туралы» Қазақстан Республикасы Үкіметінің 2015 жылғы 31 желтоқсандағы № 1193 қаулысына өзгеріс енгізу туралы» Қазақстан Республикасы Үкіметінің қаулысы",
+   "tlang": "kk",
+   "org": "ҚР Еңбек және халықты әлеуметтік қорғау министрлігі",
+   "type": "Бұйрық",
+   "until": "2026-12-16",
+   "url": "https://legalacts.egov.kz/npa/view?id=15962715",
+   "docs": [
+    "claims-17",
+    "corporate-07",
+    "civil-04",
+    "applications-12",
+    "corporate-08",
+    "notices-08",
+    "notices-09",
+    "applications-13"
+   ],
+   "branches": [
+    "labor"
+   ]
+  },
+  {
+   "id": "watch:revision:K1500000375:2026-10-21",
+   "kind": "revision",
+   "date": "2026-12-11",
+   "src": "adilet",
+   "title": "Предпринимательский кодекс Республики Казахстан",
+   "rev": "2026-10-21",
+   "url": "https://adilet.zan.kz/rus/docs/K1500000375",
+   "docs": [
+    "complaints-04",
+    "notices-14"
+   ],
+   "branches": [
+    "admin"
+   ]
   },
   {
    "id": "watch:2026-12-10:anticor:check",
@@ -1226,32 +1300,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-11T06:05:25.556Z",
+ "updatedAt": "2026-12-11T16:01:25.349Z",
  "sources": {
   "watcher": {
    "ok": true,
-   "count": 5,
-   "at": "2026-12-11T06:05:25.556Z"
+   "count": 1,
+   "at": "2026-12-11T16:01:25.349Z"
   },
   "adilet": {
    "ok": true,
    "count": 35,
-   "at": "2026-12-11T06:05:25.556Z"
+   "at": "2026-12-11T16:01:25.349Z"
   },
   "legalacts": {
    "ok": true,
-   "count": 0,
-   "at": "2026-12-11T06:05:25.556Z"
+   "count": 1,
+   "at": "2026-12-11T16:01:25.349Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-11T06:05:25.556Z"
+   "at": "2026-12-11T16:01:25.349Z"
   },
   "zakon": {
    "ok": true,
-   "count": 10,
-   "at": "2026-12-11T06:05:25.556Z"
+   "count": 6,
+   "at": "2026-12-11T16:01:25.349Z"
   }
  }
 }
