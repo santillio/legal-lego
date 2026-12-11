@@ -3,8 +3,8 @@
 // Пишет watcher-out/ (status.json, report.md, title.txt, changed) и правит рабочую копию, если нужна правка:
 // src/core/norms.ts, src/core/mrp.ts, watcher/baseline.json, watcher/acts.json. В main ничего не пушит.
 import fs from "node:fs";
-import { classifyChange, trimToQuote, fetchAct, htmlToLines, splitArticles, articleNo, quoteFound, bestLine, stripNumber, hash, diffLines, findMrp, kzDate, ruDate, num, closeBrowser } from "./lib.mjs";
-import { P, readJson, writeJson, loadProject, editNorm, markActNorm, readMrp, writeMrp } from "./project.mjs";
+import { BASE, htmlToLinesKk, splitArticlesKk, classifyChange, trimToQuote, fetchAct, htmlToLines, splitArticles, articleNo, quoteFound, bestLine, stripNumber, hash, diffLines, findMrp, kzDate, ruDate, num, closeBrowser } from "./lib.mjs";
+import { P, readJson, writeJson, loadProject, editNorm, markActNorm, markKkQuote, readMrp, writeMrp } from "./project.mjs";
 
 const STATE = process.argv[2] || "watcher-state";
 const OUT = P("watcher-out");
@@ -13,7 +13,7 @@ const today = kzDate(new Date().toISOString());
 const config = readJson(P("watcher/acts.json"));
 const base = readJson(P("watcher/baseline.json"), null);
 const bootstrap = !base;
-const { NORMS, titles, docsByNorm } = await loadProject();
+const { NORMS, TEXT_KK, titles, docsByNorm } = await loadProject();
 
 const ABBR = { gkG: "ГК", gkS: "ГК", gpk: "ГПК", appk: "АППК", upk: "УПК", uk: "УК", koap: "КоАП", tk: "ТК", kbs: "КоБС", nk: "НК" };
 const actByName = {};
@@ -143,6 +143,46 @@ for (const n of Object.values(NORMS)) {
     fixes.push({ id: n.id, kind: "gone", key, no, reason, prev: prev?.lines, lines: [] });
   }
 }
+
+// ---------- казахские цитаты: сверка с официальным казахским текстом на adilet ----------
+// Цитаты в src/core/kk/norms.ts взяты с adilet дословно (11.12.2026). Разошлась с текстом статьи — снимаем
+// quoteCheckedKk («тексеру» в казахском документе) и показываем юристу статью; цитату робот не переписывает.
+const fixesKk = []; // цитаты, которых больше нет в казахском тексте статьи
+const touchedKk = []; // казахский текст статьи изменился, цитата на месте
+cur.normsKk = {};
+const kkKeys = new Set();
+for (const n of Object.values(NORMS)) if (TEXT_KK[n.id]?.[1] && articleNo(n.article) && parsed[actKeyOf(n)]) kkKeys.add(actKeyOf(n));
+const parsedKk = {};
+for (const key of kkKeys) {
+  const ngr = config.acts.find((x) => x.key === key).ngr;
+  try {
+    const act = await fetchAct(ngr, "kaz");
+    if (act?.html) parsedKk[key] = { arts: splitArticlesKk(htmlToLinesKk(act.html)), revision: act.revision, url: `${BASE}/kaz/docs/${ngr}` };
+    else problems.push(`${key}: на adilet нет казахского текста акта ${ngr}`);
+  } catch (e) {
+    problems.push(`${key} (${ngr}, каз.): adilet не ответил — ${e.message.slice(0, 160)}`);
+  }
+}
+for (const n of Object.values(NORMS)) {
+  const q = TEXT_KK[n.id]?.[1];
+  if (!q || !articleNo(n.article)) continue;
+  const key = actKeyOf(n);
+  const p = parsedKk[key];
+  const prev = base?.normsKk?.[n.id];
+  if (!p) { if (prev) cur.normsKk[n.id] = prev; continue; }
+  const no = cur.norms[n.id]?.article || articleNo(n.article); // если русская норма переехала, казахская — туда же
+  const art = p.arts[no];
+  const lines = art?.lines || [];
+  const h = hash(lines.join("\n"));
+  cur.normsKk[n.id] = { act: key, article: no, hash: h, lines };
+  if (art && quoteFound(q, lines.join("\n"))) {
+    if (prev && prev.hash !== h) touchedKk.push({ id: n.id, key, no, url: p.url, prev: prev.lines, lines });
+    continue;
+  }
+  const marked = markKkQuote(n.id);
+  if (!marked && prev && prev.hash === h) continue; // уже ждёт юриста, текст с тех пор не менялся
+  fixesKk.push({ id: n.id, key, no, url: p.url, revision: p.revision, quote: q, prev: prev?.lines, lines, gone: !art });
+}
 await closeBrowser();
 
 // Где ещё упоминаются изменённые статьи: гайды и каталог (там правит юрист).
@@ -157,8 +197,8 @@ function mentions(key, no) {
   return hits;
 }
 
-const changed = bootstrap || revisions.length || fixes.length || editorial.length || touched.length || mrpNotes.length || lost.length;
-const nextBase = { checkedAt: today, acts: { ...(base?.acts || {}), ...cur.acts }, norms: { ...(base?.norms || {}), ...cur.norms } };
+const changed = bootstrap || revisions.length || fixes.length || editorial.length || touched.length || fixesKk.length || touchedKk.length || mrpNotes.length || lost.length;
+const nextBase = { checkedAt: today, acts: { ...(base?.acts || {}), ...cur.acts }, norms: { ...(base?.norms || {}), ...cur.norms }, normsKk: { ...(base?.normsKk || {}), ...cur.normsKk } };
 if (changed) writeJson(P("watcher/baseline.json"), nextBase);
 
 // ---------- отчёт (описание pull request) ----------
@@ -193,7 +233,7 @@ if (fixes.length) {
     const m = mentions(f.key, f.no);
     if (m.length) md.push(`- Ещё упоминается (правит юрист): ${m.join(", ")}`);
     if (f.changes?.length) md.push(`- Что поменялось по словам: ${f.changes.join("; ").slice(0, 600)}`);
-    if (f.kind === "quote") md.push("", "Цитата было / стало:", block(["- " + f.oldQuote, "+ " + f.quote]), "Казахский перевод цитаты (src/core/kk/norms.ts) робот не трогал: в казахском документе у неё и так стоит «тексеру».");
+    if (f.kind === "quote") md.push("", "Цитата было / стало:", block(["- " + f.oldQuote, "+ " + f.quote]), "Казахскую цитату (src/core/kk/norms.ts) робот сверяет отдельно, с казахским текстом на adilet: если разошлась и она, она ниже, в разделе про казахские цитаты.");
     if (f.prev && f.lines) md.push("", "<details><summary>Текст статьи: было / стало</summary>", "", block(diffLines(f.prev, f.lines)), "</details>");
     else if (f.lines?.length) md.push("", "<details><summary>Текст статьи сейчас</summary>", "", block(f.lines.map((l) => "  " + l)), "</details>");
     md.push("");
@@ -211,6 +251,22 @@ if (touched.length) {
     if (d.length) md.push(`Документы: ${d.join(", ")}`);
     md.push("", block(diffLines(t.prev, t.lines)), "");
   }
+}
+if (fixesKk.length) {
+  md.push("", "## Казахские цитаты разошлись с текстом на adilet (помечено «тексеру»)", "", "Цитату робот не переписывал: возьмите нужный фрагмент казахского текста статьи по ссылке и замените её в src/core/kk/norms.ts дословно.", "");
+  for (const f of fixesKk) {
+    md.push(`### ${f.id}: ${cite(f.id)}`, "", `- ${f.gone ? `Статьи ${f.no} нет в казахском тексте редакции ${ruDate(f.revision)}` : `Цитаты нет в казахском тексте ст. ${f.no} (редакция ${ruDate(f.revision)})`}.`, `- Акт: [${actTitle(f.key)}, каз.](${f.url})`);
+    const d = docsOf(f.id);
+    if (d.length) md.push(`- Документы: ${d.join(", ")}`);
+    md.push("", "Цитата сейчас:", block(["  " + f.quote]));
+    if (f.prev && f.lines.length) md.push("", "<details><summary>Казахский текст статьи: было / стало</summary>", "", block(diffLines(f.prev, f.lines)), "</details>");
+    else if (f.lines.length) md.push("", "<details><summary>Казахский текст статьи сейчас</summary>", "", block(f.lines.map((l) => "  " + l)), "</details>");
+    md.push("");
+  }
+}
+if (touchedKk.length) {
+  md.push("", "## Казахский текст статей изменился, цитата на месте", "");
+  for (const t of touchedKk) md.push(`### ${t.id}: ${cite(t.id)}`, "", block(diffLines(t.prev, t.lines)), "");
 }
 if (mrpNotes.length) md.push("", "## МРП", "", ...mrpNotes.map((x) => `- ${x}`));
 if (problems.length) md.push("", "## Что робот не смог проверить", "", ...problems.map((x) => `- ${x}`));
