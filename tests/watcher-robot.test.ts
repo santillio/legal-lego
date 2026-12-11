@@ -24,3 +24,42 @@ describe("Adilet Watcher: правка по сути или редакционн
     expect(t).toBe("Обязательство прекращается зачетом встречного требования, срок которого наступил.");
   });
 });
+
+// @ts-expect-error — модуль робота на чистом JS
+import { cyr, quoteFound, splitArticlesKk, htmlToLinesKk } from "../scripts/adilet-watcher/lib.mjs";
+import fs from "node:fs";
+import { NORMS, type Norm } from "../src/core/norms";
+import { TEXT_KK, QUOTE_KK_ADILET } from "../src/core/kk/norms";
+
+describe("Adilet Watcher: казахский текст", () => {
+  it("латинские двойники в казахских словах → кириллица, латиница вне слов не трогается", () => {
+    expect(cyr("Қоғам акционерi: бap iс-әрекет; LLP «Internet»")).toBe("Қоғам акционері: бар іс-әрекет; LLP «Internet»");
+  });
+  it("статьи казахского текста: «N-бап», без «Ескерту», пометок о будущей редакции и заголовков глав", () => {
+    const html = "<p>12-бап. Атауы</p><p>1. Мәтін;</p><p>Ескерту. 12-бапқа өзгеріс енгізілді</p><p>3) тармақшаға өзгеріс енгізу көзделген – ҚР 12.06.2026 № 311-VIII</p><p>3) мәтін.</p><p>2-тарау. ТАРАУ</p><p>Тарау мәтіні</p><p>12-1-бап. Келесі</p><p>Мәтін</p>";
+    const a = splitArticlesKk(htmlToLinesKk(html));
+    expect(a["12"].lines).toEqual(["1. Мәтін;", "3) мәтін."]);
+    expect(a["12-1"].lines).toEqual(["Мәтін"]);
+  });
+});
+
+describe("Казахские цитаты — официальный текст adilet", () => {
+  const base = JSON.parse(fs.readFileSync("watcher/baseline.json", "utf8"));
+  const withKk = (Object.values(NORMS) as Norm[]).filter((n) => n.article && TEXT_KK[n.id]?.[1]);
+  it("каждая казахская цитата дословно стоит в казахском тексте статьи на adilet (память робота)", () => {
+    expect(withKk.length).toBeGreaterThan(100);
+    for (const n of withKk) {
+      const kk = base.normsKk?.[n.id];
+      expect(kk, n.id).toBeTruthy();
+      expect(quoteFound(TEXT_KK[n.id]![1], kk.lines.join("\n")), n.id).toBe(true);
+      expect(QUOTE_KK_ADILET[n.id], n.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+  });
+  it("в казахских цитатах нет латинских букв внутри слов и прямых кавычек", () => {
+    for (const n of withKk) {
+      const q = TEXT_KK[n.id]![1]!;
+      expect(cyr(q), n.id).toBe(q);
+      expect(q, n.id).not.toMatch(/"/);
+    }
+  });
+});

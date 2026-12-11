@@ -257,7 +257,7 @@ export function Builder({ templateId, onCheck }: { templateId: string; onCheck?:
               </div>
             );
           })}
-          {unverified > 0 && <p className="muted small">{ui("Нормы с пометкой «проверить» не сверены с официальным текстом (в казахском документе — цитаты в переводе). Юрист сверяет их с adilet.zan.kz до отправки документа.")}</p>}
+          {unverified > 0 && <p className="muted small">{ui("Нормы с пометкой «проверить» не сверены с официальным текстом. Юрист сверяет их с adilet.zan.kz до отправки документа.")}</p>}
           {docLang === "kk" && <p className="muted small">{ui("Казахский текст документа переведён автоматически: перед отправкой его вычитывает юрист, владеющий казахским языком.")}</p>}
           {(hasFlags(full)) && (
             <label className="chk small">

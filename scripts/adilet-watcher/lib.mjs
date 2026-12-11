@@ -129,11 +129,43 @@ export function splitArticles(lines) {
   return arts;
 }
 
+/**
+ * Казахский текст акта → абзацы: как htmlToLines, плюс без казахских сносок («Ескерту.»), примечаний ИЗПИ
+ * и пометок о будущих редакциях («… тармақшаға өзгеріс енгізу көзделген – …»): это не текст нормы.
+ */
+export function htmlToLinesKk(html) {
+  return htmlToLines(html).filter((l) => !/^Ескерту[.\s:]/.test(l) && !(l.length < 300 && /ескертпесі\s*[!.]/i.test(l)) && !KK_FUTURE.test(l));
+}
+const KK_FUTURE = /(өзгеріс енгізу|өзгерістер енгізу|жаңа редакцияда|толықтыру енгізу|толықтырулар енгізу|алып тастау|алып тасталуы)\s+көзделген/;
+
+/** Казахские абзацы → статьи: «458-бап. Жеткізу шарты» → { "458": { title, lines } }. */
+export function splitArticlesKk(lines) {
+  const arts = {};
+  let cur = null;
+  for (const l of lines) {
+    const m = /^(\d+(?:-\d+)*)-бап\s*\.?\s*(.*)$/.exec(l);
+    if (m) {
+      cur = arts[m[1]] ? null : (arts[m[1]] = { no: m[1], title: m[2].trim(), lines: [] });
+      continue;
+    }
+    if (/^\d+(-\d+)?-(тарау|параграф|бөлім|БӨЛІМ)/.test(l) || /^(ЕРЕКШЕ|ЖАЛПЫ) БӨЛІК/.test(l)) { cur = null; continue; }
+    if (cur) cur.lines.push(l);
+  }
+  return arts;
+}
+
 export const articleNo = (article) => (/ст\.\s*(\d+(?:-\d+)*)/.exec(article || "") || [])[1] || null;
+
+const LAT = { a: "а", e: "е", o: "о", p: "р", c: "с", x: "х", y: "у", i: "і", A: "А", E: "Е", O: "О", P: "Р", C: "С", X: "Х", I: "І", H: "Н", K: "К", M: "М", T: "Т", B: "В" };
+/**
+ * Латинские буквы-двойники внутри кириллических слов → кириллица. В казахских текстах adilet вместо «і»
+ * часто стоит латинская «i» (и изредка «a», «p»): слово то же, но поиск и проверка орфографии его не видят.
+ */
+export const cyr = (s) => String(s).replace(/[aeopcxyiAEOPCXIHKMTB]+(?=[а-яёәғқңөұүһіА-ЯЁӘҒҚҢӨҰҮҺІ])|(?<=[а-яёәғқңөұүһіА-ЯЁӘҒҚҢӨҰҮҺІ][aeopcxyiAEOPCXIHKMTB-]*)[aeopcxyiAEOPCXIHKMTB]/g, (m) => [...m].map((c) => LAT[c] || c).join(""));
 
 /** Нормализация для сравнения: кавычки, тире, ё, пробелы, регистр. */
 export function norm(s) {
-  return String(s)
+  return cyr(String(s))
     .replace(/[ \s]+/g, " ")
     .replace(/[«»“”„"']/g, '"')
     .replace(/[–—−]/g, "-")

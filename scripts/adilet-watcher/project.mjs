@@ -14,15 +14,15 @@ export const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: 
 export async function loadProject() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "watcher-"));
   const entry = path.join(tmp, "entry.ts");
-  fs.writeFileSync(entry, `export { NORMS } from ${JSON.stringify(P("src/core/norms"))};\nexport { SPECS } from ${JSON.stringify(P("src/core/specs"))};\n`);
+  fs.writeFileSync(entry, `export { NORMS } from ${JSON.stringify(P("src/core/norms"))};\nexport { SPECS } from ${JSON.stringify(P("src/core/specs"))};\nexport { TEXT_KK } from ${JSON.stringify(P("src/core/kk/norms"))};\n`);
   const out = path.join(tmp, "bundle.cjs");
   await build({ entryPoints: [entry], bundle: true, platform: "node", format: "cjs", outfile: out, logLevel: "warning" });
-  const { NORMS, SPECS } = createRequire(import.meta.url)(out);
+  const { NORMS, SPECS, TEXT_KK } = createRequire(import.meta.url)(out);
   const registry = readJson(P("src/core/registry.json"), { docs: [] });
   const titles = Object.fromEntries(registry.docs.map((d) => [d.id, d.title]));
   const docsByNorm = {};
   for (const s of SPECS) for (const id of s.basis || []) (docsByNorm[id] ??= new Set()).add(s.doc);
-  return { NORMS, SPECS, titles, docsByNorm: Object.fromEntries(Object.entries(docsByNorm).map(([k, v]) => [k, [...v].sort()])) };
+  return { NORMS, SPECS, TEXT_KK, titles, docsByNorm: Object.fromEntries(Object.entries(docsByNorm).map(([k, v]) => [k, [...v].sort()])) };
 }
 
 const NORMS_TS = () => P("src/core/norms.ts");
@@ -61,6 +61,21 @@ export function editNorm(id, { quote, oldQuote, oldArticle, newArticle, reason, 
   if (was && !/[{,] was: "/.test(l)) l = l.replace("quoteChecked: false, ", () => `quoteChecked: false, was: ${JSON.stringify(was)}, `);
   lines[i] = l;
   fs.writeFileSync(file, lines.join("\n"));
+}
+
+/**
+ * Казахская цитата больше не стоит дословно в казахском тексте статьи: снимаем quoteCheckedKk,
+ * в казахском документе появляется «тексеру». Саму цитату робот не переписывает: казахский порядок слов
+ * не даёт подобрать замену так же надёжно, как русскую; новую цитату берёт юрист из текста на adilet.
+ */
+export function markKkQuote(id) {
+  const file = NORMS_TS();
+  const lines = fs.readFileSync(file, "utf8").split("\n");
+  const i = lines.findIndex((l) => l.startsWith(`  ${id}: `));
+  if (i < 0 || !lines[i].includes("quoteCheckedKk: true")) return false;
+  lines[i] = lines[i].replace(", { quoteCheckedKk: true })", ")").replace("{ quoteCheckedKk: true, ", "{ ").replace(", quoteCheckedKk: true", "").replace("quoteCheckedKk: true, ", "");
+  fs.writeFileSync(file, lines.join("\n"));
+  return true;
 }
 
 /** Пометка «проверить» для нормы без цитаты (акт утратил силу и т. п.): статус unverified. */
