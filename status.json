@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-11T16:00:25.311Z",
- "checkedAt": "2026-12-11",
+ "updatedAt": "2026-12-12T15:17:35.632Z",
+ "checkedAt": "2026-12-12",
  "acts": 63,
  "actsOk": 63,
  "quotes": 126,
@@ -9,6 +9,13 @@
  "problems": 0,
  "pr": "https://github.com/santillio/legal-lego/pull/33",
  "events": [
+  {
+   "date": "2026-12-12",
+   "ngr": "K1500000375",
+   "title": "Предпринимательский кодекс Республики Казахстан",
+   "rev": "2026-10-21",
+   "kind": "revision"
+  },
   {
    "date": "2026-12-11",
    "ngr": "K1500000375",

@@ -1,6 +1,54 @@
 {
  "items": [
   {
+   "id": "press:zakon:6541954",
+   "kind": "press",
+   "date": "2026-12-12",
+   "time": "15:58",
+   "src": "zakon",
+   "title": "Бой со шлагбаумом: оседлавший конструкцию мужчина выплатит штраф",
+   "url": "https://www.zakon.kz/proisshestviia/6541954-boy-so-shlagbaumom-osedlavshiy-konstruktsiyu-muzhchina-vyplatit-shtraf.html",
+   "docs": [
+    "complaints-03"
+   ],
+   "branches": [
+    "admin"
+   ]
+  },
+  {
+   "id": "press:zakon:6541880",
+   "kind": "press",
+   "date": "2026-12-12",
+   "time": "12:00",
+   "src": "zakon",
+   "title": "Увольнение за харрасмент станет возможным в Казахстане: в Трудовой кодекс предлагают поправки",
+   "url": "https://www.zakon.kz/pravo/6541880-uvolnenie-za-kharrasment-stanet-vozmozhnym-v-kazakhstane-v-trudovoy-kodeks-predlagayut-popravki.html",
+   "docs": [
+    "claims-17",
+    "corporate-07",
+    "civil-04",
+    "applications-12",
+    "corporate-08",
+    "notices-08",
+    "notices-09",
+    "applications-13"
+   ],
+   "branches": [
+    "labor"
+   ]
+  },
+  {
+   "id": "press:zakon:6541934",
+   "kind": "press",
+   "date": "2026-12-12",
+   "time": "09:35",
+   "src": "zakon",
+   "title": "Какие изменения в законодательстве произошли за рабочую неделю",
+   "url": "https://www.zakon.kz/pravo/6541934-kakie-izmeneniya-v-zakonodatelstve-proizoshli-za-rabochuyu-nedelyu.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "act:P2600001090",
    "kind": "act",
    "date": "2026-12-12",
@@ -1483,32 +1531,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-12T01:48:34.754Z",
+ "updatedAt": "2026-12-12T15:18:10.221Z",
  "sources": {
   "watcher": {
    "ok": true,
-   "count": 1,
-   "at": "2026-12-12T01:48:34.754Z"
+   "count": 2,
+   "at": "2026-12-12T15:18:10.221Z"
   },
   "adilet": {
    "ok": true,
    "count": 47,
-   "at": "2026-12-12T01:48:34.754Z"
+   "at": "2026-12-12T15:18:10.221Z"
   },
   "legalacts": {
    "ok": true,
    "count": 1,
-   "at": "2026-12-12T01:48:34.754Z"
+   "at": "2026-12-12T15:18:10.221Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-12T01:48:34.754Z"
+   "at": "2026-12-12T15:18:10.221Z"
   },
   "zakon": {
    "ok": true,
    "count": 3,
-   "at": "2026-12-12T01:48:34.754Z"
+   "at": "2026-12-12T15:18:10.221Z"
   }
  }
 }
