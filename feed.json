@@ -1,6 +1,185 @@
 {
  "items": [
   {
+   "id": "press:zakon:6542126",
+   "kind": "press",
+   "date": "2026-12-14",
+   "time": "19:04",
+   "src": "zakon",
+   "title": "Пьяный пенсионер без прав сел за руль в Актюбинской области",
+   "url": "https://www.zakon.kz/proisshestviia/6542126-pyanyy-pensioner-bez-prav-sel-za-rul-v-aktyubinskoy-oblasti.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542107",
+   "kind": "press",
+   "date": "2026-12-14",
+   "time": "16:17",
+   "src": "zakon",
+   "title": "Утвержден Комплексный план мер по развитию народной цифровой экономики",
+   "url": "https://www.zakon.kz/pravo/6542107-utverzhden-kompleksnyy-plan-mer-po-razvitiyu-narodnoy-tsifrovoy-ekonomiki.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542098",
+   "kind": "press",
+   "date": "2026-12-14",
+   "time": "15:28",
+   "src": "zakon",
+   "title": "В Астане изымут земельные участки для строительства школы",
+   "url": "https://www.zakon.kz/pravo/6542098-v-astane-izymut-zemelnye-uchastki-dlya-stroitelstva-shkoly.html",
+   "docs": [
+    "applications-06"
+   ],
+   "branches": [
+    "realty"
+   ]
+  },
+  {
+   "id": "press:zakon:6542095",
+   "kind": "press",
+   "date": "2026-12-14",
+   "time": "15:22",
+   "src": "zakon",
+   "title": "Как будут прогнозировать потребность Казахстана в иностранных работниках",
+   "url": "https://www.zakon.kz/pravo/6542095-kak-budut-prognozirovat-potrebnost-kazakhstana-v-inostrannykh-rabotnikakh.html",
+   "docs": [
+    "claims-17",
+    "corporate-07",
+    "civil-04",
+    "applications-12",
+    "corporate-08",
+    "notices-08",
+    "notices-09",
+    "applications-13"
+   ],
+   "branches": [
+    "labor"
+   ]
+  },
+  {
+   "id": "press:zakon:6542094",
+   "kind": "press",
+   "date": "2026-12-14",
+   "time": "14:55",
+   "src": "zakon",
+   "title": "Почти на 30 миллионов теңге оштрафовали кафе и рестораны Алматы",
+   "url": "https://www.zakon.kz/obshestvo/6542094-pochti-na-30-millionov-tege-oshtrafovali-kafe-i-restorany-almaty.html",
+   "docs": [
+    "complaints-03"
+   ],
+   "branches": [
+    "admin"
+   ]
+  },
+  {
+   "id": "press:zakon:6542090",
+   "kind": "press",
+   "date": "2026-12-14",
+   "time": "14:15",
+   "src": "zakon",
+   "title": "Наземное обслуживание в аэропортах: внесены изменения в правила",
+   "url": "https://www.zakon.kz/pravo/6542090-nazemnoe-obsluzhivanie-v-aeroportakh-vneseny-izmeneniya-v-pravila.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542079",
+   "kind": "press",
+   "date": "2026-12-14",
+   "time": "12:12",
+   "src": "zakon",
+   "title": "Предоставление жилищных выплат военнослужащим: норму закона рассмотрели в Конституционном суде",
+   "url": "https://www.zakon.kz/pravo/6542079-predostavlenie-zhilishchnykh-vyplat-voennosluzhashchim-normu-zakona-rassmotreli-v-konstitutsionnom-sude.html",
+   "docs": [
+    "applications-05",
+    "contracts-02",
+    "contracts-07"
+   ],
+   "branches": [
+    "realty"
+   ]
+  },
+  {
+   "id": "press:zakon:6542075",
+   "kind": "press",
+   "date": "2026-12-14",
+   "time": "11:42",
+   "src": "zakon",
+   "title": "Электромопеды не будут освобождать от обязательного техосмотра в Казахстане",
+   "url": "https://www.zakon.kz/obshestvo/6542075-elektromopedy-ne-budut-osvobozhdat-ot-obyazatelnogo-tekhosmotra-v-kazakhstane.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542074",
+   "kind": "press",
+   "date": "2026-12-14",
+   "time": "11:39",
+   "src": "zakon",
+   "title": "Новые данные по платежным транзакциям будут представлять банки и почта в Нацбанк",
+   "url": "https://www.zakon.kz/pravo/6542074-novye-dannye-po-platezhnym-tranzaktsiyam-budut-predstavlyat-banki-i-pochta-v-natsbank.html",
+   "docs": [
+    "claims-09",
+    "complaints-10",
+    "claims-10"
+   ],
+   "branches": [
+    "finance"
+   ]
+  },
+  {
+   "id": "press:zakon:6542065",
+   "kind": "press",
+   "date": "2026-12-14",
+   "time": "10:39",
+   "src": "zakon",
+   "title": "Получение социальных выплат: утверждены правила согласия на сбор персональных данных",
+   "url": "https://www.zakon.kz/pravo/6542065-poluchenie-sotsialnykh-vyplat-utverzhdeny-pravila-soglasiya-na-sbor-personalnykh-dannykh.html",
+   "docs": [
+    "requests-04",
+    "complaints-11"
+   ],
+   "branches": [
+    "data"
+   ]
+  },
+  {
+   "id": "press:zakon:6542061",
+   "kind": "press",
+   "date": "2026-12-14",
+   "time": "10:18",
+   "src": "zakon",
+   "title": "Казахстанцы могут переводить друг другу до 2 миллионов теңге",
+   "url": "https://www.zakon.kz/pravo/6542061-kazakhstantsy-mogut-perevodit-drug-drugu-do-2-millionov-tege.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542062",
+   "kind": "press",
+   "date": "2026-12-14",
+   "time": "10:04",
+   "src": "zakon",
+   "title": "Бюджетникам города Алатау продлят сельские доплаты еще на два года",
+   "url": "https://www.zakon.kz/pravo/6542062-byudzhetnikam-goroda-alatau-prodlyat-selskie-doplaty-eshche-na-dva-goda.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542059",
+   "kind": "press",
+   "date": "2026-12-14",
+   "time": "09:36",
+   "src": "zakon",
+   "title": "Обновлены требования в сферах цифровизации и обеспечения кибербезопасности в госорганах",
+   "url": "https://www.zakon.kz/pravo/6542059-obnovleny-trebovaniya-v-sferakh-tsifrovizatsii-i-obespecheniya-kiberbezopasnosti-v-gosorganakh.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "press:zakon:6542034",
    "kind": "press",
    "date": "2026-12-13",
@@ -1542,32 +1721,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-14T03:57:01.899Z",
+ "updatedAt": "2026-12-14T15:05:06.559Z",
  "sources": {
   "watcher": {
    "ok": true,
-   "count": 3,
-   "at": "2026-12-14T03:57:01.899Z"
+   "count": 4,
+   "at": "2026-12-14T15:05:06.559Z"
   },
   "adilet": {
    "ok": true,
    "count": 47,
-   "at": "2026-12-14T03:57:01.899Z"
+   "at": "2026-12-14T15:05:06.559Z"
   },
   "legalacts": {
    "ok": true,
    "count": 1,
-   "at": "2026-12-14T03:57:01.899Z"
+   "at": "2026-12-14T15:05:06.559Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-14T03:57:01.899Z"
+   "at": "2026-12-14T15:05:06.559Z"
   },
   "zakon": {
    "ok": true,
-   "count": 1,
-   "at": "2026-12-14T03:57:01.899Z"
+   "count": 14,
+   "at": "2026-12-14T15:05:06.559Z"
   }
  }
 }
