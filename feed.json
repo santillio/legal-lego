@@ -1,6 +1,17 @@
 {
  "items": [
   {
+   "id": "press:zakon:6542034",
+   "kind": "press",
+   "date": "2026-12-13",
+   "time": "23:00",
+   "src": "zakon",
+   "title": "В Казахстане планируют наладить производство медицинского оборудования",
+   "url": "https://www.zakon.kz/politika/6542034-v-kazakhstane-planiruyut-naladit-proizvodstvo-meditsinskogo-oborudovaniya.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "press:zakon:6541954",
    "kind": "press",
    "date": "2026-12-12",
@@ -1531,32 +1542,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-13T14:03:47.773Z",
+ "updatedAt": "2026-12-14T03:57:01.899Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 3,
-   "at": "2026-12-13T14:03:47.773Z"
+   "at": "2026-12-14T03:57:01.899Z"
   },
   "adilet": {
    "ok": true,
    "count": 47,
-   "at": "2026-12-13T14:03:47.773Z"
+   "at": "2026-12-14T03:57:01.899Z"
   },
   "legalacts": {
    "ok": true,
    "count": 1,
-   "at": "2026-12-13T14:03:47.773Z"
+   "at": "2026-12-14T03:57:01.899Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-13T14:03:47.773Z"
+   "at": "2026-12-14T03:57:01.899Z"
   },
   "zakon": {
    "ok": true,
-   "count": 3,
-   "at": "2026-12-13T14:03:47.773Z"
+   "count": 1,
+   "at": "2026-12-14T03:57:01.899Z"
   }
  }
 }
