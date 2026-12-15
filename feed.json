@@ -1,6 +1,166 @@
 {
  "items": [
   {
+   "id": "bill:2026-11-30:О ратификации Конвенции об учреждении Международной организа:Подписано Президентом",
+   "kind": "bill",
+   "date": "2026-12-16",
+   "src": "quryltai",
+   "title": "О ратификации Конвенции об учреждении Международной организации по медиации",
+   "titleKk": "Медиация жөніндегі халықаралық ұйым құру туралы конвенцияны ратификациялау туралы",
+   "status": "Подписано Президентом",
+   "statusKk": "Президент қол қойды",
+   "url": "https://quryltai.kz/ru/all-bill",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542267",
+   "kind": "press",
+   "date": "2026-12-15",
+   "time": "20:48",
+   "src": "zakon",
+   "title": "Новые лекарства и центры диагностики: как в Казахстане изменят лечение болезней сердца",
+   "url": "https://www.zakon.kz/obshestvo/6542267-novye-lekarstva-i-tsentry-diagnostiki-kak-v-kazakhstane-izmenyat-lechenie-bolezney-serdtsa.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542237",
+   "kind": "press",
+   "date": "2026-12-15",
+   "time": "15:26",
+   "src": "zakon",
+   "title": "В Казахстане планируют изменить правила экспортно-импортного валютного контроля",
+   "url": "https://www.zakon.kz/pravo/6542237-v-kazakhstane-planiruyut-izmenit-pravila-eksportnoimportnogo-valyutnogo-kontrolya.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542233",
+   "kind": "press",
+   "date": "2026-12-15",
+   "time": "14:47",
+   "src": "zakon",
+   "title": "Обновлены правила страхования профессиональной ответственности медработников",
+   "url": "https://www.zakon.kz/pravo/6542233-obnovleny-pravila-strakhovaniya-professionalnoy-otvetstvennosti-medrabotnikov.html",
+   "docs": [
+    "claims-17",
+    "corporate-07",
+    "civil-04",
+    "applications-12",
+    "corporate-08",
+    "notices-08",
+    "notices-09",
+    "applications-13",
+    "claims-11"
+   ],
+   "branches": [
+    "labor",
+    "finance"
+   ]
+  },
+  {
+   "id": "press:zakon:6542223",
+   "kind": "press",
+   "date": "2026-12-15",
+   "time": "13:47",
+   "src": "zakon",
+   "title": "В Казахстане могут ужесточить правила предоставления субсидий фермерам",
+   "url": "https://www.zakon.kz/obshestvo/6542223-v-kazakhstane-mogut-uzhestochit-pravila-predostavleniya-subsidiy-fermeram.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542221",
+   "kind": "press",
+   "date": "2026-12-15",
+   "time": "13:26",
+   "src": "zakon",
+   "title": "Трем организациям запретили выдавать микрокредиты в Казахстане: что это значит для заемщиков",
+   "url": "https://www.zakon.kz/obshestvo/6542221-trem-organizatsiyam-zapretili-vydavat-mikrokredity-v-kazakhstane-chto-eto-znachit-dlya-zaemshchikov.html",
+   "docs": [
+    "contracts-08",
+    "claims-06",
+    "claims-09"
+   ],
+   "branches": [
+    "finance"
+   ]
+  },
+  {
+   "id": "press:zakon:6542208",
+   "kind": "press",
+   "date": "2026-12-15",
+   "time": "12:13",
+   "src": "zakon",
+   "title": "В Казахстане изменят подход к оснащению строящихся медицинских объектов",
+   "url": "https://www.zakon.kz/pravo/6542208-v-kazakhstane-izmenyat-podkhod-k-osnashcheniyu-stroyashchikhsya-meditsinskikh-obektov.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542197",
+   "kind": "press",
+   "date": "2026-12-15",
+   "time": "11:37",
+   "src": "zakon",
+   "title": "Продление сроков службы подвижного состава: внесены изменения",
+   "url": "https://www.zakon.kz/pravo/6542197-prodlenie-srokov-sluzhby-podvizhnogo-sostava-vneseny-izmeneniya.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542190",
+   "kind": "press",
+   "date": "2026-12-15",
+   "time": "10:48",
+   "src": "zakon",
+   "title": "Школьников второй смены отправили на \"дистанционку\" в Астане",
+   "url": "https://www.zakon.kz/obshestvo/6542190-shkolnikov-vtoroy-smeny-otpravili-na-distantsionku-v-astane.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542188",
+   "kind": "press",
+   "date": "2026-12-15",
+   "time": "10:40",
+   "src": "zakon",
+   "title": "Утверждены требования к участникам наукограда",
+   "url": "https://www.zakon.kz/pravo/6542188-utverzhdeny-trebovaniya-k-uchastnikam-naukograda.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542186",
+   "kind": "press",
+   "date": "2026-12-15",
+   "time": "10:19",
+   "src": "zakon",
+   "title": "Платный участок дороги Шу – Бурылбайтал стал длиннее",
+   "url": "https://www.zakon.kz/pravo/6542186-platnyy-uchastok-dorogi-shu--burylbaytal-stal-dlinnee.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542182",
+   "kind": "press",
+   "date": "2026-12-15",
+   "time": "09:40",
+   "src": "zakon",
+   "title": "Госуслуги в области масс-медиа: что изменилось",
+   "url": "https://www.zakon.kz/pravo/6542182-gosuslugi-v-oblasti-massmedia-chto-izmenilos.html",
+   "docs": [
+    "applications-01",
+    "applications-16",
+    "complaints-01",
+    "complaints-06"
+   ],
+   "branches": [
+    "admin"
+   ]
+  },
+  {
    "id": "act:V2600040572",
    "kind": "act",
    "date": "2026-12-15",
@@ -71,6 +231,33 @@
    "type": "Акт Министерства или ведомства",
    "adopted": "2026-12-09",
    "url": "https://adilet.zan.kz/rus/docs/V2600040593",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "bill:2026-12-15:О ратификации Договора об электронной передаче запросов о ме",
+   "kind": "bill",
+   "date": "2026-12-15",
+   "src": "quryltai",
+   "title": "О ратификации Договора об электронной передаче запросов о международном правовом сотрудничестве между центральными органами",
+   "titleKk": "Орталық органдар арасындағы халықаралық құқықтық ынтымақтастық туралы сұрау салуларды электрондық беру туралы шартты ратификациялау туралы",
+   "status": "На рассмотрении",
+   "statusKk": "Құрылтайдың қарауында",
+   "url": "https://quryltai.kz/ru/all-bill/86",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "draft:15964729",
+   "kind": "draft",
+   "date": "2026-12-15",
+   "src": "legalacts",
+   "titleKk": "Қазақстан Республикасы Қаржы министрінің міндетін атқарушының 2025 жылғы 31 қазандағы № 661 «Электрондық шот-фактуралар цифрлық жүйесінің «Виртуалдық қойма» модулі арқылы тауарларға ілеспе жүкқұжаттарды ресімдеу жөніндегі міндет қолданылатын, сондай-ақ электрондық шот-фактуралар жазып берілетін тауарлар тізбесін бекіту туралы»",
+   "tlang": "kk",
+   "org": "ҚР Қаржы министрлігі",
+   "type": "Бұйрық",
+   "until": "2026-12-31",
+   "url": "https://legalacts.egov.kz/npa/view?id=15964729",
    "docs": [],
    "branches": []
   },
@@ -1821,32 +2008,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-14T21:31:41.940Z",
+ "updatedAt": "2026-12-15T19:47:09.309Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 4,
-   "at": "2026-12-14T21:31:41.940Z"
+   "at": "2026-12-15T19:47:09.309Z"
   },
   "adilet": {
    "ok": true,
    "count": 51,
-   "at": "2026-12-14T21:31:41.940Z"
+   "at": "2026-12-15T19:47:09.309Z"
   },
   "legalacts": {
-   "ok": false,
-   "error": "fetch failed",
-   "at": "2026-12-14T21:31:41.940Z"
+   "ok": true,
+   "count": 1,
+   "at": "2026-12-15T19:47:09.309Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-14T21:31:41.940Z"
+   "at": "2026-12-15T19:47:09.309Z"
   },
   "zakon": {
    "ok": true,
-   "count": 14,
-   "at": "2026-12-14T21:31:41.940Z"
+   "count": 11,
+   "at": "2026-12-15T19:47:09.309Z"
   }
  }
 }
