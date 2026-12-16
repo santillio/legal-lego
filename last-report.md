@@ -13,4 +13,4 @@
 ---
 Автотесты на этой правке: прошли.
 
-Запуск робота: https://github.com/santillio/legal-lego/actions/runs/49632726730
+Запуск робота: https://github.com/santillio/legal-lego/actions/runs/49791065513
