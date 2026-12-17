@@ -1,6 +1,153 @@
 {
  "items": [
   {
+   "id": "press:zakon:6542442",
+   "kind": "press",
+   "date": "2026-12-17",
+   "time": "18:44",
+   "src": "zakon",
+   "title": "Для устройства на работу будет нужна электронная цифровая подпись",
+   "url": "https://www.zakon.kz/pravo/6542442-dlya-ustroystva-na-rabotu-budet-nuzhna-elektronnaya-tsifrovaya-podpis.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542434",
+   "kind": "press",
+   "date": "2026-12-17",
+   "time": "16:48",
+   "src": "zakon",
+   "title": "В Минэнерго планируют нарастить мощности по переработке нефти до 40 млн тонн к 2040 году",
+   "url": "https://www.zakon.kz/ekonomika-biznes/6542434-v-minenergo-planiruyut-narastit-moshchnosti-po-pererabotke-nefti-do-40-mln-tonn-k-2040-godu.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542431",
+   "kind": "press",
+   "date": "2026-12-17",
+   "time": "16:36",
+   "src": "zakon",
+   "title": "Травмы на рабочем месте: для застройщиков предлагают ввести новые обязательства",
+   "url": "https://www.zakon.kz/ekonomika-biznes/6542431-travmy-na-rabochem-meste-dlya-zastroyshchikov-predlagayut-vvesti-novye-obyazatelstva.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542430",
+   "kind": "press",
+   "date": "2026-12-17",
+   "time": "16:21",
+   "src": "zakon",
+   "title": "Комплексный план по здоровому и безопасному питанию приняли в Казахстане",
+   "url": "https://www.zakon.kz/pravo/6542430-kompleksnyy-plan-po-zdorovomu-i-bezopasnomu-pitaniyu-prinyali-v-kazakhstane.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542425",
+   "kind": "press",
+   "date": "2026-12-17",
+   "time": "16:07",
+   "src": "zakon",
+   "title": "Определен управляющий Национальным центром управления отходами и системы торговли дериватами сайгака",
+   "url": "https://www.zakon.kz/pravo/6542425-opredelen-upravlyayushchiy-natsionalnym-tsentrom-upravleniya-otkhodami-i-sistemy-torgovli-derivatami-saygaka.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542412",
+   "kind": "press",
+   "date": "2026-12-17",
+   "time": "15:28",
+   "src": "zakon",
+   "title": "Налог в 40 раз выше – за что придется платить больше казахстанским фермерам",
+   "url": "https://www.zakon.kz/obshestvo/6542412-nalog-v-40-raz-vyshe--za-chto-pridetsya-platit-bolshe-kazakhstanskim-fermeram.html",
+   "docs": [
+    "complaints-02"
+   ],
+   "branches": [
+    "tax"
+   ]
+  },
+  {
+   "id": "press:zakon:6542409",
+   "kind": "press",
+   "date": "2026-12-17",
+   "time": "15:06",
+   "src": "zakon",
+   "title": "Государственные закупки: меняются требования к поставщикам и оценке заявок с 2027 года",
+   "url": "https://www.zakon.kz/pravo/6542409-gosudarstvennye-zakupki-menyayutsya-trebovaniya-k-postavshchikam-i-otsenke-zayavok-s-2027-goda.html",
+   "docs": [
+    "complaints-05"
+   ],
+   "branches": [
+    "procure"
+   ]
+  },
+  {
+   "id": "press:zakon:6542404",
+   "kind": "press",
+   "date": "2026-12-17",
+   "time": "14:29",
+   "src": "zakon",
+   "title": "Госуслуги в сфере религиозной деятельности: что изменилось",
+   "url": "https://www.zakon.kz/pravo/6542404-gosuslugi-v-sfere-religioznoy-deyatelnosti-chto-izmenilos.html",
+   "docs": [
+    "applications-01",
+    "applications-16",
+    "complaints-01",
+    "complaints-06"
+   ],
+   "branches": [
+    "admin"
+   ]
+  },
+  {
+   "id": "press:zakon:6542401",
+   "kind": "press",
+   "date": "2026-12-17",
+   "time": "14:12",
+   "src": "zakon",
+   "title": "Утверждены правила использования спутниковых сетей связи",
+   "url": "https://www.zakon.kz/pravo/6542401-utverzhdeny-pravila-ispolzovaniya-sputnikovykh-setey-svyazi.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542389",
+   "kind": "press",
+   "date": "2026-12-17",
+   "time": "12:32",
+   "src": "zakon",
+   "title": "Правительство уточнило компетенции Министерства нацэкономики",
+   "url": "https://www.zakon.kz/pravo/6542389-pravitelstvo-utochnilo-kompetentsii-ministerstva-natsekonomiki.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542385",
+   "kind": "press",
+   "date": "2026-12-17",
+   "time": "12:25",
+   "src": "zakon",
+   "title": "Вернуть ночной тариф на электроэнергию для казахстанских предприятий предлагает депутат",
+   "url": "https://www.zakon.kz/ekonomika-biznes/6542385-vernut-nochnoy-tarif-na-elektroenergiyu-dlya-kazakhstanskikh-predpriyatiy-predlagaet-deputat.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542383",
+   "kind": "press",
+   "date": "2026-12-17",
+   "time": "11:56",
+   "src": "zakon",
+   "title": "Работа с актами и поручениями президента РК: Токаев внес изменения",
+   "url": "https://www.zakon.kz/pravo/6542383-rabota-s-aktami-i-porucheniyami-prezidenta-rk-tokaev-vnes-izmeneniya.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "press:zakon:6542371",
    "kind": "press",
    "date": "2026-12-17",
@@ -2103,32 +2250,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-17T06:53:32.294Z",
+ "updatedAt": "2026-12-17T15:17:56.214Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 7,
-   "at": "2026-12-17T06:53:32.294Z"
+   "at": "2026-12-17T15:17:56.214Z"
   },
   "adilet": {
    "ok": true,
    "count": 54,
-   "at": "2026-12-17T06:53:32.294Z"
+   "at": "2026-12-17T15:17:56.214Z"
   },
   "legalacts": {
    "ok": false,
    "error": "fetch failed",
-   "at": "2026-12-17T06:53:32.294Z"
+   "at": "2026-12-17T15:17:56.214Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-17T06:53:32.294Z"
+   "at": "2026-12-17T15:17:56.214Z"
   },
   "zakon": {
    "ok": true,
-   "count": 4,
-   "at": "2026-12-17T06:53:32.294Z"
+   "count": 16,
+   "at": "2026-12-17T15:17:56.214Z"
   }
  }
 }
