@@ -1,6 +1,59 @@
 {
  "items": [
   {
+   "id": "press:zakon:6542371",
+   "kind": "press",
+   "date": "2026-12-17",
+   "time": "10:40",
+   "src": "zakon",
+   "title": "В Казахстане изменят правила изъятия и аренды сельхозземель",
+   "url": "https://www.zakon.kz/obshestvo/6542371-v-kazakhstane-izmenyat-pravila-izyatiya-i-arendy-selkhozzemel.html",
+   "docs": [
+    "contracts-06",
+    "claims-05",
+    "notices-07",
+    "contracts-07",
+    "applications-06"
+   ],
+   "branches": [
+    "realty",
+    "civil"
+   ]
+  },
+  {
+   "id": "press:zakon:6542363",
+   "kind": "press",
+   "date": "2026-12-17",
+   "time": "09:39",
+   "src": "zakon",
+   "title": "На товары с минимальным уровнем цен не нужно будет оформлять ЭСФ и СНТ",
+   "url": "https://www.zakon.kz/pravo/6542363-na-tovary-s-minimalnym-urovnem-tsen-ne-nuzhno-budet-oformlyat-esf-i-snt.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542362",
+   "kind": "press",
+   "date": "2026-12-17",
+   "time": "09:33",
+   "src": "zakon",
+   "title": "В Алматы разработали механизмы стабилизации цен на социально значимые продтовары",
+   "url": "https://www.zakon.kz/pravo/6542362-v-almaty-razrabotali-mekhanizmy-stabilizatsii-tsen-na-sotsialno-znachimye-prodtovary.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542353",
+   "kind": "press",
+   "date": "2026-12-17",
+   "time": "07:24",
+   "src": "zakon",
+   "title": "В Астане четырехлетняя девочка ушла из дома и отправилась в автобусное путешествие",
+   "url": "https://www.zakon.kz/obshestvo/6542353-v-astane-chetyrekhletnyaya-devochka-ushla-iz-doma-i-otpravilas-v-avtobusnoe-puteshestvie.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "act:V2600040590",
    "kind": "act",
    "date": "2026-12-16",
@@ -2050,32 +2103,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-16T21:20:22.433Z",
+ "updatedAt": "2026-12-17T06:25:18.256Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 6,
-   "at": "2026-12-16T21:20:22.433Z"
+   "at": "2026-12-17T06:25:18.256Z"
   },
   "adilet": {
    "ok": true,
    "count": 54,
-   "at": "2026-12-16T21:20:22.433Z"
+   "at": "2026-12-17T06:25:18.256Z"
   },
   "legalacts": {
    "ok": true,
    "count": 1,
-   "at": "2026-12-16T21:20:22.433Z"
+   "at": "2026-12-17T06:25:18.256Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-16T21:20:22.433Z"
+   "at": "2026-12-17T06:25:18.256Z"
   },
   "zakon": {
    "ok": true,
-   "count": 0,
-   "at": "2026-12-16T21:20:22.433Z"
+   "count": 4,
+   "at": "2026-12-17T06:25:18.256Z"
   }
  }
 }
