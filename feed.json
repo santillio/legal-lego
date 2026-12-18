@@ -1,6 +1,109 @@
 {
  "items": [
   {
+   "id": "press:zakon:6542556",
+   "kind": "press",
+   "date": "2026-12-18",
+   "time": "17:04",
+   "src": "zakon",
+   "title": "Какие изменения в законодательстве произошли за рабочую неделю",
+   "url": "https://www.zakon.kz/pravo/6542556-kakie-izmeneniya-v-zakonodatelstve-proizoshli-za-rabochuyu-nedelyu.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542545",
+   "kind": "press",
+   "date": "2026-12-18",
+   "time": "16:00",
+   "src": "zakon",
+   "title": "Отдельную форму уведомления о таможенной задолженности вводят для товаров электронной торговли",
+   "url": "https://www.zakon.kz/pravo/6542545-otdelnuyu-formu-uvedomleniya-o-tamozhennoy-zadolzhennosti-vvodyat-dlya-tovarov-elektronnoy-torgovli.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542538",
+   "kind": "press",
+   "date": "2026-12-18",
+   "time": "15:28",
+   "src": "zakon",
+   "title": "Университет в Восточно-Казахстанской области получил статус исследовательского",
+   "url": "https://www.zakon.kz/pravo/6542538-universitet-v-vostochnokazakhstanskoy-oblasti-poluchil-status-issledovatelskogo.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542529",
+   "kind": "press",
+   "date": "2026-12-18",
+   "time": "14:35",
+   "src": "zakon",
+   "title": "Какой багаж можно провозить бесплатно в городских и сельских автобусах",
+   "url": "https://www.zakon.kz/pravo/6542529-kakoy-bagazh-mozhno-provozit-besplatno-v-gorodskikh-i-selskikh-avtobusakh.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542528",
+   "kind": "press",
+   "date": "2026-12-18",
+   "time": "14:24",
+   "src": "zakon",
+   "title": "Срок представления отчетности и уплаты налогов истекает 21 декабря",
+   "url": "https://www.zakon.kz/finansy/6542528-srok-predstavleniya-otchetnosti-i-uplaty-nalogov-istekaet-21-dekabrya.html",
+   "docs": [
+    "complaints-02"
+   ],
+   "branches": [
+    "tax"
+   ]
+  },
+  {
+   "id": "press:zakon:6542501",
+   "kind": "press",
+   "date": "2026-12-18",
+   "time": "12:53",
+   "src": "zakon",
+   "title": "Более 8,5 млрд теңге направил Halyk на социальные проекты в 2026 году",
+   "url": "https://www.zakon.kz/ekonomika-biznes/6542501-bolee-85-mlrd-tege-napravil-halyk-na-sotsialnye-proekty-v-2026-godu.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542518",
+   "kind": "press",
+   "date": "2026-12-18",
+   "time": "12:42",
+   "src": "zakon",
+   "title": "Концепция развития высшего образования и науки в РК: внесены изменения",
+   "url": "https://www.zakon.kz/pravo/6542518-kontseptsiya-razvitiya-vysshego-obrazovaniya-i-nauki-v-rk-vneseny-izmeneniya.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542512",
+   "kind": "press",
+   "date": "2026-12-18",
+   "time": "12:13",
+   "src": "zakon",
+   "title": "Обновлены квалификационные требования к вузам",
+   "url": "https://www.zakon.kz/pravo/6542512-obnovleny-kvalifikatsionnye-trebovaniya-k-vuzam.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542505",
+   "kind": "press",
+   "date": "2026-12-18",
+   "time": "11:35",
+   "src": "zakon",
+   "title": "Новую модель оказания специальных социальных услуг внедрят в Казахстане",
+   "url": "https://www.zakon.kz/pravo/6542505-novuyu-model-okazaniya-spetsialnykh-sotsialnykh-uslug-vnedryat-v-kazakhstane.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "press:zakon:6542497",
    "kind": "press",
    "date": "2026-12-18",
@@ -133,6 +236,48 @@
    "branches": [
     "crim"
    ]
+  },
+  {
+   "id": "draft:15966282",
+   "kind": "draft",
+   "date": "2026-12-18",
+   "src": "legalacts",
+   "titleKk": "Қазақстан Республикасы Қаржы министрінің «Қазақстан Республикасы Қаржы министрінің 2020 жылғы 28 қыркүйектегі № 927 «Темекі өнімдерін сәйкестендіру құралдарымен таңбалау және қадағалау қағидаларын бекіту туралы» және 2025 жылғы 12 қарашадағы № 700 «Қазақстан Республикасы Қаржы министрінің 2020 жылғы 28 қыркүйектегі № 927 «Темекі өнімдерін сәйкестендіру құралдарымен таңбалау және қадағалау қағидаларын бекіту туралы» бұйрығына өзгерістер енгізу туралы» бұйрықтарына өзгерістер енгізу туралы» бұйрығының жобасы",
+   "tlang": "kk",
+   "org": "ҚР Қаржы министрлігі",
+   "type": "Бұйрық",
+   "until": "2027-01-06",
+   "url": "https://legalacts.egov.kz/npa/view?id=15966282",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "draft:15966912",
+   "kind": "draft",
+   "date": "2026-12-18",
+   "src": "legalacts",
+   "titleKk": "Қазақстан Республикасы Үкіметінің «Кеден одағының кеден заңнамасын бұзғаны үшін қылмыстық және әкімшілік жауаптылықтың ерекшеліктері туралы 2010 жылғы 5 шілдедегі шартқа өзгерістер енгізу туралы хаттаманы ратификациялау туралы» Қазақстан Республикасы Заңының жобасы туралы» қаулысының жобасы",
+   "tlang": "kk",
+   "org": "ҚР Қаржы министрлігі",
+   "type": "Қаулы",
+   "until": "2027-01-06",
+   "url": "https://legalacts.egov.kz/npa/view?id=15966912",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "draft:15966922",
+   "kind": "draft",
+   "date": "2026-12-18",
+   "src": "legalacts",
+   "titleKk": "«Қазақстан Республикасы Өнеркәсіп және құрылыс министрінің міндетін атқарушының 2024 жылғы 1 наурыздағы № 84 «Машина жасау салаларындағы кәсіптік стандарттарын бекіту туралы» бұйрығына толықтырулар енгізу туралы» Қазақстан Республикасы Өнеркәсіп және құрылыс министрінің бұйрық жобасы",
+   "tlang": "kk",
+   "org": "ҚР Өнеркәсіп және құрылыс министрлігі",
+   "type": "Бұйрық",
+   "until": "2027-01-06",
+   "url": "https://legalacts.egov.kz/npa/view?id=15966922",
+   "docs": [],
+   "branches": []
   },
   {
    "id": "press:zakon:6542442",
@@ -2423,32 +2568,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-18T06:04:58.485Z",
+ "updatedAt": "2026-12-18T15:14:46.813Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 8,
-   "at": "2026-12-18T06:04:58.485Z"
+   "at": "2026-12-18T15:14:46.813Z"
   },
   "adilet": {
    "ok": true,
    "count": 59,
-   "at": "2026-12-18T06:04:58.485Z"
+   "at": "2026-12-18T15:14:46.813Z"
   },
   "legalacts": {
    "ok": true,
-   "count": 2,
-   "at": "2026-12-18T06:04:58.485Z"
+   "count": 3,
+   "at": "2026-12-18T15:14:46.813Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-18T06:04:58.485Z"
+   "at": "2026-12-18T15:14:46.813Z"
   },
   "zakon": {
    "ok": true,
    "count": 13,
-   "at": "2026-12-18T06:04:58.485Z"
+   "at": "2026-12-18T15:14:46.813Z"
   }
  }
 }
