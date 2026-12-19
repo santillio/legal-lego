@@ -1,6 +1,23 @@
 {
  "items": [
   {
+   "id": "press:zakon:6542610",
+   "kind": "press",
+   "date": "2026-12-19",
+   "time": "10:48",
+   "src": "zakon",
+   "title": "Покупка или вырубка елки на Новый год может обернуться проблемами с законом: МВД заявило о 71 уголовном деле",
+   "url": "https://www.zakon.kz/obshestvo/6542610-pokupka-ili-vyrubka-elki-na-novyy-god-mozhet-obernutsya-problemami-s-zakonom-mvd-zayavilo-o-71-ugolovnom-dele.html",
+   "docs": [
+    "criminal-01",
+    "criminal-02",
+    "criminal-05"
+   ],
+   "branches": [
+    "crim"
+   ]
+  },
+  {
    "id": "press:zakon:6542599",
    "kind": "press",
    "date": "2026-12-19",
@@ -2688,32 +2705,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-19T05:54:04.481Z",
+ "updatedAt": "2026-12-19T14:29:12.677Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 9,
-   "at": "2026-12-19T05:54:04.481Z"
+   "at": "2026-12-19T14:29:12.677Z"
   },
   "adilet": {
    "ok": true,
    "count": 65,
-   "at": "2026-12-19T05:54:04.481Z"
+   "at": "2026-12-19T14:29:12.677Z"
   },
   "legalacts": {
    "ok": true,
    "count": 3,
-   "at": "2026-12-19T05:54:04.481Z"
+   "at": "2026-12-19T14:29:12.677Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-19T05:54:04.481Z"
+   "at": "2026-12-19T14:29:12.677Z"
   },
   "zakon": {
    "ok": true,
-   "count": 9,
-   "at": "2026-12-19T05:54:04.481Z"
+   "count": 4,
+   "at": "2026-12-19T14:29:12.677Z"
   }
  }
 }
