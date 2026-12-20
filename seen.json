@@ -690,8 +690,8 @@
   }
  },
  "lastIssue": "2026-12-14T15:04:45.420Z",
- "collectedAt": "2026-12-19T19:55:59.359Z",
- "misses": 1,
+ "collectedAt": "2026-12-20T05:30:27.658Z",
+ "misses": 0,
  "lastMiss": {
   "at": "2026-12-19T23:19:23.890Z",
   "error": "https://adilet.zan.kz/api/documents/latest-by-category?language=rus: fetch failed · UND_ERR_CONNECT_TIMEOUT · Connect Timeout Error (attempted address: adilet.zan.kz:443, timeout: 10000ms)"
