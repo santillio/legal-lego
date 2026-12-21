@@ -1,6 +1,43 @@
 {
  "items": [
   {
+   "id": "press:zakon:6542755",
+   "kind": "press",
+   "date": "2026-12-21",
+   "time": "10:55",
+   "src": "zakon",
+   "title": "На 20,1 млн теңге оштрафованы аптеки за неправильную маркировку лекарств",
+   "url": "https://www.zakon.kz/obshestvo/6542755-na-201-mln-tege-oshtrafovany-apteki-za-nepravilnuyu-markirovku-lekarstv.html",
+   "docs": [
+    "complaints-03"
+   ],
+   "branches": [
+    "admin"
+   ]
+  },
+  {
+   "id": "press:zakon:6542750",
+   "kind": "press",
+   "date": "2026-12-21",
+   "time": "10:22",
+   "src": "zakon",
+   "title": "Обновлены правила ведения реестра образовательных программ в области здравоохранения",
+   "url": "https://www.zakon.kz/pravo/6542750-obnovleny-pravila-vedeniya-reestra-obrazovatelnykh-programm-v-oblasti-zdravookhraneniya.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542738",
+   "kind": "press",
+   "date": "2026-12-21",
+   "time": "09:00",
+   "src": "zakon",
+   "title": "Казахстан продлил запрет на вывоз отдельных видов лесоматериалов",
+   "url": "https://www.zakon.kz/pravo/6542738-kazakhstan-prodlil-zapret-na-vyvoz-otdelnykh-vidov-lesomaterialov.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "press:zakon:6542610",
    "kind": "press",
    "date": "2026-12-19",
@@ -2705,32 +2742,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-20T23:47:07.787Z",
+ "updatedAt": "2026-12-21T06:06:02.133Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-20T23:47:07.787Z"
+   "at": "2026-12-21T06:06:02.133Z"
   },
   "adilet": {
    "ok": true,
    "count": 65,
-   "at": "2026-12-20T23:47:07.787Z"
+   "at": "2026-12-21T06:06:02.133Z"
   },
   "legalacts": {
-   "ok": true,
-   "count": 3,
-   "at": "2026-12-20T23:47:07.787Z"
+   "ok": false,
+   "error": "fetch failed",
+   "at": "2026-12-21T06:06:02.133Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-20T23:47:07.787Z"
+   "at": "2026-12-21T06:06:02.133Z"
   },
   "zakon": {
    "ok": true,
-   "count": 0,
-   "at": "2026-12-20T23:47:07.787Z"
+   "count": 3,
+   "at": "2026-12-21T06:06:02.133Z"
   }
  }
 }

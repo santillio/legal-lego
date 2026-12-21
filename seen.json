@@ -691,9 +691,9 @@
  },
  "lastIssue": "2026-12-14T15:04:45.420Z",
  "collectedAt": "2026-12-20T23:46:29.327Z",
- "misses": 0,
+ "misses": 1,
  "lastMiss": {
-  "at": "2026-12-19T23:19:23.890Z",
-  "error": "https://adilet.zan.kz/api/documents/latest-by-category?language=rus: fetch failed · UND_ERR_CONNECT_TIMEOUT · Connect Timeout Error (attempted address: adilet.zan.kz:443, timeout: 10000ms)"
+  "at": "2026-12-21T06:04:12.644Z",
+  "error": "https://adilet.zan.kz/api/documents/latest-by-category?language=rus: fetch failed · UNABLE_TO_VERIFY_LEAF_SIGNATURE · unable to verify the first certificate"
  }
 }
