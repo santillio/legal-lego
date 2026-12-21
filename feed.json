@@ -1,6 +1,109 @@
 {
  "items": [
   {
+   "id": "press:zakon:6542819",
+   "kind": "press",
+   "date": "2026-12-21",
+   "time": "17:50",
+   "src": "zakon",
+   "title": "Какие медицинские проекты планируют реализовать в Акмолинской области",
+   "url": "https://www.zakon.kz/obshestvo/6542819-kakie-meditsinskie-proekty-planiruyut-realizovat-v-akmolinskoy-oblasti.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542804",
+   "kind": "press",
+   "date": "2026-12-21",
+   "time": "16:29",
+   "src": "zakon",
+   "title": "Требования к перевозкам школьников ужесточат в Казахстане",
+   "url": "https://www.zakon.kz/obshestvo/6542804-trebovaniya-k-perevozkam-shkolnikov-uzhestochat-v-kazakhstane.html",
+   "docs": [
+    "claims-12"
+   ],
+   "branches": [
+    "transport"
+   ]
+  },
+  {
+   "id": "press:zakon:6542787",
+   "kind": "press",
+   "date": "2026-12-21",
+   "time": "14:48",
+   "src": "zakon",
+   "title": "Обновлены санэпидтребования к объектам здравоохранения",
+   "url": "https://www.zakon.kz/pravo/6542787-obnovleny-sanepidtrebovaniya-k-obektam-zdravookhraneniya.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542784",
+   "kind": "press",
+   "date": "2026-12-21",
+   "time": "14:26",
+   "src": "zakon",
+   "title": "Ссора двух продавцов закончилась убийством на Зеленом базаре в Алматы",
+   "url": "https://www.zakon.kz/proisshestviia/6542784-ssora-dvukh-prodavtsov-zakonchilas-ubiystvom-na-zelenom-bazare-v-almaty.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542781",
+   "kind": "press",
+   "date": "2026-12-21",
+   "time": "14:04",
+   "src": "zakon",
+   "title": "Требования по обустройству сервисных зон ожидания на границе РК: что изменилось",
+   "url": "https://www.zakon.kz/pravo/6542781-trebovaniya-po-obustroystvu-servisnykh-zon-ozhidaniya-na-granitse-rk-chto-izmenilos.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542774",
+   "kind": "press",
+   "date": "2026-12-21",
+   "time": "12:59",
+   "src": "zakon",
+   "title": "Перелом челюсти и год лишения свободы: чем закончилась ссора на дороге в Астане",
+   "url": "https://www.zakon.kz/proisshestviia/6542774-perelom-chelyusti-i-god-lisheniya-svobody-chem-zakonchilas-ssora-na-doroge-v-astane.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542773",
+   "kind": "press",
+   "date": "2026-12-21",
+   "time": "12:45",
+   "src": "zakon",
+   "title": "Более 250 квот на ЭКО выделили в Акмолинской области",
+   "url": "https://www.zakon.kz/obshestvo/6542773-bolee-250-kvot-na-eko-vydelili-v-akmolinskoy-oblasti.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542769",
+   "kind": "press",
+   "date": "2026-12-21",
+   "time": "12:33",
+   "src": "zakon",
+   "title": "В Казахстане посчитали все дороги и утвердили правила их классификации",
+   "url": "https://www.zakon.kz/pravo/6542769-v-kazakhstane-poschitali-vse-dorogi-i-utverdili-pravila-ikh-klassifikatsii.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542765",
+   "kind": "press",
+   "date": "2026-12-21",
+   "time": "11:45",
+   "src": "zakon",
+   "title": "Около 10 тысяч молодых казахстанцев планируют привлечь к \"Народной стройке\"",
+   "url": "https://www.zakon.kz/obshestvo/6542765-okolo-10-tysyach-molodykh-kazakhstantsev-planiruyut-privlech-k-narodnoy-stroyke.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "press:zakon:6542755",
    "kind": "press",
    "date": "2026-12-21",
@@ -34,6 +137,20 @@
    "src": "zakon",
    "title": "Казахстан продлил запрет на вывоз отдельных видов лесоматериалов",
    "url": "https://www.zakon.kz/pravo/6542738-kazakhstan-prodlil-zapret-na-vyvoz-otdelnykh-vidov-lesomaterialov.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "draft:15966908",
+   "kind": "draft",
+   "date": "2026-12-21",
+   "src": "legalacts",
+   "titleKk": "«Қазақстан Республикасының кейбір заңдарына су ресурстарын қорғау және ұтымды пайдалану мәселелері бойынша өзгерістер мен толықтырулар енгізу туралы» Қазақстан Республикасы Заңының жобасына реттеушілік саясаттың консультативтік құжаты",
+   "tlang": "kk",
+   "org": "ҚР Су ресурстары және ирригация министрлігі",
+   "type": "РСКҚ",
+   "until": "2027-01-15",
+   "url": "https://legalacts.egov.kz/npa/view?id=15966908",
    "docs": [],
    "branches": []
   },
@@ -2742,32 +2859,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-21T06:39:41.775Z",
+ "updatedAt": "2026-12-21T18:08:23.481Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 11,
-   "at": "2026-12-21T06:39:41.775Z"
+   "at": "2026-12-21T18:08:23.481Z"
   },
   "adilet": {
    "ok": true,
    "count": 65,
-   "at": "2026-12-21T06:39:41.775Z"
+   "at": "2026-12-21T18:08:23.481Z"
   },
   "legalacts": {
    "ok": true,
-   "count": 3,
-   "at": "2026-12-21T06:39:41.775Z"
+   "count": 4,
+   "at": "2026-12-21T18:08:23.481Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-21T06:39:41.775Z"
+   "at": "2026-12-21T18:08:23.481Z"
   },
   "zakon": {
    "ok": true,
-   "count": 3,
-   "at": "2026-12-21T06:39:41.775Z"
+   "count": 12,
+   "at": "2026-12-21T18:08:23.481Z"
   }
  }
 }
