@@ -1,6 +1,43 @@
 {
  "items": [
   {
+   "id": "press:zakon:6542984",
+   "kind": "press",
+   "date": "2026-12-22",
+   "time": "20:50",
+   "src": "zakon",
+   "title": "Новые правила торговли и тысячи перевозок: президент рассказал о переменах в ЕАЭС",
+   "url": "https://www.zakon.kz/politika/6542984-novye-pravila-torgovli-i-tysyachi-perevozok-prezident-rasskazal-o-peremenakh-v-eaes.html",
+   "docs": [
+    "claims-12"
+   ],
+   "branches": [
+    "transport"
+   ]
+  },
+  {
+   "id": "press:zakon:6542973",
+   "kind": "press",
+   "date": "2026-12-22",
+   "time": "19:26",
+   "src": "zakon",
+   "title": "Новогодние поездки в нацпарки: какие правила нужно соблюдать казахстанцам",
+   "url": "https://www.zakon.kz/obshestvo/6542973-novogodnie-poezdki-v-natsparki-kakie-pravila-nuzhno-soblyudat-kazakhstantsam.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542966",
+   "kind": "press",
+   "date": "2026-12-22",
+   "time": "18:37",
+   "src": "zakon",
+   "title": "Казахстанцы забили тревогу из-за \"запрета\" WhatsApp для учителей: министерство внесло ясность",
+   "url": "https://www.zakon.kz/obshestvo/6542966-kazakhstantsy-zabili-trevogu-izza-zapreta-whatsapp-dlya-uchiteley-ministerstvo-vneslo-yasnost.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "press:zakon:6542942",
    "kind": "press",
    "date": "2026-12-22",
@@ -3121,32 +3158,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-22T11:58:34.318Z",
+ "updatedAt": "2026-12-22T19:34:07.935Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-22T11:58:34.318Z"
+   "at": "2026-12-22T19:34:07.935Z"
   },
   "adilet": {
    "ok": true,
    "count": 70,
-   "at": "2026-12-22T11:58:34.318Z"
+   "at": "2026-12-22T19:34:07.935Z"
   },
   "legalacts": {
    "ok": true,
    "count": 6,
-   "at": "2026-12-22T11:58:34.318Z"
+   "at": "2026-12-22T19:34:07.935Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-22T11:58:34.318Z"
+   "at": "2026-12-22T19:34:07.935Z"
   },
   "zakon": {
    "ok": true,
-   "count": 11,
-   "at": "2026-12-22T11:58:34.318Z"
+   "count": 9,
+   "at": "2026-12-22T19:34:07.935Z"
   }
  }
 }
