@@ -1,6 +1,55 @@
 {
  "items": [
   {
+   "id": "press:zakon:6542942",
+   "kind": "press",
+   "date": "2026-12-22",
+   "time": "16:01",
+   "src": "zakon",
+   "title": "Зарубежные маркетплейсы хотят обязать работать по новым правилам в Казахстане",
+   "url": "https://www.zakon.kz/obshestvo/6542942-zarubezhnye-marketpleysy-khotyat-obyazat-rabotat-po-novym-pravilam-v-kazakhstane.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542933",
+   "kind": "press",
+   "date": "2026-12-22",
+   "time": "15:06",
+   "src": "zakon",
+   "title": "Учет иностранных периодических печатных изданий: внесены изменения",
+   "url": "https://www.zakon.kz/pravo/6542933-uchet-inostrannykh-periodicheskikh-pechatnykh-izdaniy-vneseny-izmeneniya.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542925",
+   "kind": "press",
+   "date": "2026-12-22",
+   "time": "14:18",
+   "src": "zakon",
+   "title": "Госконтроль и надзор за использованием атомной энергии: утверждены правила",
+   "url": "https://www.zakon.kz/pravo/6542925-goskontrol-i-nadzor-za-ispolzovaniem-atomnoy-energii-utverzhdeny-pravila.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6542907",
+   "kind": "press",
+   "date": "2026-12-22",
+   "time": "12:35",
+   "src": "zakon",
+   "title": "Выдача лицензии на распространение теле- и радиоканалов: что изменилось",
+   "url": "https://www.zakon.kz/pravo/6542907-vydacha-litsenzii-na-rasprostranenie-tele-i-radiokanalov-chto-izmenilos.html",
+   "docs": [
+    "applications-16",
+    "notices-14"
+   ],
+   "branches": [
+    "admin"
+   ]
+  },
+  {
    "id": "press:zakon:6542899",
    "kind": "press",
    "date": "2026-12-22",
@@ -72,8 +121,8 @@
    "date": "2026-12-22",
    "time": "09:50",
    "src": "zakon",
-   "title": "Концепция торговой политики РК до 2030 года: внесены изменения",
-   "url": "https://www.zakon.kz/pravo/6542875-kontseptsiya-torgovoy-politiki-rk-do-2030-goda-vneseny-izmeneniya.html",
+   "title": "Обновлена Концепция торговой политики РК до 2030 года",
+   "url": "https://www.zakon.kz/pravo/6542875-obnovlena-kontseptsiya-torgovoy-politiki-rk-do-2030-goda.html",
    "docs": [],
    "branches": []
   },
@@ -177,6 +226,38 @@
     "corp",
     "finance"
    ]
+  },
+  {
+   "id": "draft:15968403",
+   "kind": "draft",
+   "date": "2026-12-22",
+   "src": "legalacts",
+   "titleKk": "«Авторлық құқық және (немесе) сабақтас құқықтар объектілерін пайдалануға құқық беру жөніндегі қызметті сатып алу бойынша үлгілік конкурстық құжаттаманы бекіту туралы» Қазақстан Республикасы Әділет министрінің 2026 жылғы 17 ақпандағы № 168 бұйрығына өзгерістер енгізу туралы бұйрық жобасы",
+   "tlang": "kk",
+   "org": "ҚР Әділет министрлігі",
+   "type": "Бұйрық",
+   "until": "2027-01-11",
+   "url": "https://legalacts.egov.kz/npa/view?id=15968403",
+   "docs": [
+    "complaints-05"
+   ],
+   "branches": [
+    "procure"
+   ]
+  },
+  {
+   "id": "draft:15968425",
+   "kind": "draft",
+   "date": "2026-12-22",
+   "src": "legalacts",
+   "titleKk": "«Қазақстан Республикасы Әділет министрінің зияткерлік меншік саласындағы кейбір бұйрықтарына өзгеріс пен толықтырулар енгізу туралы» бұйрық жобасы",
+   "tlang": "kk",
+   "org": "ҚР Әділет министрлігі",
+   "type": "Бұйрық",
+   "until": "2027-01-11",
+   "url": "https://legalacts.egov.kz/npa/view?id=15968425",
+   "docs": [],
+   "branches": []
   },
   {
    "id": "press:zakon:6542819",
@@ -3040,32 +3121,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-22T07:12:41.515Z",
+ "updatedAt": "2026-12-22T11:58:34.318Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-22T07:12:41.515Z"
+   "at": "2026-12-22T11:58:34.318Z"
   },
   "adilet": {
    "ok": true,
    "count": 70,
-   "at": "2026-12-22T07:12:41.515Z"
+   "at": "2026-12-22T11:58:34.318Z"
   },
   "legalacts": {
    "ok": true,
-   "count": 5,
-   "at": "2026-12-22T07:12:41.515Z"
+   "count": 6,
+   "at": "2026-12-22T11:58:34.318Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-22T07:12:41.515Z"
+   "at": "2026-12-22T11:58:34.318Z"
   },
   "zakon": {
    "ok": true,
-   "count": 9,
-   "at": "2026-12-22T07:12:41.515Z"
+   "count": 11,
+   "at": "2026-12-22T11:58:34.318Z"
   }
  }
 }
