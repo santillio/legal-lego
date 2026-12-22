@@ -11,7 +11,7 @@ export const RULES = [
   [/займ|заём|заем|микрофинанс|\bМФО\b|кредит(?!ор)|коллектор/i, ["finance"], ["contracts-08", "claims-06", "claims-09"]],
   [/банк(?!рот)|финансов\S* рын|АРРФР|омбудсман/i, ["finance"], ["claims-09", "complaints-10", "claims-10"]],
   [/страхов|сақтандыр/i, ["finance"], ["claims-11"]],
-  [/потребител|тұтынушы/i, ["consumer"], ["claims-07", "claims-08", "applications-14", "civil-03"]],
+  [/потребител|тұтынушы/i, ["consumer"], ["claims-07", "claims-08", "claims-18", "applications-14", "civil-03"]],
   [/брак|супруг|алимент|семейн|неке|отбасы|ерлі-зайып/i, ["family"], ["civil-05", "civil-06", "corporate-11", "corporate-10"]],
   [/наследств|наследник|мұрагер|мұраны|мұра қабылда/i, ["inherit"], ["applications-07", "civil-10"]],
   [/нотари|нотариат/i, ["notary"], ["applications-07", "applications-08", "complaints-09"]],

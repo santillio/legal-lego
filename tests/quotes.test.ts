@@ -235,3 +235,17 @@ describe("Adilet Watcher: пословное «было/стало»", () => {
     expect(d.now.map((p) => p.text).join("")).toBe("одна сторона (займодатель) передает");
   });
 });
+
+describe("цена на кассе выше ценника (claims-18)", () => {
+  it("переплата считается сама, прописью", () => {
+    const t = text("claims-18", { tagSum: "3000", paidSum: "4120.50" });
+    expect(t).toContain("Переплата составляет 1 120 (одна тысяча сто двадцать) теңге 50 тиын");
+    expect(text("claims-18", { refused: "" })).not.toContain("продавец отказался");
+  });
+  it("переплаты нет — ошибка, в тексте пустое место, а не ноль", () => {
+    const t = getTemplate("claims-18")!;
+    const d = { ...defaults(t), tagSum: "5000", paidSum: "5000" };
+    expect(t.validate(d).some((w) => w.level === "error" && w.text.includes("переплаты нет"))).toBe(true);
+    expect(toPlainText(compose(t, d))).toContain("[переплата]");
+  });
+});
