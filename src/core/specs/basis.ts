@@ -22,6 +22,7 @@ export const BASIS: Record<string, NormId[]> = {
   "claims-15": ["mediation4"],
   "claims-17": ["tk127", "tk92", "tk113p4", "tk96", "tk108", "tk22"],
   "claims-16": ["gk272"],
+  "claims-18": ["consumer24p6", "gk9p4", "koap193p4"],
   "requests-01": ["access11"],
   "requests-02": ["advocacy33"],
   "requests-03": ["advocacy33"],
