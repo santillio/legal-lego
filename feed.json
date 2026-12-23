@@ -1,6 +1,120 @@
 {
  "items": [
   {
+   "id": "press:zakon:6543037",
+   "kind": "press",
+   "date": "2026-12-23",
+   "time": "11:23",
+   "src": "zakon",
+   "title": "Выдача путевки на вылов рыбы в зоне Маркакольского заповедника: что изменилось",
+   "url": "https://www.zakon.kz/pravo/6543037-vydacha-putevki-na-vylov-ryby-v-zone-markakolskogo-zapovednika-chto-izmenilos.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543029",
+   "kind": "press",
+   "date": "2026-12-23",
+   "time": "10:55",
+   "src": "zakon",
+   "title": "Защиту прав потребителей усилят в Казахстане",
+   "url": "https://www.zakon.kz/pravo/6543029-zashchitu-prav-potrebiteley-usilyat-v-kazakhstane.html",
+   "docs": [
+    "claims-07",
+    "claims-08",
+    "applications-14",
+    "civil-03"
+   ],
+   "branches": [
+    "consumer"
+   ]
+  },
+  {
+   "id": "press:zakon:6543028",
+   "kind": "press",
+   "date": "2026-12-23",
+   "time": "10:54",
+   "src": "zakon",
+   "title": "Правила возврата подарочных сертификатов изменят в Казахстане",
+   "url": "https://www.zakon.kz/obshestvo/6543028-pravila-vozvrata-podarochnykh-sertifikatov-izmenyat-v-kazakhstane.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543030",
+   "kind": "press",
+   "date": "2026-12-23",
+   "time": "10:53",
+   "src": "zakon",
+   "title": "Изменились правила ремонта поездов и вагонов",
+   "url": "https://www.zakon.kz/pravo/6543030-izmenilis-pravila-remonta-poezdov-i-vagonov.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543024",
+   "kind": "press",
+   "date": "2026-12-23",
+   "time": "10:11",
+   "src": "zakon",
+   "title": "Уведомления и решения по ЭСФ: уточнен порядок обжалования и оформления документов",
+   "url": "https://www.zakon.kz/pravo/6543024-uvedomleniya-i-resheniya-po-esf-utochnen-poryadok-obzhalovaniya-i-oformleniya-dokumentov.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543019",
+   "kind": "press",
+   "date": "2026-12-23",
+   "time": "09:32",
+   "src": "zakon",
+   "title": "Некоторые СЭЗ расширили свои виды деятельности",
+   "url": "https://www.zakon.kz/pravo/6543019-nekotorye-sez-rasshirili-svoi-vidy-deyatelnosti.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543020",
+   "kind": "press",
+   "date": "2026-12-23",
+   "time": "09:32",
+   "src": "zakon",
+   "title": "В Алматы изменят схему движения одного автобусного маршрута",
+   "url": "https://www.zakon.kz/obshestvo/6543020-v-almaty-izmenyat-skhemu-dvizheniya-odnogo-avtobusnogo-marshruta.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543016",
+   "kind": "press",
+   "date": "2026-12-23",
+   "time": "09:25",
+   "src": "zakon",
+   "title": "Выдача лицензии вузам: госуслугу обновили",
+   "url": "https://www.zakon.kz/pravo/6543016-vydacha-litsenzii-vuzam-gosuslugu-obnovili.html",
+   "docs": [
+    "applications-01",
+    "applications-16",
+    "complaints-01",
+    "complaints-06",
+    "notices-14"
+   ],
+   "branches": [
+    "admin"
+   ]
+  },
+  {
+   "id": "press:zakon:6543014",
+   "kind": "press",
+   "date": "2026-12-23",
+   "time": "08:59",
+   "src": "zakon",
+   "title": "Минфин обновил правила подтверждения резидентства и апостилирования документов",
+   "url": "https://www.zakon.kz/pravo/6543014-minfin-obnovil-pravila-podtverzhdeniya-rezidentstva-i-apostilirovaniya-dokumentov.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "press:zakon:6542988",
    "kind": "press",
    "date": "2026-12-23",
@@ -10,6 +124,34 @@
    "url": "https://www.zakon.kz/proisshestviia/6542988-yunyy-almatinets-sel-pyanym-za-rul-toyota-land-cruiser-i-ne-spravilsya-s-manevrom.html",
    "docs": [],
    "branches": []
+  },
+  {
+   "id": "bill:2026-12-04:О комплексной поддержке детей с особыми потребностями в разв:Принято",
+   "kind": "bill",
+   "date": "2026-12-23",
+   "src": "quryltai",
+   "title": "О комплексной поддержке детей с особыми потребностями в развитии (инициированный депутатами)",
+   "titleKk": "Дамуында ерекше қажеттіліктері бар балаларды кешенді қолдау туралы (депутаттар бастамашы болған)",
+   "status": "Принято",
+   "statusKk": "Қабылданды",
+   "url": "https://quryltai.kz/ru/all-bill/83",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "watch:revision:V2400035238:2026-12-09",
+   "kind": "revision",
+   "date": "2026-12-23",
+   "src": "adilet",
+   "title": "Об утверждении Правил осуществления государственных закупок",
+   "rev": "2026-12-09",
+   "url": "https://adilet.zan.kz/rus/docs/V2400035238",
+   "docs": [
+    "complaints-05"
+   ],
+   "branches": [
+    "procure"
+   ]
   },
   {
    "id": "press:zakon:6542984",
@@ -3169,32 +3311,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-23T00:40:08.789Z",
+ "updatedAt": "2026-12-23T06:47:04.518Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-23T00:40:08.789Z"
+   "at": "2026-12-23T06:47:04.518Z"
   },
   "adilet": {
    "ok": true,
    "count": 70,
-   "at": "2026-12-23T00:40:08.789Z"
+   "at": "2026-12-23T06:47:04.518Z"
   },
   "legalacts": {
    "ok": true,
    "count": 6,
-   "at": "2026-12-23T00:40:08.789Z"
+   "at": "2026-12-23T06:47:04.518Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-23T00:40:08.789Z"
+   "at": "2026-12-23T06:47:04.518Z"
   },
   "zakon": {
    "ok": true,
-   "count": 8,
-   "at": "2026-12-23T00:40:08.789Z"
+   "count": 14,
+   "at": "2026-12-23T06:47:04.518Z"
   }
  }
 }
