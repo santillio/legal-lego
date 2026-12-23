@@ -1,6 +1,106 @@
 {
  "items": [
   {
+   "id": "press:zakon:6543086",
+   "kind": "press",
+   "date": "2026-12-23",
+   "time": "16:25",
+   "src": "zakon",
+   "title": "В Усть-Каменогорске подорожает проезд в общественном транспорте с 1 января 2027 года",
+   "url": "https://www.zakon.kz/pravo/6543086-v-ustkamenogorske-podorozhaet-proezd-v-obshchestvennom-transporte-s-1-yanvarya-2027-goda.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543074",
+   "kind": "press",
+   "date": "2026-12-23",
+   "time": "15:40",
+   "src": "zakon",
+   "title": "\"Алтын визу\" для иностранных инвесторов и специалистов хотят ввести в Казахстане",
+   "url": "https://www.zakon.kz/pravo/6543074-altyn-vizu-dlya-inostrannykh-investorov-i-spetsialistov-khotyat-vvesti-v-kazakhstane.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543067",
+   "kind": "press",
+   "date": "2026-12-23",
+   "time": "15:31",
+   "src": "zakon",
+   "title": "Защиту детей с особыми потребностями усилят в Казахстане",
+   "url": "https://www.zakon.kz/pravo/6543067-zashchitu-detey-s-osobymi-potrebnostyami-usilyat-v-kazakhstane.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543072",
+   "kind": "press",
+   "date": "2026-12-23",
+   "time": "15:18",
+   "src": "zakon",
+   "title": "Срок уплаты налогов и платежей истекает 24 и 25 декабря",
+   "url": "https://www.zakon.kz/finansy/6543072-srok-uplaty-nalogov-i-platezhey-istekaet-24-i-25-dekabrya.html",
+   "docs": [
+    "complaints-02"
+   ],
+   "branches": [
+    "tax"
+   ]
+  },
+  {
+   "id": "press:zakon:6543059",
+   "kind": "press",
+   "date": "2026-12-23",
+   "time": "14:11",
+   "src": "zakon",
+   "title": "Около 7 млрд тенге штрафов заплатили предприятия за нарушения экологического законодательства",
+   "url": "https://www.zakon.kz/obshestvo/6543059-okolo-7-mlrd-tenge-shtrafov-zaplatili-predpriyatiya-za-narusheniya-ekologicheskogo-zakonodatelstva.html",
+   "docs": [
+    "complaints-03"
+   ],
+   "branches": [
+    "admin"
+   ]
+  },
+  {
+   "id": "press:zakon:6543053",
+   "kind": "press",
+   "date": "2026-12-23",
+   "time": "13:17",
+   "src": "zakon",
+   "title": "За драку в метро Алматы пассажирке назначили штраф 86 тысяч теңге",
+   "url": "https://www.zakon.kz/proisshestviia/6543053-za-draku-v-metro-almaty-passazhirke-naznachili-shtraf-86-tysyach-tege.html",
+   "docs": [
+    "complaints-03"
+   ],
+   "branches": [
+    "admin"
+   ]
+  },
+  {
+   "id": "press:zakon:6543042",
+   "kind": "press",
+   "date": "2026-12-23",
+   "time": "12:16",
+   "src": "zakon",
+   "title": "В Казахстане ужесточат правила убоя животных и усилят контроль за безопасностью продуктов",
+   "url": "https://www.zakon.kz/obshestvo/6543042-v-kazakhstane-uzhestochat-pravila-uboya-zhivotnykh-i-usilyat-kontrol-za-bezopasnostyu-produktov.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543041",
+   "kind": "press",
+   "date": "2026-12-23",
+   "time": "11:51",
+   "src": "zakon",
+   "title": "Учет детей-сирот, патронатное воспитание: внесены изменения",
+   "url": "https://www.zakon.kz/pravo/6543041-uchet-deteysirot-patronatnoe-vospitanie-vneseny-izmeneniya.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "press:zakon:6543037",
    "kind": "press",
    "date": "2026-12-23",
@@ -3311,32 +3411,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-23T06:47:04.518Z",
+ "updatedAt": "2026-12-23T11:47:50.918Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-23T06:47:04.518Z"
+   "at": "2026-12-23T11:47:50.918Z"
   },
   "adilet": {
    "ok": true,
    "count": 70,
-   "at": "2026-12-23T06:47:04.518Z"
+   "at": "2026-12-23T11:47:50.918Z"
   },
   "legalacts": {
-   "ok": true,
-   "count": 6,
-   "at": "2026-12-23T06:47:04.518Z"
+   "ok": false,
+   "error": "fetch failed",
+   "at": "2026-12-23T11:47:50.918Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-23T06:47:04.518Z"
+   "at": "2026-12-23T11:47:50.918Z"
   },
   "zakon": {
    "ok": true,
-   "count": 14,
-   "at": "2026-12-23T06:47:04.518Z"
+   "count": 18,
+   "at": "2026-12-23T11:47:50.918Z"
   }
  }
 }
