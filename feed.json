@@ -1,6 +1,17 @@
 {
  "items": [
   {
+   "id": "press:zakon:6542988",
+   "kind": "press",
+   "date": "2026-12-23",
+   "time": "01:31",
+   "src": "zakon",
+   "title": "Юный алматинец сел пьяным за руль Toyota Land Cruiser и не справился с маневром",
+   "url": "https://www.zakon.kz/proisshestviia/6542988-yunyy-almatinets-sel-pyanym-za-rul-toyota-land-cruiser-i-ne-spravilsya-s-manevrom.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "press:zakon:6542984",
    "kind": "press",
    "date": "2026-12-22",
@@ -3158,32 +3169,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-22T19:34:07.935Z",
+ "updatedAt": "2026-12-23T00:40:08.789Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-22T19:34:07.935Z"
+   "at": "2026-12-23T00:40:08.789Z"
   },
   "adilet": {
    "ok": true,
    "count": 70,
-   "at": "2026-12-22T19:34:07.935Z"
+   "at": "2026-12-23T00:40:08.789Z"
   },
   "legalacts": {
    "ok": true,
    "count": 6,
-   "at": "2026-12-22T19:34:07.935Z"
+   "at": "2026-12-23T00:40:08.789Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-22T19:34:07.935Z"
+   "at": "2026-12-23T00:40:08.789Z"
   },
   "zakon": {
    "ok": true,
-   "count": 9,
-   "at": "2026-12-22T19:34:07.935Z"
+   "count": 8,
+   "at": "2026-12-23T00:40:08.789Z"
   }
  }
 }
