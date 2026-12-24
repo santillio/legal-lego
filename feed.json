@@ -1,6 +1,90 @@
 {
  "items": [
   {
+   "id": "press:zakon:6543205",
+   "kind": "press",
+   "date": "2026-12-24",
+   "time": "16:46",
+   "src": "zakon",
+   "title": "Жалобы казахстанцев могут стоить судебным исполнителям лицензии",
+   "url": "https://www.zakon.kz/obshestvo/6543205-zhaloby-kazakhstantsev-mogut-stoit-sudebnym-ispolnitelyam-litsenzii.html",
+   "docs": [
+    "criminal-08",
+    "complaints-07",
+    "criminal-09",
+    "applications-08",
+    "applications-16",
+    "notices-14"
+   ],
+   "branches": [
+    "enf",
+    "admin"
+   ]
+  },
+  {
+   "id": "press:zakon:6543199",
+   "kind": "press",
+   "date": "2026-12-24",
+   "time": "15:57",
+   "src": "zakon",
+   "title": "Кому могут запретить использовать названия родов в наименованиях организаций, рассказал глава Минюста",
+   "url": "https://www.zakon.kz/obshestvo/6543199-komu-mogut-zapretit-ispolzovat-nazvaniya-rodov-v-naimenovaniyakh-organizatsiy-rasskazal-glava-minyusta.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543188",
+   "kind": "press",
+   "date": "2026-12-24",
+   "time": "15:00",
+   "src": "zakon",
+   "title": "Токаев назначил на должности ряд судей",
+   "url": "https://www.zakon.kz/pravo/6543188-tokaev-naznachil-na-dolzhnosti-ryad-sudey.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543184",
+   "kind": "press",
+   "date": "2026-12-24",
+   "time": "14:28",
+   "src": "zakon",
+   "title": "В Астане изымут у горожан 24 земельных участка для строительства новой линии LRT",
+   "url": "https://www.zakon.kz/pravo/6543184-v-astane-izymut-u-gorozhan-24-zemelnykh-uchastka-dlya-stroitelstva-novoy-linii-lrt.html",
+   "docs": [
+    "applications-06"
+   ],
+   "branches": [
+    "realty"
+   ]
+  },
+  {
+   "id": "press:zakon:6543177",
+   "kind": "press",
+   "date": "2026-12-24",
+   "time": "12:49",
+   "src": "zakon",
+   "title": "Запуск фейерверков в Новый год: какие штрафы грозят казахстанцам",
+   "url": "https://www.zakon.kz/obshestvo/6543177-zapusk-feyerverkov-v-novyy-god-kakie-shtrafy-grozyat-kazakhstantsam.html",
+   "docs": [
+    "complaints-03"
+   ],
+   "branches": [
+    "admin"
+   ]
+  },
+  {
+   "id": "press:zakon:6543175",
+   "kind": "press",
+   "date": "2026-12-24",
+   "time": "12:30",
+   "src": "zakon",
+   "title": "Проведение бесплатных скринингов: что изменилось и для кого",
+   "url": "https://www.zakon.kz/pravo/6543175-provedenie-besplatnykh-skriningov-chto-izmenilos-i-dlya-kogo.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "press:zakon:6543169",
    "kind": "press",
    "date": "2026-12-24",
@@ -3740,7 +3824,7 @@
    "date": "2026-11-06",
    "src": "quryltai",
    "title": "О ратификации Конвенции Организации Объединенных Наций против киберпреступности; укрепление международного сотрудничества в борьбе с определенными преступлениями, совершаемыми с использованием информационно-коммуникационных систем, и в обмене доказательствами в электронной форме, относящимися к серьезным преступлениям",
-   "titleKk": "Біріккен Ұлттар Ұйымының Киберқылмысқа қарсы; ақпараттық-коммуникациялық жүйелер пайдаланылып жасалатын белгілі бір қылмыстарға қарсы күресте және елеулі қылмыстарға жататын электрондық нысандағы дәлелдемелермен алмасуда халықаралық ынтымақтастықты нығайту конвенциясын ратификациялау туралы",
+   "titleKk": "Біріккен Ұлттар Ұйымының Киберқылмысқа қарсы; ақпараттық-коммуникациялық жүйелер пайдаланылып жасалатын белгілі бір қылмыстарға қарсы күресте және елеулі қылмыстарға жататын электрондық нысандағы дәлелдемелермен алмасуда халықаралық ынтымақтастықты нығайту конвенциясын ратификациялау туралы // Біріккен Ұлттар Ұйымының киберқылмысқа қарсы; ақпараттық-коммуникациялық жүйелер пайдаланылып жасалатын белгілі бір қылмыстарға қарсы күресте және елеулі қылмыстарға жататын электрондық нысандағы дәлелдемелермен алмасуда халықаралық ынтымақтастықты нығайту конвенциясын ратификациялау туралы",
    "status": "Подписано Президентом",
    "statusKk": "Президент қол қойды",
    "url": "https://quryltai.kz/ru/all-bill",
@@ -3791,32 +3875,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-24T06:57:40.597Z",
+ "updatedAt": "2026-12-24T11:51:19.438Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-24T06:57:40.597Z"
+   "at": "2026-12-24T11:51:19.438Z"
   },
   "adilet": {
    "ok": true,
    "count": 80,
-   "at": "2026-12-24T06:57:40.597Z"
+   "at": "2026-12-24T11:51:19.438Z"
   },
   "legalacts": {
    "ok": true,
    "count": 11,
-   "at": "2026-12-24T06:57:40.597Z"
+   "at": "2026-12-24T11:51:19.438Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-24T06:57:40.597Z"
+   "at": "2026-12-24T11:51:19.438Z"
   },
   "zakon": {
    "ok": true,
-   "count": 10,
-   "at": "2026-12-24T06:57:40.597Z"
+   "count": 13,
+   "at": "2026-12-24T11:51:19.438Z"
   }
  }
 }
