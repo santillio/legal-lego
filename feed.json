@@ -1,6 +1,105 @@
 {
  "items": [
   {
+   "id": "press:zakon:6543169",
+   "kind": "press",
+   "date": "2026-12-24",
+   "time": "11:46",
+   "src": "zakon",
+   "title": "Возврат активов в спецфонд: что изменилось",
+   "url": "https://www.zakon.kz/pravo/6543169-vozvrat-aktivov-v-spetsfond-chto-izmenilos.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543166",
+   "kind": "press",
+   "date": "2026-12-24",
+   "time": "11:33",
+   "src": "zakon",
+   "title": "До 760 тысяч теңге: кому из медработников и на сколько повысят зарплаты в Казахстане с 1 января 2027 года",
+   "url": "https://www.zakon.kz/obshestvo/6543166-do-760-tysyach-tege-komu-iz-medrabotnikov-i-na-skolko-povysyat-zarplaty-v-kazakhstane-s-1-yanvarya-2027-goda.html",
+   "docs": [
+    "claims-17",
+    "corporate-07",
+    "civil-04",
+    "applications-12",
+    "corporate-08",
+    "notices-08",
+    "notices-09",
+    "applications-13"
+   ],
+   "branches": [
+    "labor"
+   ]
+  },
+  {
+   "id": "press:zakon:6543160",
+   "kind": "press",
+   "date": "2026-12-24",
+   "time": "10:37",
+   "src": "zakon",
+   "title": "Токаев внес изменения в положение о Совете безопасности",
+   "url": "https://www.zakon.kz/pravo/6543160-tokaev-vnes-izmeneniya-v-polozhenie-o-sovete-bezopasnosti.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543158",
+   "kind": "press",
+   "date": "2026-12-24",
+   "time": "10:20",
+   "src": "zakon",
+   "title": "Чтобы перегруженные фуры не штрафовали: МВД раскрыло два поджога на трассе Караганда – Астана",
+   "url": "https://www.zakon.kz/obshestvo/6543158-chtoby-peregruzhennye-fury-ne-shtrafovali-mvd-raskrylo-dva-podzhoga-na-trasse-karaganda--astana.html",
+   "docs": [
+    "complaints-03"
+   ],
+   "branches": [
+    "admin"
+   ]
+  },
+  {
+   "id": "press:zakon:6543157",
+   "kind": "press",
+   "date": "2026-12-24",
+   "time": "10:19",
+   "src": "zakon",
+   "title": "Проведение электронного аукциона по продаже имущества банкрота: утверждены правила",
+   "url": "https://www.zakon.kz/pravo/6543157-provedenie-elektronnogo-auktsiona-po-prodazhe-imushchestva-bankrota-utverzhdeny-pravila.html",
+   "docs": [
+    "applications-09",
+    "applications-10",
+    "civil-21",
+    "civil-22"
+   ],
+   "branches": [
+    "bankr"
+   ]
+  },
+  {
+   "id": "press:zakon:6543149",
+   "kind": "press",
+   "date": "2026-12-24",
+   "time": "09:27",
+   "src": "zakon",
+   "title": "Утверждены правила пилотного проекта по оказанию услуг в цифровой системе ЭСФ",
+   "url": "https://www.zakon.kz/pravo/6543149-utverzhdeny-pravila-pilotnogo-proekta-po-okazaniyu-uslug-v-tsifrovoy-sisteme-esf.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543146",
+   "kind": "press",
+   "date": "2026-12-24",
+   "time": "09:00",
+   "src": "zakon",
+   "title": "Предельную оптовую цену на сжиженный газ сохранили в Казахстане",
+   "url": "https://www.zakon.kz/pravo/6543146-predelnuyu-optovuyu-tsenu-na-szhizhennyy-gaz-sokhranili-v-kazakhstane.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "act:V2600040632",
    "kind": "act",
    "date": "2026-12-24",
@@ -154,6 +253,75 @@
    "type": "Закон",
    "adopted": "2026-12-11",
    "url": "https://adilet.zan.kz/rus/docs/Z2600000021",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "bill:2026-12-24:О внесении изменений и дополнений в некоторые законодательны",
+   "kind": "bill",
+   "date": "2026-12-24",
+   "src": "quryltai",
+   "title": "О внесении изменений и дополнений в некоторые законодательные акты Республики Казахстан по вопросам цифровизации (инициированный депутатами)",
+   "titleKk": "Қазақстан Республикасының кейбір заңнамалық актілеріне цифрландыру мәселелері бойынша өзгерістер мен толықтырулар енгізу туралы (депутаттар бастамашы болған)",
+   "status": "На рассмотрении",
+   "statusKk": "Құрылтайдың қарауында",
+   "url": "https://quryltai.kz/ru/all-bill/88",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "draft:15967346",
+   "kind": "draft",
+   "date": "2026-12-24",
+   "src": "legalacts",
+   "titleKk": "«Мұнай-газ өндіру саласындағы ұйымдардың басшылары, мамандары және басқа да қызметшілері лауазымдарының үлгілік біліктілік сипаттамаларын бекіту туралы «Қазақстан Республикасы Энергетика министрінің 2016 жылғы 24 мамырдағы № 217 бұйрығына өзгерістер енгізу туралы»",
+   "tlang": "kk",
+   "org": "ҚР Энергетика министрлігі",
+   "type": "Бұйрық",
+   "until": "2027-01-13",
+   "url": "https://legalacts.egov.kz/npa/view?id=15967346",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "draft:15967499",
+   "kind": "draft",
+   "date": "2026-12-24",
+   "src": "legalacts",
+   "titleKk": "«Аквашаруашылық өнімінің өнімділігі мен сапасын арттыруды, сондай-ақ асыл тұқымды балық өсіруді дамытуды субсидиялау қағидаларын бекіту туралы» Қазақстан Республикасы Ауыл шаруашылығы министрінің 2025 жылғы 1 қарашадағы № 412 бұйрығына өзгерістер мен толықтырулар енгізу туралы",
+   "tlang": "kk",
+   "org": "ҚР Ауыл шаруашылығы министрлігі",
+   "type": "Бұйрық",
+   "until": "2027-01-13",
+   "url": "https://legalacts.egov.kz/npa/view?id=15967499",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "draft:15967922",
+   "kind": "draft",
+   "date": "2026-12-24",
+   "src": "legalacts",
+   "titleKk": "«Ауыл шаруашылығы мақсатындағы жер учаскесі паспортының нысанын бекіту туралы» Қазақстан Республикасы Ұлттық экономика министрінің міндетін атқарушының 2015 жылғы 17 сәуірдегі №344 бұйрығына өзгерістер енгізу туралы»",
+   "tlang": "kk",
+   "org": "ҚР Ауыл шаруашылығы министрлігі",
+   "type": "Бұйрық",
+   "until": "2027-01-13",
+   "url": "https://legalacts.egov.kz/npa/view?id=15967922",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "draft:15968090",
+   "kind": "draft",
+   "date": "2026-12-24",
+   "src": "legalacts",
+   "titleKk": "«Қазақстан Республикасы Ауыл шаруашылығы министрлігінің кейбір мәселелері туралы» Қазақстан Республикасы Үкіметінің 2005 жылғы 6 сәуірдегі № 310 қаулысына өзгеріс пен толықтырулар енгізу туралы",
+   "tlang": "kk",
+   "org": "ҚР Ауыл шаруашылығы министрлігі",
+   "type": "Қаулы",
+   "until": "2027-01-13",
+   "url": "https://legalacts.egov.kz/npa/view?id=15968090",
    "docs": [],
    "branches": []
   },
@@ -3512,7 +3680,7 @@
    "titleKk": "Қазақстан Республикасының кейбір заңдарына еңбек заңнамасын жетілдіру мәселелері бойынша өзгерістер мен толықтырулар енгізу туралы",
    "status": "На рассмотрении",
    "statusKk": "Құрылтайдың қарауында",
-   "url": "https://quryltai.kz/ru/all-bill/84",
+   "url": "https://quryltai.kz/ru/all-bill/88",
    "docs": [
     "claims-17",
     "corporate-07",
@@ -3588,7 +3756,7 @@
    "titleKk": "Қазақстан Республикасының кейбір заңнамалық актілеріне міндетті әлеуметтік сақтандыру және әлеуметтік қамсыздандыру мәселелері бойынша өзгерістер мен толықтырулар енгізу туралы",
    "status": "На рассмотрении",
    "statusKk": "Құрылтайдың қарауында",
-   "url": "https://quryltai.kz/ru/all-bill/84",
+   "url": "https://quryltai.kz/ru/all-bill/88",
    "docs": [
     "claims-11"
    ],
@@ -3623,32 +3791,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-24T00:40:42.856Z",
+ "updatedAt": "2026-12-24T06:57:40.597Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-24T00:40:42.856Z"
+   "at": "2026-12-24T06:57:40.597Z"
   },
   "adilet": {
    "ok": true,
    "count": 80,
-   "at": "2026-12-24T00:40:42.856Z"
+   "at": "2026-12-24T06:57:40.597Z"
   },
   "legalacts": {
    "ok": true,
-   "count": 8,
-   "at": "2026-12-24T00:40:42.856Z"
+   "count": 11,
+   "at": "2026-12-24T06:57:40.597Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-24T00:40:42.856Z"
+   "at": "2026-12-24T06:57:40.597Z"
   },
   "zakon": {
    "ok": true,
-   "count": 9,
-   "at": "2026-12-24T00:40:42.856Z"
+   "count": 10,
+   "at": "2026-12-24T06:57:40.597Z"
   }
  }
 }
