@@ -1,6 +1,80 @@
 {
  "items": [
   {
+   "id": "press:zakon:6543324",
+   "kind": "press",
+   "date": "2026-12-25",
+   "time": "16:14",
+   "src": "zakon",
+   "title": "Обязательное страхование жилья: каких изменений ждать казахстанцам",
+   "url": "https://www.zakon.kz/obshestvo/6543324-obyazatelnoe-strakhovanie-zhilya-kakikh-izmeneniy-zhdat-kazakhstantsam.html",
+   "docs": [
+    "claims-11"
+   ],
+   "branches": [
+    "finance"
+   ]
+  },
+  {
+   "id": "press:zakon:6543323",
+   "kind": "press",
+   "date": "2026-12-25",
+   "time": "15:47",
+   "src": "zakon",
+   "title": "Три микрофинансовые организации лишили лицензий в Казахстане: смогут ли они выдавать новые кредиты",
+   "url": "https://www.zakon.kz/ekonomika-biznes/6543323-tri-mikrofinansovye-organizatsii-lishili-litsenziy-v-kazakhstane-smogut-li-oni-vydavat-novye-kredity.html",
+   "docs": [
+    "contracts-08",
+    "claims-06",
+    "claims-09",
+    "applications-16",
+    "notices-14"
+   ],
+   "branches": [
+    "finance",
+    "admin"
+   ]
+  },
+  {
+   "id": "press:zakon:6543311",
+   "kind": "press",
+   "date": "2026-12-25",
+   "time": "14:29",
+   "src": "zakon",
+   "title": "Государственное стимулирование промышленности: утверждены правила",
+   "url": "https://www.zakon.kz/pravo/6543311-gosudarstvennoe-stimulirovanie-promyshlennosti-utverzhdeny-pravila.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543307",
+   "kind": "press",
+   "date": "2026-12-25",
+   "time": "13:59",
+   "src": "zakon",
+   "title": "Утверждены правила присвоения почетных званий и нагрудных знаков при охране рыбных ресурсов",
+   "url": "https://www.zakon.kz/pravo/6543307-utverzhdeny-pravila-prisvoeniya-pochetnykh-zvaniy-i-nagrudnykh-znakov-pri-okhrane-rybnykh-resursov.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543305",
+   "kind": "press",
+   "date": "2026-12-25",
+   "time": "13:47",
+   "src": "zakon",
+   "title": "К обсуждению проекта Концепции нового Гражданского кодекса",
+   "url": "https://www.zakon.kz/mnenie/6543305-k-obsuzhdeniyu-proekta-kontseptsii-novogo-grazhdanskogo-kodeksa.html",
+   "docs": [
+    "claims-01",
+    "contracts-03",
+    "contracts-04"
+   ],
+   "branches": [
+    "civil"
+   ]
+  },
+  {
    "id": "press:zakon:6543289",
    "kind": "press",
    "date": "2026-12-25",
@@ -191,6 +265,54 @@
    "url": "https://adilet.zan.kz/rus/docs/V2600040677",
    "docs": [],
    "branches": []
+  },
+  {
+   "id": "draft:15970203",
+   "kind": "draft",
+   "date": "2026-12-25",
+   "src": "legalacts",
+   "titleKk": "Мемлекеттік кәсіпорындар, акцияларының (жарғылық капиталдағы қатысу үлестерінің) елу пайызынан астамы мемлекетке тиесілі заңды тұлғалар және олармен үлестес тұлғалар жүзеге асыратын қызмет түрлерінің тізбесін бекіту туралы» Қазақстан Республикасы Үкіметінің 2015 жылғы 28 желтоқсандағы № 1095 қаулысына өзгерістер мен толықтырулар енгізу туралы» Қазақстан Республикасы Үкіметі қаулысының жобасы",
+   "tlang": "kk",
+   "org": "ҚР Ішкі істер министрлігі",
+   "type": "Қаулы",
+   "until": "2027-01-14",
+   "url": "https://legalacts.egov.kz/npa/view?id=15970203",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "draft:15970819",
+   "kind": "draft",
+   "date": "2026-12-25",
+   "src": "legalacts",
+   "titleKk": "Қазақстан Республикасы Көлік және коммуникация министрінің 2005 жылғы 31 қазандағы № 337-I «Қазақстан Республикасының автомобиль жолдарын орташа жөндеуге арналған техникалық құжаттамаға ведомстволық сараптаманың қағидаларын бекіту туралы» бұйрығына өзгеріс енгізу туралы",
+   "tlang": "kk",
+   "org": "Қазақстан Республикасының Көлік министрлігі",
+   "type": "Бұйрық",
+   "until": "2027-01-14",
+   "url": "https://legalacts.egov.kz/npa/view?id=15970819",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "draft:15970893",
+   "kind": "draft",
+   "date": "2026-12-25",
+   "src": "legalacts",
+   "titleKk": "«Сәйкестікті бағалау саласындағы аккредиттеу жөніндегі мемлекеттік монополия субъектісі жүзеге асыратын қызметтерге технологиялық байланысты қызмет түрлерінің тізбесін бекіту туралы» Қазақстан Республикасы Сауда және интеграция министрінің бұйрық жобасы",
+   "tlang": "kk",
+   "org": "ҚР Сауда және интеграция министрлігі",
+   "type": "Бұйрық",
+   "until": "2027-01-14",
+   "url": "https://legalacts.egov.kz/npa/view?id=15970893",
+   "docs": [
+    "contracts-08",
+    "claims-06",
+    "claims-09"
+   ],
+   "branches": [
+    "finance"
+   ]
   },
   {
    "id": "press:zakon:6543219",
@@ -4127,32 +4249,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-25T07:14:40.634Z",
+ "updatedAt": "2026-12-25T11:44:07.135Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-25T07:14:40.634Z"
+   "at": "2026-12-25T11:44:07.135Z"
   },
   "adilet": {
    "ok": true,
    "count": 87,
-   "at": "2026-12-25T07:14:40.634Z"
+   "at": "2026-12-25T11:44:07.135Z"
   },
   "legalacts": {
    "ok": true,
-   "count": 8,
-   "at": "2026-12-25T07:14:40.634Z"
+   "count": 9,
+   "at": "2026-12-25T11:44:07.135Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-25T07:14:40.634Z"
+   "at": "2026-12-25T11:44:07.135Z"
   },
   "zakon": {
    "ok": true,
-   "count": 11,
-   "at": "2026-12-25T07:14:40.634Z"
+   "count": 12,
+   "at": "2026-12-25T11:44:07.135Z"
   }
  }
 }
