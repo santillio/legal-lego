@@ -1,6 +1,61 @@
 {
  "items": [
   {
+   "id": "press:zakon:6543289",
+   "kind": "press",
+   "date": "2026-12-25",
+   "time": "12:01",
+   "src": "zakon",
+   "title": "Холдинг \"Байтерек\" направил 12,58 трлн теңге на поддержку экономики Казахстана в 2026 году",
+   "url": "https://www.zakon.kz/obshestvo/6543289-kholding-bayterek-napravil-1258-trln-tege-na-podderzhku-ekonomiki-kazakhstana-v-2026-godu.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543286",
+   "kind": "press",
+   "date": "2026-12-25",
+   "time": "11:30",
+   "src": "zakon",
+   "title": "Каким специалистам поднимут зарплаты с 1 января 2027 года",
+   "url": "https://www.zakon.kz/pravo/6543286-kakim-spetsialistam-podnimut-zarplaty-s-1-yanvarya-2027-goda.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543277",
+   "kind": "press",
+   "date": "2026-12-25",
+   "time": "10:35",
+   "src": "zakon",
+   "title": "Изменились правила обеспечения лекарствами в рамках ГОБМП и ОСМС",
+   "url": "https://www.zakon.kz/pravo/6543277-izmenilis-pravila-obespecheniya-lekarstvami-v-ramkakh-gobmp-i-osms.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543273",
+   "kind": "press",
+   "date": "2026-12-25",
+   "time": "09:40",
+   "src": "zakon",
+   "title": "Минздрав утвердил правила экспертизы лекарств",
+   "url": "https://www.zakon.kz/pravo/6543273-minzdrav-utverdil-pravila-ekspertizy-lekarstv.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543269",
+   "kind": "press",
+   "date": "2026-12-25",
+   "time": "09:12",
+   "src": "zakon",
+   "title": "Бытовые баллоны со сжиженным газом будут маркировать в Казахстане",
+   "url": "https://www.zakon.kz/pravo/6543269-bytovye-ballony-so-szhizhennym-gazom-budut-markirovat-v-kazakhstane.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "press:zakon:6543251",
    "kind": "press",
    "date": "2026-12-25",
@@ -4072,32 +4127,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-25T00:35:21.275Z",
+ "updatedAt": "2026-12-25T07:14:40.634Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-25T00:35:21.275Z"
+   "at": "2026-12-25T07:14:40.634Z"
   },
   "adilet": {
    "ok": true,
    "count": 87,
-   "at": "2026-12-25T00:35:21.275Z"
+   "at": "2026-12-25T07:14:40.634Z"
   },
   "legalacts": {
    "ok": true,
-   "count": 11,
-   "at": "2026-12-25T00:35:21.275Z"
+   "count": 8,
+   "at": "2026-12-25T07:14:40.634Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-25T00:35:21.275Z"
+   "at": "2026-12-25T07:14:40.634Z"
   },
   "zakon": {
    "ok": true,
-   "count": 15,
-   "at": "2026-12-25T00:35:21.275Z"
+   "count": 11,
+   "at": "2026-12-25T07:14:40.634Z"
   }
  }
 }
