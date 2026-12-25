@@ -1,6 +1,34 @@
 {
  "items": [
   {
+   "id": "press:zakon:6543367",
+   "kind": "press",
+   "date": "2026-12-25",
+   "time": "23:25",
+   "src": "zakon",
+   "title": "Полмиллиона теңге пытались передать подследственным в обход правил в ВКО",
+   "url": "https://www.zakon.kz/proisshestviia/6543367-polmilliona-tege-pytalis-peredat-podsledstvennym-v-obkhod-pravil-v-vko.html",
+   "docs": [
+    "criminal-01",
+    "criminal-02",
+    "criminal-05"
+   ],
+   "branches": [
+    "crim"
+   ]
+  },
+  {
+   "id": "press:zakon:6543359",
+   "kind": "press",
+   "date": "2026-12-25",
+   "time": "20:20",
+   "src": "zakon",
+   "title": "Токаев поручил разработать отдельный закон о беспилотных системах",
+   "url": "https://www.zakon.kz/politika/6543359-tokaev-poruchil-razrabotat-otdelnyy-zakon-o-bespilotnykh-sistemakh.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "press:zakon:6543324",
    "kind": "press",
    "date": "2026-12-25",
@@ -4249,32 +4277,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-25T11:44:07.135Z",
+ "updatedAt": "2026-12-25T18:55:56.925Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-25T11:44:07.135Z"
+   "at": "2026-12-25T18:55:56.925Z"
   },
   "adilet": {
    "ok": true,
    "count": 87,
-   "at": "2026-12-25T11:44:07.135Z"
+   "at": "2026-12-25T18:55:56.925Z"
   },
   "legalacts": {
    "ok": true,
    "count": 9,
-   "at": "2026-12-25T11:44:07.135Z"
+   "at": "2026-12-25T18:55:56.925Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-25T11:44:07.135Z"
+   "at": "2026-12-25T18:55:56.925Z"
   },
   "zakon": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-25T11:44:07.135Z"
+   "at": "2026-12-25T18:55:56.925Z"
   }
  }
 }
