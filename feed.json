@@ -1,6 +1,17 @@
 {
  "items": [
   {
+   "id": "press:zakon:6543394",
+   "kind": "press",
+   "date": "2026-12-26",
+   "time": "09:52",
+   "src": "zakon",
+   "title": "Какие изменения в законодательстве произошли за рабочую неделю",
+   "url": "https://www.zakon.kz/pravo/6543394-kakie-izmeneniya-v-zakonodatelstve-proizoshli-za-rabochuyu-nedelyu.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "press:zakon:6543367",
    "kind": "press",
    "date": "2026-12-25",
@@ -4277,32 +4288,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-26T00:25:45.809Z",
+ "updatedAt": "2026-12-26T06:30:08.653Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-26T00:25:45.809Z"
+   "at": "2026-12-26T06:30:08.653Z"
   },
   "adilet": {
    "ok": true,
    "count": 87,
-   "at": "2026-12-26T00:25:45.809Z"
+   "at": "2026-12-26T06:30:08.653Z"
   },
   "legalacts": {
    "ok": true,
    "count": 9,
-   "at": "2026-12-26T00:25:45.809Z"
+   "at": "2026-12-26T06:30:08.653Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-26T00:25:45.809Z"
+   "at": "2026-12-26T06:30:08.653Z"
   },
   "zakon": {
    "ok": true,
-   "count": 11,
-   "at": "2026-12-26T00:25:45.809Z"
+   "count": 8,
+   "at": "2026-12-26T06:30:08.653Z"
   }
  }
 }
