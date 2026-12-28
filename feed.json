@@ -1,6 +1,21 @@
 {
  "items": [
   {
+   "id": "press:zakon:6543544",
+   "kind": "press",
+   "date": "2026-12-28",
+   "time": "12:14",
+   "src": "zakon",
+   "title": "Более 827 тысяч га земель бывшего Семипалатинского полигона вошли в зону ядерной безопасности",
+   "url": "https://www.zakon.kz/pravo/6543544-bolee-827-tysyach-ga-zemel-byvshego-semipalatinskogo-poligona-voshli-v-zonu-yadernoy-bezopasnosti.html",
+   "docs": [
+    "applications-06"
+   ],
+   "branches": [
+    "realty"
+   ]
+  },
+  {
    "id": "press:zakon:6543540",
    "kind": "press",
    "date": "2026-12-28",
@@ -4513,32 +4528,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-28T07:14:30.033Z",
+ "updatedAt": "2026-12-28T07:38:36.111Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-28T07:14:30.033Z"
+   "at": "2026-12-28T07:38:36.111Z"
   },
   "adilet": {
    "ok": true,
    "count": 93,
-   "at": "2026-12-28T07:14:30.033Z"
+   "at": "2026-12-28T07:38:36.111Z"
   },
   "legalacts": {
    "ok": true,
    "count": 7,
-   "at": "2026-12-28T07:14:30.033Z"
+   "at": "2026-12-28T07:38:36.111Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-28T07:14:30.033Z"
+   "at": "2026-12-28T07:38:36.111Z"
   },
   "zakon": {
    "ok": true,
-   "count": 6,
-   "at": "2026-12-28T07:14:30.033Z"
+   "count": 7,
+   "at": "2026-12-28T07:38:36.111Z"
   }
  }
 }
