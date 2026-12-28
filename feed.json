@@ -1,6 +1,135 @@
 {
  "items": [
   {
+   "id": "press:zakon:6543607",
+   "kind": "press",
+   "date": "2026-12-28",
+   "time": "19:59",
+   "src": "zakon",
+   "title": "Семейный конфликт закончился трагедией: пенсионер из СКО получил восемь лет тюрьмы",
+   "url": "https://www.zakon.kz/proisshestviia/6543607-semeynyy-konflikt-zakonchilsya-tragediey-pensioner-iz-sko-poluchil-vosem-let-tyurmy.html",
+   "docs": [
+    "civil-05",
+    "civil-06",
+    "corporate-11",
+    "corporate-10"
+   ],
+   "branches": [
+    "family"
+   ]
+  },
+  {
+   "id": "press:zakon:6543592",
+   "kind": "press",
+   "date": "2026-12-28",
+   "time": "18:17",
+   "src": "zakon",
+   "title": "Пенсионер пытался \"подкупить\" полицейского за 5 тысяч теңге, чтобы избежать штрафа",
+   "url": "https://www.zakon.kz/obshestvo/6543592-pensioner-pytalsya-podkupit-politseyskogo-za-5-tysyach-tege-chtoby-izbezhat-shtrafa.html",
+   "docs": [
+    "complaints-03"
+   ],
+   "branches": [
+    "admin"
+   ]
+  },
+  {
+   "id": "press:zakon:6543588",
+   "kind": "press",
+   "date": "2026-12-28",
+   "time": "17:51",
+   "src": "zakon",
+   "title": "Жительница Астаны пожаловалась на штраф за езду по автобусной полосе и запустила цепочку наказаний",
+   "url": "https://www.zakon.kz/obshestvo/6543588-zhitelnitsa-astany-pozhalovalas-na-shtraf-za-ezdu-po-avtobusnoy-polose-i-zapustila-tsepochku-nakazaniy.html",
+   "docs": [
+    "complaints-03"
+   ],
+   "branches": [
+    "admin"
+   ]
+  },
+  {
+   "id": "press:zakon:6543586",
+   "kind": "press",
+   "date": "2026-12-28",
+   "time": "17:21",
+   "src": "zakon",
+   "title": "Полиция Астаны попросила водителей мыть машины и предупредила о штрафах",
+   "url": "https://www.zakon.kz/obshestvo/6543586-politsiya-astany-poprosila-voditeley-myt-mashiny-i-predupredila-o-shtrafakh.html",
+   "docs": [
+    "complaints-03"
+   ],
+   "branches": [
+    "admin"
+   ]
+  },
+  {
+   "id": "press:zakon:6543582",
+   "kind": "press",
+   "date": "2026-12-28",
+   "time": "16:29",
+   "src": "zakon",
+   "title": "Как трансформируются налоговое и таможенное администрирование Казахстана",
+   "url": "https://www.zakon.kz/obshestvo/6543582-kak-transformiruyutsya-nalogovoe-i-tamozhennoe-administrirovanie-kazakhstana.html",
+   "docs": [
+    "complaints-02"
+   ],
+   "branches": [
+    "tax"
+   ]
+  },
+  {
+   "id": "press:zakon:6543580",
+   "kind": "press",
+   "date": "2026-12-28",
+   "time": "16:14",
+   "src": "zakon",
+   "title": "Проекты модернизации в сфере ЖКХ: внесены изменения",
+   "url": "https://www.zakon.kz/pravo/6543580-proekty-modernizatsii-v-sfere-zhkkh-vneseny-izmeneniya.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543570",
+   "kind": "press",
+   "date": "2026-12-28",
+   "time": "15:20",
+   "src": "zakon",
+   "title": "Обновлены правила проведения дистанционных медуслуг",
+   "url": "https://www.zakon.kz/pravo/6543570-obnovleny-pravila-provedeniya-distantsionnykh-meduslug.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543564",
+   "kind": "press",
+   "date": "2026-12-28",
+   "time": "14:24",
+   "src": "zakon",
+   "title": "Обновлены правила разработки лекарственных формуляров организаций здравоохранения",
+   "url": "https://www.zakon.kz/pravo/6543564-obnovleny-pravila-razrabotki-lekarstvennykh-formulyarov-organizatsiy-zdravookhraneniya.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543549",
+   "kind": "press",
+   "date": "2026-12-28",
+   "time": "12:46",
+   "src": "zakon",
+   "title": "Утверждены правила ликвидации стихийных свалок",
+   "url": "https://www.zakon.kz/pravo/6543549-utverzhdeny-pravila-likvidatsii-stikhiynykh-svalok.html",
+   "docs": [
+    "applications-03",
+    "applications-04",
+    "notices-13"
+   ],
+   "branches": [
+    "corp",
+    "admin"
+   ]
+  },
+  {
    "id": "press:zakon:6543544",
    "kind": "press",
    "date": "2026-12-28",
@@ -189,6 +318,19 @@
     "finance",
     "crim"
    ]
+  },
+  {
+   "id": "bill:2026-12-28:О ратификации Протокола о внесении изменения в Договор о Евр",
+   "kind": "bill",
+   "date": "2026-12-28",
+   "src": "quryltai",
+   "title": "О ратификации Протокола о внесении изменения в Договор о Евразийском экономическом союзе от 29 мая 2014 года в части нераспространения его положений по зачислению и распределению сумм ввозных таможенных пошлин на правоотношения, возникшие в сфере недропользования в Республике Казахстан по контрактам, заключенным до 1 июля 2010 года",
+   "titleKk": "2014 жылғы 29 мамырдағы Еуразиялық экономикалық одақ туралы шартқа оның кедендік әкелу баждарының сомаларын есепке жатқызу және бөлу жөніндегі ережелерін 2010 жылғы 1 шілдеге дейін жасалған келісімшарттар бойынша Қазақстан Республикасында жер қойнауын пайдалану саласында туындаған құқықтық қатынастарға қолданбау бөлігінде өзгеріс енгізу туралы хаттаманы ратификациялау туралы",
+   "status": "На рассмотрении",
+   "statusKk": "Құрылтайдың қарауында",
+   "url": "https://quryltai.kz/ru/all-bill/92",
+   "docs": [],
+   "branches": []
   },
   {
    "id": "press:zakon:6543427",
@@ -2763,7 +2905,7 @@
    "titleKk": "Орталық органдар арасындағы халықаралық құқықтық ынтымақтастық туралы сұрау салуларды электрондық беру туралы шартты ратификациялау туралы",
    "status": "На рассмотрении",
    "statusKk": "Құрылтайдың қарауында",
-   "url": "https://quryltai.kz/ru/all-bill/86",
+   "url": "https://quryltai.kz/ru/all-bill",
    "docs": [],
    "branches": []
   },
@@ -4528,32 +4670,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-28T07:38:36.111Z",
+ "updatedAt": "2026-12-28T19:20:48.097Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-28T07:38:36.111Z"
+   "at": "2026-12-28T19:20:48.097Z"
   },
   "adilet": {
    "ok": true,
    "count": 93,
-   "at": "2026-12-28T07:38:36.111Z"
+   "at": "2026-12-28T19:20:48.097Z"
   },
   "legalacts": {
    "ok": true,
-   "count": 7,
-   "at": "2026-12-28T07:38:36.111Z"
+   "count": 8,
+   "at": "2026-12-28T19:20:48.097Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-28T07:38:36.111Z"
+   "at": "2026-12-28T19:20:48.097Z"
   },
   "zakon": {
    "ok": true,
-   "count": 7,
-   "at": "2026-12-28T07:38:36.111Z"
+   "count": 15,
+   "at": "2026-12-28T19:20:48.097Z"
   }
  }
 }
