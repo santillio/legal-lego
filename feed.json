@@ -1,6 +1,89 @@
 {
  "items": [
   {
+   "id": "press:zakon:6543674",
+   "kind": "press",
+   "date": "2026-12-29",
+   "time": "12:35",
+   "src": "zakon",
+   "title": "Что изменится в жизни казахстанцев с января 2027 года",
+   "url": "https://www.zakon.kz/pravo/6543674-chto-izmenitsya-v-zhizni-kazakhstantsev-s-yanvarya-2027-goda.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543662",
+   "kind": "press",
+   "date": "2026-12-29",
+   "time": "11:37",
+   "src": "zakon",
+   "title": "Маркировку медицинских изделий в Казахстане начнут с марта 2027 года",
+   "url": "https://www.zakon.kz/obshestvo/6543662-markirovku-meditsinskikh-izdeliy-v-kazakhstane-nachnut-s-marta-2027-goda.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543651",
+   "kind": "press",
+   "date": "2026-12-29",
+   "time": "10:52",
+   "src": "zakon",
+   "title": "Казахстанцам планируют упростить запись к врачам в 2027 году",
+   "url": "https://www.zakon.kz/obshestvo/6543651-kazakhstantsam-planiruyut-uprostit-zapis-k-vracham-v-2027-godu.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543646",
+   "kind": "press",
+   "date": "2026-12-29",
+   "time": "10:34",
+   "src": "zakon",
+   "title": "В Казахстане планируют полностью отказаться от старого формата ЦОНов",
+   "url": "https://www.zakon.kz/obshestvo/6543646-v-kazakhstane-planiruyut-polnostyu-otkazatsya-ot-starogo-formata-tsonov.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543638",
+   "kind": "press",
+   "date": "2026-12-29",
+   "time": "09:27",
+   "src": "zakon",
+   "title": "Пиво в банках начнут маркировать в Казахстане: что важно знать производителям и импортерам с 1 января",
+   "url": "https://www.zakon.kz/obshestvo/6543638-pivo-v-bankakh-nachnut-markirovat-v-kazakhstane-chto-vazhno-znat-proizvoditelyam-i-importeram-s-1-yanvarya.html",
+   "docs": [
+    "claims-09",
+    "complaints-10",
+    "claims-10"
+   ],
+   "branches": [
+    "finance"
+   ]
+  },
+  {
+   "id": "press:zakon:6543636",
+   "kind": "press",
+   "date": "2026-12-29",
+   "time": "09:08",
+   "src": "zakon",
+   "title": "Для производственного совета по охране труда утвердили типовое положение",
+   "url": "https://www.zakon.kz/pravo/6543636-dlya-proizvodstvennogo-soveta-po-okhrane-truda-utverdili-tipovoe-polozhenie.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543635",
+   "kind": "press",
+   "date": "2026-12-29",
+   "time": "08:56",
+   "src": "zakon",
+   "title": "Что нельзя делать в гаражах и паркингах Казахстана: список запретов",
+   "url": "https://www.zakon.kz/obshestvo/6543635-chto-nelzya-delat-v-garazhakh-i-parkingakh-kazakhstana-spisok-zapretov.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "act:P2600001161",
    "kind": "act",
    "date": "2026-12-29",
@@ -4731,32 +4814,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-29T03:09:31.548Z",
+ "updatedAt": "2026-12-29T07:52:08.644Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-29T03:09:31.548Z"
+   "at": "2026-12-29T07:52:08.644Z"
   },
   "adilet": {
    "ok": true,
    "count": 97,
-   "at": "2026-12-29T03:09:31.548Z"
+   "at": "2026-12-29T07:52:08.644Z"
   },
   "legalacts": {
    "ok": true,
    "count": 8,
-   "at": "2026-12-29T03:09:31.548Z"
+   "at": "2026-12-29T07:52:08.644Z"
   },
   "quryltai": {
    "ok": true,
    "count": 10,
-   "at": "2026-12-29T03:09:31.548Z"
+   "at": "2026-12-29T07:52:08.644Z"
   },
   "zakon": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-29T03:09:31.548Z"
+   "at": "2026-12-29T07:52:08.644Z"
   }
  }
 }
