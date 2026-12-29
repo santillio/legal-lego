@@ -1,6 +1,119 @@
 {
  "items": [
   {
+   "id": "press:zakon:6543718",
+   "kind": "press",
+   "date": "2026-12-29",
+   "time": "16:20",
+   "src": "zakon",
+   "title": "Налоговый календарь на январь 2027 года: когда платить налоги и представлять отчетность",
+   "url": "https://www.zakon.kz/finansy/6543718-nalogovyy-kalendar-na-yanvar-2027-goda-kogda-platit-nalogi-i-predstavlyat-otchetnost.html",
+   "docs": [
+    "complaints-02"
+   ],
+   "branches": [
+    "tax"
+   ]
+  },
+  {
+   "id": "press:zakon:6543715",
+   "kind": "press",
+   "date": "2026-12-29",
+   "time": "16:10",
+   "src": "zakon",
+   "title": "Данные 15 миллионов казахстанцев в даркнете: чем закончилось расследование",
+   "url": "https://www.zakon.kz/obshestvo/6543715-dannye-15-millionov-kazakhstantsev-v-darknete-chem-zakonchilos-rassledovanie.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543712",
+   "kind": "press",
+   "date": "2026-12-29",
+   "time": "16:00",
+   "src": "zakon",
+   "title": "Фейерверк в новогоднюю ночь: ждет ли казахстанцев штраф",
+   "url": "https://www.zakon.kz/obshestvo/6543712-feyerverk-v-novogodnyuyu-noch-zhdet-li-kazakhstantsev-shtraf.html",
+   "docs": [
+    "complaints-03"
+   ],
+   "branches": [
+    "admin"
+   ]
+  },
+  {
+   "id": "press:zakon:6543711",
+   "kind": "press",
+   "date": "2026-12-29",
+   "time": "15:54",
+   "src": "zakon",
+   "title": "Станут ли казахстанцы больше платить за мобильную связь и интернет с 1 января",
+   "url": "https://www.zakon.kz/obshestvo/6543711-stanut-li-kazakhstantsy-bolshe-platit-za-mobilnuyu-svyaz-i-internet-s-1-yanvarya.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543703",
+   "kind": "press",
+   "date": "2026-12-29",
+   "time": "15:14",
+   "src": "zakon",
+   "title": "Утверждены правила предоставления отчетов по анализу и безопасности пунктов хранения радиоактивных отходов",
+   "url": "https://www.zakon.kz/pravo/6543703-utverzhdeny-pravila-predostavleniya-otchetov-po-analizu-i-bezopasnosti-punktov-khraneniya-radioaktivnykh-otkhodov.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543700",
+   "kind": "press",
+   "date": "2026-12-29",
+   "time": "14:59",
+   "src": "zakon",
+   "title": "Утверждены антикоррупционные стандарты АЗРК",
+   "url": "https://www.zakon.kz/pravo/6543700-utverzhdeny-antikorruptsionnye-standarty-azrk.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543334",
+   "kind": "press",
+   "date": "2026-12-29",
+   "time": "14:57",
+   "src": "zakon",
+   "title": "Новые правила для пауэрбанков в самолетах: что запретят казахстанцам с 1 января 2027 года",
+   "url": "https://www.zakon.kz/obshestvo/6543334-novye-pravila-dlya-pauerbankov-v-samoletakh-chto-zapretyat-kazakhstantsam-s-1-yanvarya-2027-goda.html",
+   "docs": [
+    "claims-09",
+    "complaints-10",
+    "claims-10"
+   ],
+   "branches": [
+    "finance"
+   ]
+  },
+  {
+   "id": "press:zakon:6543695",
+   "kind": "press",
+   "date": "2026-12-29",
+   "time": "14:25",
+   "src": "zakon",
+   "title": "Изменились требования по предупреждению ЧС",
+   "url": "https://www.zakon.kz/pravo/6543695-izmenilis-trebovaniya-po-preduprezhdeniyu-chs.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543679",
+   "kind": "press",
+   "date": "2026-12-29",
+   "time": "12:57",
+   "src": "zakon",
+   "title": "Обновлены правила сбора и хранения служебной информации операторами связи",
+   "url": "https://www.zakon.kz/pravo/6543679-obnovleny-pravila-sbora-i-khraneniya-sluzhebnoy-informatsii-operatorami-svyazi.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "press:zakon:6543674",
    "kind": "press",
    "date": "2026-12-29",
@@ -140,6 +253,101 @@
    "type": "Акт Министерства или ведомства",
    "adopted": "2026-12-24",
    "url": "https://adilet.zan.kz/rus/docs/V2600040696",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "bill:2026-12-29:О внесении изменений в Кодекс Республики Казахстан «О недрах",
+   "kind": "bill",
+   "date": "2026-12-29",
+   "src": "quryltai",
+   "title": "О внесении изменений в Кодекс Республики Казахстан «О недрах и недропользовании»",
+   "titleKk": "«Жер қойнауы және жер қойнауын пайдалану туралы» Қазақстан Республикасының Кодексіне өзгерістер енгізу туралы",
+   "status": "На рассмотрении",
+   "statusKk": "Құрылтайдың қарауында",
+   "url": "https://quryltai.kz/ru/all-bill/97",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "bill:2026-12-29:О внесении изменений и дополнений в некоторые законы Республ",
+   "kind": "bill",
+   "date": "2026-12-29",
+   "src": "quryltai",
+   "title": "О внесении изменений и дополнений в некоторые законы Республики Казахстан по вопросам регулирования и развития рынка страхования",
+   "titleKk": "Қазақстан Республикасының кейбір заңдарына сақтандыру нарығын реттеу және дамыту мәселелері бойынша өзгерістер мен толықтырулар енгізу туралы",
+   "status": "На рассмотрении",
+   "statusKk": "Құрылтайдың қарауында",
+   "url": "https://quryltai.kz/ru/all-bill/96",
+   "docs": [
+    "claims-11"
+   ],
+   "branches": [
+    "finance"
+   ]
+  },
+  {
+   "id": "bill:2026-12-29:О внесении изменений и дополнений в Уголовный кодекс Республ",
+   "kind": "bill",
+   "date": "2026-12-29",
+   "src": "quryltai",
+   "title": "О внесении изменений и дополнений в Уголовный кодекс Республики Казахстан, Уголовно-процессуальный кодекс Республики Казахстан и Кодекс Республики Казахстан об административных правонарушениях",
+   "titleKk": "Қазақстан Республикасының Қылмыстық кодексіне, Қазақстан Республикасының Қылмыстық-процестік кодексіне және Қазақстан Республикасының Әкімшілік құқық бұзушылық туралы кодексіне өзгерістер мен толықтырулар енгізу туралы",
+   "status": "На рассмотрении",
+   "statusKk": "Құрылтайдың қарауында",
+   "url": "https://quryltai.kz/ru/all-bill/98",
+   "docs": [
+    "complaints-03",
+    "criminal-01",
+    "criminal-02",
+    "criminal-05"
+   ],
+   "branches": [
+    "admin",
+    "crim"
+   ]
+  },
+  {
+   "id": "bill:2026-12-29:О рынке капитала",
+   "kind": "bill",
+   "date": "2026-12-29",
+   "src": "quryltai",
+   "title": "О рынке капитала",
+   "titleKk": "Капитал нарығы туралы",
+   "status": "На рассмотрении",
+   "statusKk": "Құрылтайдың қарауында",
+   "url": "https://quryltai.kz/ru/all-bill/95",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "bill:2026-12-29:О рынке страхования",
+   "kind": "bill",
+   "date": "2026-12-29",
+   "src": "quryltai",
+   "title": "О рынке страхования",
+   "titleKk": "Сақтандыру нарығы туралы",
+   "status": "На рассмотрении",
+   "statusKk": "Құрылтайдың қарауында",
+   "url": "https://quryltai.kz/ru/all-bill/93",
+   "docs": [
+    "claims-11"
+   ],
+   "branches": [
+    "finance"
+   ]
+  },
+  {
+   "id": "draft:15972415",
+   "kind": "draft",
+   "date": "2026-12-29",
+   "src": "legalacts",
+   "titleKk": "««Қазақстан Республикасының халықаралық қатынастағы автомобильмен тасымалдауларында рұқсат беру жүйесін қолдану қағидаларын бекіту туралы» Қазақстан Республикасы Инвестициялар және даму министрінің міндетін атқарушының 2015 жылғы 27 наурыздағы № 353 бұйрығына өзгеріс енгізу туралы»",
+   "tlang": "kk",
+   "org": "Қазақстан Республикасының Көлік министрлігі",
+   "type": "Бұйрық",
+   "until": "2027-01-18",
+   "url": "https://legalacts.egov.kz/npa/view?id=15972415",
    "docs": [],
    "branches": []
   },
@@ -472,7 +680,7 @@
    "titleKk": "2014 жылғы 29 мамырдағы Еуразиялық экономикалық одақ туралы шартқа оның кедендік әкелу баждарының сомаларын есепке жатқызу және бөлу жөніндегі ережелерін 2010 жылғы 1 шілдеге дейін жасалған келісімшарттар бойынша Қазақстан Республикасында жер қойнауын пайдалану саласында туындаған құқықтық қатынастарға қолданбау бөлігінде өзгеріс енгізу туралы хаттаманы ратификациялау туралы",
    "status": "На рассмотрении",
    "statusKk": "Құрылтайдың қарауында",
-   "url": "https://quryltai.kz/ru/all-bill/92",
+   "url": "https://quryltai.kz/ru/all-bill",
    "docs": [],
    "branches": []
   },
@@ -1262,7 +1470,7 @@
    "titleKk": "«Астана Хаб» инновациялық кластері туралы» Қазақстан Республикасының Заңына жер қойнауын пайдаланушылардың цифрландыру жобаларын қаржыландыру мәселелері бойынша өзгерістер мен толықтырулар енгізу туралы (депутаттар бастамашы болған)",
    "status": "На рассмотрении",
    "statusKk": "Құрылтайдың қарауында",
-   "url": "https://quryltai.kz/ru/all-bill/90",
+   "url": "https://quryltai.kz/ru/all-bill",
    "docs": [],
    "branches": []
   },
@@ -1275,7 +1483,7 @@
    "titleKk": "«Жер қойнауы және жер қойнауын пайдалану туралы» Қазақстан Республикасының Кодексіне жер қойнауын пайдалану саласындағы цифрландыру мәселелері бойынша өзгерістер мен толықтырулар енгізу туралы (депутаттар бастамашы болған)",
    "status": "На рассмотрении",
    "statusKk": "Құрылтайдың қарауында",
-   "url": "https://quryltai.kz/ru/all-bill/89",
+   "url": "https://quryltai.kz/ru/all-bill",
    "docs": [],
    "branches": []
   },
@@ -1288,7 +1496,7 @@
    "titleKk": "Қазақстан Республикасының кейбір заңнамалық актілеріне цифрландыру мәселелері бойынша өзгерістер мен толықтырулар енгізу туралы (депутаттар бастамашы болған)",
    "status": "На рассмотрении",
    "statusKk": "Құрылтайдың қарауында",
-   "url": "https://quryltai.kz/ru/all-bill/91",
+   "url": "https://quryltai.kz/ru/all-bill/96",
    "docs": [],
    "branches": []
   },
@@ -1595,7 +1803,7 @@
    "titleKk": "Қазақстан Республикасының Үкіметі мен Түркия Республикасының Үкіметі арасындағы мәдени орталықтар құру, олардың жұмыс істеуі және қызметі туралы келісімді ратификациялау туралы",
    "status": "На рассмотрении",
    "statusKk": "Құрылтайдың қарауында",
-   "url": "https://quryltai.kz/ru/all-bill/87",
+   "url": "https://quryltai.kz/ru/all-bill",
    "docs": [],
    "branches": []
   },
@@ -4814,32 +5022,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-29T07:52:08.644Z",
+ "updatedAt": "2026-12-29T12:57:14.433Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-29T07:52:08.644Z"
+   "at": "2026-12-29T12:57:14.433Z"
   },
   "adilet": {
    "ok": true,
    "count": 97,
-   "at": "2026-12-29T07:52:08.644Z"
+   "at": "2026-12-29T12:57:14.433Z"
   },
   "legalacts": {
    "ok": true,
    "count": 8,
-   "at": "2026-12-29T07:52:08.644Z"
+   "at": "2026-12-29T12:57:14.433Z"
   },
   "quryltai": {
    "ok": true,
-   "count": 10,
-   "at": "2026-12-29T07:52:08.644Z"
+   "count": 12,
+   "at": "2026-12-29T12:57:14.433Z"
   },
   "zakon": {
    "ok": true,
-   "count": 12,
-   "at": "2026-12-29T07:52:08.644Z"
+   "count": 16,
+   "at": "2026-12-29T12:57:14.433Z"
   }
  }
 }
