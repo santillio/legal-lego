@@ -1,6 +1,17 @@
 {
  "items": [
   {
+   "id": "press:zakon:6543749",
+   "kind": "press",
+   "date": "2026-12-29",
+   "time": "23:12",
+   "src": "zakon",
+   "title": "Марля в теле девять месяцев: чем закончилась история роженицы из Алматы",
+   "url": "https://www.zakon.kz/obshestvo/6543749-marlya-v-tele-devyat-mesyatsev-chem-zakonchilas-istoriya-rozhenitsy-iz-almaty.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "press:zakon:6543718",
    "kind": "press",
    "date": "2026-12-29",
@@ -1830,7 +1841,7 @@
    "tlang": "kk",
    "org": "ҚР Жасанды интеллект және цифрлық даму министрлігі",
    "type": "Бұйрық",
-   "until": "2027-01-12",
+   "until": "2027-01-15",
    "url": "https://legalacts.egov.kz/npa/view?id=15969255",
    "docs": [],
    "branches": []
@@ -5022,32 +5033,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-29T12:57:14.433Z",
+ "updatedAt": "2026-12-29T22:20:43.681Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-29T12:57:14.433Z"
+   "at": "2026-12-29T22:20:43.681Z"
   },
   "adilet": {
    "ok": true,
    "count": 97,
-   "at": "2026-12-29T12:57:14.433Z"
+   "at": "2026-12-29T22:20:43.681Z"
   },
   "legalacts": {
    "ok": true,
    "count": 8,
-   "at": "2026-12-29T12:57:14.433Z"
+   "at": "2026-12-29T22:20:43.681Z"
   },
   "quryltai": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-29T12:57:14.433Z"
+   "at": "2026-12-29T22:20:43.681Z"
   },
   "zakon": {
    "ok": true,
-   "count": 16,
-   "at": "2026-12-29T12:57:14.433Z"
+   "count": 12,
+   "at": "2026-12-29T22:20:43.681Z"
   }
  }
 }
