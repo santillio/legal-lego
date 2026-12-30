@@ -1,6 +1,92 @@
 {
  "items": [
   {
+   "id": "press:zakon:6543855",
+   "kind": "press",
+   "date": "2026-12-30",
+   "time": "19:59",
+   "src": "zakon",
+   "title": "Пять участков дорог перекроют и изменят в Астане с Нового года – что важно знать водителям",
+   "url": "https://www.zakon.kz/obshestvo/6543855-pyat-uchastkov-dorog-perekroyut-i-izmenyat-v-astane-s-novogo-goda--chto-vazhno-znat-voditelyam.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543856",
+   "kind": "press",
+   "date": "2026-12-30",
+   "time": "19:23",
+   "src": "zakon",
+   "title": "Девять охотников оштрафовали за нарушение правил в Мангистау",
+   "url": "https://www.zakon.kz/proisshestviia/6543856-devyat-okhotnikov-oshtrafovali-za-narushenie-pravil-v-mangistau.html",
+   "docs": [
+    "complaints-03"
+   ],
+   "branches": [
+    "admin"
+   ]
+  },
+  {
+   "id": "press:zakon:6543840",
+   "kind": "press",
+   "date": "2026-12-30",
+   "time": "16:55",
+   "src": "zakon",
+   "title": "Казахстан утвердил план запусков космических аппаратов с космодрома \"Байконур\" на 2027 год",
+   "url": "https://www.zakon.kz/pravo/6543840-kazakhstan-utverdil-plan-zapuskov-kosmicheskikh-apparatov-s-kosmodroma-baykonur-na-2027-god.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543837",
+   "kind": "press",
+   "date": "2026-12-30",
+   "time": "16:09",
+   "src": "zakon",
+   "title": "С 1 января в Алматы два автобуса изменят схемы движения: названы номера маршрутов",
+   "url": "https://www.zakon.kz/obshestvo/6543837-s-1-yanvarya-v-almaty-dva-avtobusa-izmenyat-skhemy-dvizheniya-nazvany-nomera-marshrutov.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543834",
+   "kind": "press",
+   "date": "2026-12-30",
+   "time": "16:02",
+   "src": "zakon",
+   "title": "Обновлены правила приобретения товаров у казахстанских производителей",
+   "url": "https://www.zakon.kz/pravo/6543834-obnovleny-pravila-priobreteniya-tovarov-u-kazakhstanskikh-proizvoditeley.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543824",
+   "kind": "press",
+   "date": "2026-12-30",
+   "time": "15:04",
+   "src": "zakon",
+   "title": "Лицензирование экспорта рыбы: обновлены правила",
+   "url": "https://www.zakon.kz/pravo/6543824-litsenzirovanie-eksporta-ryby-obnovleny-pravila--.html",
+   "docs": [
+    "applications-16",
+    "notices-14"
+   ],
+   "branches": [
+    "admin"
+   ]
+  },
+  {
+   "id": "press:zakon:6543807",
+   "kind": "press",
+   "date": "2026-12-30",
+   "time": "13:12",
+   "src": "zakon",
+   "title": "Четыре рюмки и выключенные фары: корпоратив для казахстанца закончился лишением свободы и прав на 7 лет",
+   "url": "https://www.zakon.kz/obshestvo/6543807-chetyre-ryumki-i-vyklyuchennye-fary-korporativ-dlya-kazakhstantsa-zakonchilsya-lisheniem-svobody-i-prav-na-7-let.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "press:zakon:6543799",
    "kind": "press",
    "date": "2026-12-30",
@@ -220,6 +306,19 @@
    "branches": []
   },
   {
+   "id": "bill:2026-12-30:О ратификации Соглашения между Республикой Казахстан и Госуд",
+   "kind": "bill",
+   "date": "2026-12-30",
+   "src": "quryltai",
+   "title": "О ратификации Соглашения между Республикой Казахстан и Государством Катар о передаче осужденных лиц",
+   "titleKk": "Қазақстан Республикасы мен Қатар Мемлекеті арасындағы сотталған адамдарды беру туралы келісімді ратификациялау туралы",
+   "status": "На рассмотрении",
+   "statusKk": "Құрылтайдың қарауында",
+   "url": "https://quryltai.kz/ru/all-bill/99",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "draft:15971277",
    "kind": "draft",
    "date": "2026-12-30",
@@ -230,6 +329,20 @@
    "type": "Бұйрық",
    "until": "2027-01-19",
    "url": "https://legalacts.egov.kz/npa/view?id=15971277",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "draft:15973036",
+   "kind": "draft",
+   "date": "2026-12-30",
+   "src": "legalacts",
+   "titleKk": "«Мемлекеттік статистикалық қызмет саласындағы ұйымдар басшыларының және мамандарының лауазымдарының үлгілік біліктілік сипаттамаларын бекіту туралы» Қазақстан Республикасы Ұлттық экономика министрінің 2018 жылғы 3 наурыздағы № 92 бұйрығына өзгеріс енгізу туралы» Қазақстан Республикасы Президентінің кеңесшісі -Стратегиялық жоспарлау және реформалар агенттігі Төрағасының бұйрық жобасы (бұдан әрі – Бұйрық жобасы)",
+   "tlang": "kk",
+   "org": "Ұлттық статистика бюросы",
+   "type": "Бұйрық",
+   "until": "2027-01-19",
+   "url": "https://legalacts.egov.kz/npa/view?id=15973036",
    "docs": [],
    "branches": []
   },
@@ -573,7 +686,7 @@
    "titleKk": "Сақтандыру нарығы туралы",
    "status": "На рассмотрении",
    "statusKk": "Құрылтайдың қарауында",
-   "url": "https://quryltai.kz/ru/all-bill/93",
+   "url": "https://quryltai.kz/ru/all-bill",
    "docs": [
     "claims-11"
    ],
@@ -5266,32 +5379,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-30T07:31:41.042Z",
+ "updatedAt": "2026-12-30T17:16:36.986Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-30T07:31:41.042Z"
+   "at": "2026-12-30T17:16:36.986Z"
   },
   "adilet": {
    "ok": true,
    "count": 105,
-   "at": "2026-12-30T07:31:41.042Z"
+   "at": "2026-12-30T17:16:36.986Z"
   },
   "legalacts": {
    "ok": true,
    "count": 9,
-   "at": "2026-12-30T07:31:41.042Z"
+   "at": "2026-12-30T17:16:36.986Z"
   },
   "quryltai": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-30T07:31:41.042Z"
+   "at": "2026-12-30T17:16:36.986Z"
   },
   "zakon": {
    "ok": true,
-   "count": 14,
-   "at": "2026-12-30T07:31:41.042Z"
+   "count": 15,
+   "at": "2026-12-30T17:16:36.986Z"
   }
  }
 }
