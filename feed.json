@@ -1,6 +1,32 @@
 {
  "items": [
   {
+   "id": "press:zakon:6543799",
+   "kind": "press",
+   "date": "2026-12-30",
+   "time": "12:17",
+   "src": "zakon",
+   "title": "Уточнены правила использования воздушного пространства Казахстана",
+   "url": "https://www.zakon.kz/pravo/6543799-utochneny-pravila-ispolzovaniya-vozdushnogo-prostranstva-kazakhstana.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543797",
+   "kind": "press",
+   "date": "2026-12-30",
+   "time": "12:02",
+   "src": "zakon",
+   "title": "Еще один штраф предлагают ввести депутаты в Казахстане",
+   "url": "https://www.zakon.kz/obshestvo/6543797-eshche-odin-shtraf-predlagayut-vvesti-deputaty-v-kazakhstane.html",
+   "docs": [
+    "complaints-03"
+   ],
+   "branches": [
+    "admin"
+   ]
+  },
+  {
    "id": "press:zakon:6543788",
    "kind": "press",
    "date": "2026-12-30",
@@ -5240,32 +5266,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-30T07:00:58.406Z",
+ "updatedAt": "2026-12-30T07:31:41.042Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-30T07:00:58.406Z"
+   "at": "2026-12-30T07:31:41.042Z"
   },
   "adilet": {
    "ok": true,
    "count": 105,
-   "at": "2026-12-30T07:00:58.406Z"
+   "at": "2026-12-30T07:31:41.042Z"
   },
   "legalacts": {
    "ok": true,
    "count": 9,
-   "at": "2026-12-30T07:00:58.406Z"
+   "at": "2026-12-30T07:31:41.042Z"
   },
   "quryltai": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-30T07:00:58.406Z"
+   "at": "2026-12-30T07:31:41.042Z"
   },
   "zakon": {
    "ok": true,
    "count": 14,
-   "at": "2026-12-30T07:00:58.406Z"
+   "at": "2026-12-30T07:31:41.042Z"
   }
  }
 }
