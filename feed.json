@@ -1,6 +1,55 @@
 {
  "items": [
   {
+   "id": "press:zakon:6543942",
+   "kind": "press",
+   "date": "2026-12-31",
+   "time": "17:39",
+   "src": "zakon",
+   "title": "Какие изменения в законодательстве произошли за рабочую неделю",
+   "url": "https://www.zakon.kz/pravo/6543942-kakie-izmeneniya-v-zakonodatelstve-proizoshli-za-rabochuyu-nedelyu.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543936",
+   "kind": "press",
+   "date": "2026-12-31",
+   "time": "16:31",
+   "src": "zakon",
+   "title": "Как отказаться от соцпособий по инвалидности и потере кормильца",
+   "url": "https://www.zakon.kz/pravo/6543936-kak-otkazatsya-ot-sotsposobiy-po-invalidnosti-i-potere-kormiltsa.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543919",
+   "kind": "press",
+   "date": "2026-12-31",
+   "time": "12:38",
+   "src": "zakon",
+   "title": "Государственные услуги в социально-трудовой сфере: внесены изменения",
+   "url": "https://www.zakon.kz/pravo/6543919-gosudarstvennye-uslugi-v-sotsialnotrudovoy-sfere-vneseny-izmeneniya.html",
+   "docs": [
+    "claims-17",
+    "corporate-07",
+    "civil-04",
+    "applications-12",
+    "corporate-08",
+    "notices-08",
+    "notices-09",
+    "applications-13",
+    "applications-01",
+    "applications-16",
+    "complaints-01",
+    "complaints-06"
+   ],
+   "branches": [
+    "labor",
+    "admin"
+   ]
+  },
+  {
    "id": "press:zakon:6543916",
    "kind": "press",
    "date": "2026-12-31",
@@ -140,6 +189,24 @@
    ],
    "branches": [
     "tax"
+   ]
+  },
+  {
+   "id": "draft:15973517",
+   "kind": "draft",
+   "date": "2026-12-31",
+   "src": "legalacts",
+   "titleKk": "Тегін медициналық көмектің кепілдік берілген көлемі шеңберінде және міндетті әлеуметтік медициналық сақтандыру жүйесінде ұсынылатын медициналық қызметтерге тарифтерді бекіту туралы» Қазақстан Республикасы Денсаулық сақтау министрінің міндетін атқарушының 2020 жылғы 30 қазандағы № ҚР ДСМ-170/2020 бұйрығына өзгерістер енгізу туралы",
+   "tlang": "kk",
+   "org": "ҚР Денсаулық сақтау министрлігі",
+   "type": "Бұйрық",
+   "until": "2027-01-20",
+   "url": "https://legalacts.egov.kz/npa/view?id=15973517",
+   "docs": [
+    "claims-11"
+   ],
+   "branches": [
+    "finance"
    ]
   },
   {
@@ -5522,32 +5589,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-31T07:35:31.665Z",
+ "updatedAt": "2026-12-31T16:39:40.790Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-31T07:35:31.665Z"
+   "at": "2026-12-31T16:39:40.790Z"
   },
   "adilet": {
    "ok": true,
    "count": 107,
-   "at": "2026-12-31T07:35:31.665Z"
+   "at": "2026-12-31T16:39:40.790Z"
   },
   "legalacts": {
    "ok": true,
-   "count": 9,
-   "at": "2026-12-31T07:35:31.665Z"
+   "count": 10,
+   "at": "2026-12-31T16:39:40.790Z"
   },
   "quryltai": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-31T07:35:31.665Z"
+   "at": "2026-12-31T16:39:40.790Z"
   },
   "zakon": {
    "ok": true,
-   "count": 12,
-   "at": "2026-12-31T07:35:31.665Z"
+   "count": 9,
+   "at": "2026-12-31T16:39:40.790Z"
   }
  }
 }
