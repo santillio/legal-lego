@@ -1,6 +1,94 @@
 {
  "items": [
   {
+   "id": "press:zakon:6543916",
+   "kind": "press",
+   "date": "2026-12-31",
+   "time": "11:50",
+   "src": "zakon",
+   "title": "Обновлены действия государственного оперативного центра кибербезопасности при выявлении угроз",
+   "url": "https://www.zakon.kz/pravo/6543916-obnovleny-deystviya-gosudarstvennogo-operativnogo-tsentra-kiberbezopasnosti-pri-vyyavlenii-ugroz.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543911",
+   "kind": "press",
+   "date": "2026-12-31",
+   "time": "10:59",
+   "src": "zakon",
+   "title": "Субсидирование субъектов АПК: что изменилось",
+   "url": "https://www.zakon.kz/pravo/6543911-subsidirovanie-subektov-apk-chto-izmenilos.html",
+   "docs": [],
+   "branches": []
+  },
+  {
+   "id": "press:zakon:6543910",
+   "kind": "press",
+   "date": "2026-12-31",
+   "time": "10:43",
+   "src": "zakon",
+   "title": "Как правильно применять принцип гласности судопроизводства разъяснил Верховный суд",
+   "url": "https://www.zakon.kz/pravo/6543910-kak-pravilno-primenyat-printsip-glasnosti-sudoproizvodstva-razyasnil-verkhovnyy-sud.html",
+   "docs": [
+    "civil-01",
+    "civil-17",
+    "civil-19",
+    "civil-11"
+   ],
+   "branches": [
+    "proc"
+   ]
+  },
+  {
+   "id": "press:zakon:6543907",
+   "kind": "press",
+   "date": "2026-12-31",
+   "time": "10:12",
+   "src": "zakon",
+   "title": "В ЗКО выявлено более 1 000 нарушений правил перевозки детей в автомобилях",
+   "url": "https://www.zakon.kz/obshestvo/6543907-v-zko-vyyavleno-bolee-1-000-narusheniy-pravil-perevozki-detey-v-avtomobilyakh.html",
+   "docs": [
+    "claims-12"
+   ],
+   "branches": [
+    "transport"
+   ]
+  },
+  {
+   "id": "press:zakon:6543905",
+   "kind": "press",
+   "date": "2026-12-31",
+   "time": "09:51",
+   "src": "zakon",
+   "title": "Ликвидация банков: внесены изменения в правила",
+   "url": "https://www.zakon.kz/pravo/6543905-likvidatsiya-bankov-vneseny-izmeneniya-v-pravila.html",
+   "docs": [
+    "applications-03",
+    "applications-04",
+    "notices-13",
+    "claims-09",
+    "complaints-10",
+    "claims-10"
+   ],
+   "branches": [
+    "corp",
+    "admin",
+    "finance"
+   ]
+  },
+  {
+   "id": "press:zakon:6543904",
+   "kind": "press",
+   "date": "2026-12-31",
+   "time": "09:41",
+   "src": "zakon",
+   "title": "Статус \"Национальный\" присвоен двум организациям культуры",
+   "url": "https://www.zakon.kz/pravo/6543904-status-natsionalnyy-prisvoen-dvum-organizatsiyam-kultury.html",
+   "docs": [],
+   "branches": []
+  },
+  {
    "id": "act:V2600040704",
    "kind": "act",
    "date": "2026-12-31",
@@ -35,6 +123,24 @@
    "url": "https://adilet.zan.kz/rus/docs/V2600040760",
    "docs": [],
    "branches": []
+  },
+  {
+   "id": "draft:15971479",
+   "kind": "draft",
+   "date": "2026-12-31",
+   "src": "legalacts",
+   "titleKk": "«Қазақстан Республикасының Үкіметі мен Қытай Халық Республикасы Гонконг Арнаулы әкімшілік ауданының Үкіметі арасындағы табысқа салынатын салықтарға қатысты қосарланған салық салуды жою және салық салуды болдырмау мен одан жалтаруға жол бермеу туралы келісімге қол қою туралы» Қазақстан Республикасының Үкіметі қаулысының жобасы",
+   "tlang": "kk",
+   "org": "ҚР Қаржы министрлігі",
+   "type": "Қаулы",
+   "until": "2027-01-20",
+   "url": "https://legalacts.egov.kz/npa/view?id=15971479",
+   "docs": [
+    "complaints-02"
+   ],
+   "branches": [
+    "tax"
+   ]
   },
   {
    "id": "press:zakon:6543855",
@@ -5416,32 +5522,32 @@
    "branches": []
   }
  ],
- "updatedAt": "2026-12-30T22:21:16.626Z",
+ "updatedAt": "2026-12-31T07:05:29.890Z",
  "sources": {
   "watcher": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-30T22:21:16.626Z"
+   "at": "2026-12-31T07:05:29.890Z"
   },
   "adilet": {
    "ok": true,
    "count": 107,
-   "at": "2026-12-30T22:21:16.626Z"
+   "at": "2026-12-31T07:05:29.890Z"
   },
   "legalacts": {
    "ok": true,
    "count": 9,
-   "at": "2026-12-30T22:21:16.626Z"
+   "at": "2026-12-31T07:05:29.890Z"
   },
   "quryltai": {
    "ok": true,
    "count": 12,
-   "at": "2026-12-30T22:21:16.626Z"
+   "at": "2026-12-31T07:05:29.890Z"
   },
   "zakon": {
    "ok": true,
-   "count": 15,
-   "at": "2026-12-30T22:21:16.626Z"
+   "count": 12,
+   "at": "2026-12-31T07:05:29.890Z"
   }
  }
 }
