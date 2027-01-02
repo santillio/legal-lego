@@ -58,6 +58,8 @@ npm run build
 npm run build:pages    # статический сайт → out/
 npm run build:offline  # один файл → dist/legal-lego.html
 npm run e2e            # все документы в Chromium по dist/legal-lego.html
+npm run test:offline       # автотесты офлайн-файла (offline-tests/), без сети
+npm run pack:offline-tests # они же архивом для Windows → dist/legal-lego-offline-tests.zip
 ```
 
 Нужен Node.js 20 или новее.

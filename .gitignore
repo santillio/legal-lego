@@ -9,3 +9,7 @@ dist/
 e2e-report/
 watcher-out
 watcher-state
+offline-tests/fixtures.json
+offline-tests/report/
+offline-tests/test-results/
+offline-tests/path.txt
