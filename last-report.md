@@ -1,4 +1,4 @@
-# Adilet Watcher: изменения в актах, 01.01.2027
+# Adilet Watcher: изменения в актах, 02.01.2027
 
 Проверено актов: 63 (шестьдесят три) из 63 (шестьдесят три). Цитат в шаблонах: 126 (сто двадцать шесть), дословно совпадают с действующей редакцией: 126 (сто двадцать шесть).
 
@@ -145,7 +145,7 @@
 
 
 ---
-Автотесты на этой правке: **упали**, смотрите запуск https://github.com/santillio/legal-lego/actions/runs/53108605029
+Автотесты на этой правке: **упали**, смотрите запуск https://github.com/santillio/legal-lego/actions/runs/53265311656
 ```
     [90m 55| [39m      expect(QUOTE_KK_ADILET[n.id], n.id).toMatch(/^\d{4}-\d{2}-\d{2}$…
     [90m 56| [39m    }
@@ -155,8 +155,8 @@
 
 [2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m12 passed[39m[22m[90m (14)[39m
 [2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m4070 passed[39m[22m[90m (4072)[39m
-[2m   Start at [22m 07:48:08
-[2m   Duration [22m 13.88s[2m (transform 1.24s, setup 0ms, collect 3.57s, tests 14.61s, environment 2ms, prepare 994ms)[22m
+[2m   Start at [22m 07:22:55
+[2m   Duration [22m 32.84s[2m (transform 1.89s, setup 0ms, collect 5.85s, tests 34.31s, environment 6ms, prepare 1.63s)[22m
 
 
 ::error file=/home/runner/work/legal-lego/legal-lego/tests/review.test.ts,title=tests/review.test.ts > Сверка норм юристом%3A список > в списке всё%2C что в документах стоит с пометкой «проверить»,line=65,column=37::AssertionError: expected [ 'gk299:ru', 'ao14:ru', …(5) ] to deeply equal [ 'gk299:ru', 'ao14:ru', …(4) ]%0A%0A- Expected%0A+ Received%0A%0A@@ -3,6 +3,7 @@%0A    "ao14:ru",%0A    "gk380:ru",%0A    "ksLaw:ru",%0A    "gk49:kk",%0A    "gk406:kk",%0A+   "anticor16:kk",%0A  ]%0A%0A ❯ tests/review.test.ts:65:37%0A%0A
@@ -164,4 +164,4 @@
 ::error file=/home/runner/work/legal-lego/legal-lego/tests/watcher-robot.test.ts,title=tests/watcher-robot.test.ts > Казахские цитаты — официальный текст adilet > каждая казахская цитата дословно стоит в казахском тексте статьи на adilet (память робота),line=54,column=72::AssertionError: anticor16: expected false to be true // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- true%0A+ false%0A%0A ❯ tests/watcher-robot.test.ts:54:72%0A%0A
 ```
 
-Запуск робота: https://github.com/santillio/legal-lego/actions/runs/53108605029
+Запуск робота: https://github.com/santillio/legal-lego/actions/runs/53265311656
