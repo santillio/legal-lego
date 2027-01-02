@@ -74,7 +74,7 @@ async function resolveFile(arg) {
   // Запоминаем только в скачанном наборе: в репозитории путь передаёт npm-скрипт.
   if (fs.existsSync(path.join(here, "node_modules"))) fs.writeFileSync(memo, file);
 
-  console.log(`\nПроверяю файл: ${file}\nИнтернет для браузера отключён. Полный прогон занимает несколько минут.\n`);
+  console.log(`\nПроверяю файл: ${file}\nИнтернет для браузера отключён. Полный прогон занимает 5–10 минут.\n`);
   const cli = path.join(path.dirname(require.resolve("playwright/package.json")), "cli.js");
   const run = spawnSync(process.execPath, [cli, "test", "-c", path.join(here, "playwright.config.js"), ...args], {
     stdio: "inherit",
