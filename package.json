@@ -12,6 +12,8 @@
     "build:offline": "node scripts/build-offline.mjs",
     "build:pages": "PAGES=1 next build",
     "e2e": "node scripts/e2e.cjs",
+    "test:offline": "node scripts/offline-fixtures.mjs && node offline-tests/run.js dist/legal-lego.html",
+    "pack:offline-tests": "node scripts/pack-offline-tests.mjs",
     "e2e:review": "node scripts/e2e-review.cjs"
   },
   "dependencies": {
